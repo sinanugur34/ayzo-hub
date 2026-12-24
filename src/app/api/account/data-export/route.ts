@@ -18,8 +18,6 @@ import {
   getServerEntitlement,
 } from "@/lib/billing/entitlement";
 
-import { handlePdfEvidenceExport } from "@/lib/account/pdfEvidenceExport";
-
 export const runtime = "nodejs";
 
 export const dynamic =
@@ -81,12 +79,17 @@ export async function POST(
       );
 
   if (body && typeof body === "object" && body.format === "pdf") {
-    const result = await handlePdfEvidenceExport({
-      authenticated: userId !== null,
-      planId: entitlement.planId,
-      body,
-    });
-    return noStoreJson(result.body, result.status);
+    try {
+      const { handlePdfEvidenceExport } = await import("@/lib/account/pdfEvidenceExport");
+      const result = await handlePdfEvidenceExport({
+        authenticated: userId !== null,
+        planId: entitlement.planId,
+        body,
+      });
+      return noStoreJson(result.body, result.status);
+    } catch {
+      return noStoreJson({ error: "PDF generation is unavailable. Use CSV or JSON." }, 503);
+    }
   }
 
   const result =
