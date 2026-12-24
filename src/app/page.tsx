@@ -44,6 +44,15 @@ import {
   parseSeoAnalysisPrefill,
 } from "@/lib/seoAnalysisPrefill";
 import {
+  AYZO_RESEARCH_ORIGIN,
+  SEO_HANDOFF_READY,
+  SEO_HANDOFF_ACCEPTED,
+  SEO_HANDOFF_TIMEOUT_MS,
+  isSeoHandoffRequested,
+  parseSeoHandoffMessage,
+  type SeoAnalysisHandoff,
+} from "@/lib/seoAnalysisHandoff";
+import {
   isLiveAnalysisNetworkId,
   resolveSelectedNetworkForAddress,
   type LiveAnalysisNetworkId,
@@ -275,6 +284,7 @@ function networkName(
 }
 
 export default function Home() {
+  const [pendingHandoff, setPendingHandoff] = useState<SeoAnalysisHandoff | null>(null);
   const manuallySelectedAddress = useRef<string | null>(null);
   const userSelectedNetwork = useRef<LiveAnalysisNetworkId | null>(null);
   const [networkSuggestions, setNetworkSuggestions] =
@@ -621,6 +631,60 @@ export default function Home() {
       );
     };
   }, []);
+
+  useEffect(() => {
+    if (!isSeoHandoffRequested(window.location.search)) return;
+    const opener = window.opener as Window | null;
+    if (!opener) return;
+
+    let received = false;
+    function receive(event: MessageEvent) {
+      if (received) return;
+      const handoff = parseSeoHandoffMessage(event, opener);
+      if (!handoff) return;
+      received = true;
+      window.removeEventListener("message", receive);
+      setPendingHandoff(handoff);
+      // Acknowledges delivery only; the user still must choose to import.
+      try {
+        opener?.postMessage({ type: SEO_HANDOFF_ACCEPTED }, AYZO_RESEARCH_ORIGIN);
+      } catch {
+        // Manual analysis remains available if the opener has closed.
+      }
+    }
+
+    window.addEventListener("message", receive);
+    const timeout = window.setTimeout(() => {
+      window.removeEventListener("message", receive);
+    }, SEO_HANDOFF_TIMEOUT_MS);
+    try {
+      opener.postMessage({ type: SEO_HANDOFF_READY }, AYZO_RESEARCH_ORIGIN);
+    } catch {
+      window.removeEventListener("message", receive);
+    }
+
+    return () => {
+      window.clearTimeout(timeout);
+      window.removeEventListener("message", receive);
+    };
+  }, []);
+
+  function acceptResearchHandoff(handoff: SeoAnalysisHandoff) {
+    // Treat the research network as a user-confirmed fallback, not evidence.
+    // Existing smart detection and manual network checks remain in control.
+    manuallySelectedAddress.current = null;
+    userSelectedNetwork.current = handoff.network;
+    setNetwork(handoff.network);
+    setTokenAddress(handoff.address);
+    setAnalysisSource("seo");
+    setNetworkSuggestions([]);
+    setSuggestionEvidence(null);
+    setNetworkDetectionStatus("pending");
+    setIsValid(null);
+    setMessage("Address imported. Review the network and select Analyze when ready.");
+    resetResult();
+    setPendingHandoff(null);
+  }
 
   useEffect(() => {
     const value =
@@ -1978,6 +2042,33 @@ export default function Home() {
               </button>
             </div>
           </div>
+
+          {pendingHandoff && (
+            <div className="mt-4 rounded-xl border border-violet-500/30 bg-zinc-950 p-4">
+              <p className="text-sm font-medium text-white">Address from AYZO Research</p>
+              <p className="mt-2 text-xs text-zinc-400">
+                Suggested network: {networkName(pendingHandoff.network)}. Review this unverified address before importing. No analysis is started automatically.
+              </p>
+              <p className="mt-2 break-all font-mono text-xs text-zinc-200">{pendingHandoff.address}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => acceptResearchHandoff(pendingHandoff)}
+                  className="rounded-lg bg-violet-500 px-3 py-2 text-xs font-medium text-white disabled:opacity-50"
+                >
+                  {tokenAddress.trim() ? "Replace input and check network" : "Import address and check network"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPendingHandoff(null)}
+                  className="rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-300"
+                >
+                  Dismiss
+                </button>
+              </div>
+            </div>
+          )}
 
           {message ? (
             <div
