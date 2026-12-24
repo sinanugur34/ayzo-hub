@@ -20,7 +20,8 @@ export default function PrivacyPage() {
           <p className="mt-2">
             AYZO may process account information, authentication data, usage
             information, device and technical data, and information you submit
-            when using the service.
+            when using the service, including research subjects, saved analyses,
+            watchlists, notes and historical evidence associated with your account.
           </p>
         </section>
 
@@ -29,7 +30,9 @@ export default function PrivacyPage() {
           <p className="mt-2">
             Public blockchain addresses and transaction data analyzed through
             AYZO are obtained from public blockchain networks and related data
-            providers.
+            providers. Public data may still relate to identifiable people. AYZO
+            cannot remove records from public blockchains. Account-linked research
+            records are handled separately.
           </p>
         </section>
 
@@ -38,7 +41,10 @@ export default function PrivacyPage() {
           <p className="mt-2">
             We use information to operate, secure, maintain, improve, and
             support AYZO, enforce usage limits, prevent abuse, and understand
-            service performance.
+            service performance. Guest analysis limits use a signed device cookie
+            and keyed hashes of IP and device identifiers to manage usage and abuse.
+            The device cookie is configured for up to one year; guest quota counters
+            are configured for a 24-hour window.
           </p>
         </section>
 
@@ -48,7 +54,8 @@ export default function PrivacyPage() {
             Payment information for paid subscriptions may be processed by our
             authorized Merchant of Record and payment provider. AYZO does not
             need to store full payment card details in order to provide the
-            service.
+            service. Purchases made through Google Play are processed through
+            Google Play and associated subscription verification systems.
           </p>
         </section>
 
@@ -58,7 +65,12 @@ export default function PrivacyPage() {
             We may use infrastructure, analytics, authentication, email, and
             blockchain data providers as necessary to operate AYZO. These
             providers process information subject to their applicable terms and
-            privacy obligations.
+            privacy obligations. The Hub offers optional Google Analytics and
+            first-party product usage analytics. Use Analytics preferences at the
+            bottom of the Hub to reject or withdraw optional analytics at any time.
+            Withdrawal stops future optional collection in that browser; it does
+            not itself erase previously collected data. Essential service, security
+            and subscription processing are separate from optional analytics.
           </p>
         </section>
 
@@ -67,6 +79,9 @@ export default function PrivacyPage() {
           <p className="mt-2">
             We retain information only for as long as reasonably necessary for
             operational, security, legal, accounting, and service purposes.
+            Automatic Evidence History is designed to retain the latest 20
+            automatic baselines per account and exact research subject, subject
+            to successful cleanup. Manually saved research is separate.
           </p>
         </section>
 
@@ -76,7 +91,12 @@ export default function PrivacyPage() {
             Depending on your jurisdiction, you may have rights regarding
             access, correction, deletion, objection, restriction, or data
             portability. Requests may be made through AYZO&apos;s official contact
-            channels.
+            channels. See our{" "}
+            <a href="/account/delete" className="text-violet-300 underline">account deletion instructions</a>
+            {" "}or contact{" "}
+            <a href="mailto:contact@ayzo.io" className="text-violet-300 underline">contact@ayzo.io</a>.
+            The marketing website has a separate{" "}
+            <a href="https://ayzo.io/privacy.html" className="text-violet-300 underline">website privacy notice</a>.
           </p>
         </section>
 
