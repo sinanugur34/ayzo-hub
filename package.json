@@ -29,6 +29,7 @@
     "@vercel/oidc": "6.0.8",
     "jose": "^6.2.12",
     "next": "16.5.3",
+    "pdfmake": "0.3.16",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "0.0.1",

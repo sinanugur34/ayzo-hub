@@ -40,7 +40,8 @@ type AuthState =
 
 type DataExportFormat =
   | "json"
-  | "csv";
+  | "csv"
+  | "pdf";
 
 type DataExportResponse = {
   version: 1;
@@ -57,7 +58,7 @@ type DataExportResponse = {
     encoding: "hex";
     digest: string;
     byteLength: number;
-    scope: "export-utf8-bytes";
+    scope: "export-utf8-bytes" | "export-pdf-bytes";
     provenance: "client-submitted-snapshot";
   };
 };
@@ -719,28 +720,27 @@ export default function AnalysisActions({
         return;
       }
 
-      const blob =
-        new Blob(
-          [
-            data.content,
-          ],
-          {
-            type:
-              data.contentType,
-          }
-        );
+      const isPdf = format === "pdf";
+      if (isPdf && (data.contentType !== "application/pdf" || data.content.length > 6 * 1024 * 1024)) {
+        setExportError("Invalid PDF response.");
+        return;
+      }
+      const blob = new Blob(
+        [isPdf ? Uint8Array.from(atob(data.content), c => c.charCodeAt(0)) : data.content],
+        { type: data.contentType }
+      );
 
       const integrity = data.integrity;
       if (
         !integrity ||
         integrity.algorithm !== "SHA-256" ||
         integrity.encoding !== "hex" ||
-        integrity.scope !== "export-utf8-bytes" ||
+        integrity.scope !== (isPdf ? "export-pdf-bytes" : "export-utf8-bytes") ||
         integrity.provenance !== "client-submitted-snapshot" ||
         typeof integrity.digest !== "string" ||
         !/^[a-f0-9]{64}$/.test(integrity.digest) ||
         integrity.byteLength !== blob.size ||
-        !/^[a-z0-9-]+\.(json|csv)$/.test(data.filename)
+        !/^[a-z0-9-]+\.(json|csv|pdf)$/.test(data.filename) || !data.filename.endsWith("." + format)
       ) {
         setExportError("Missing or invalid export integrity metadata.");
         return;
@@ -1420,6 +1420,10 @@ export default function AnalysisActions({
                   "csv"
                     ? "Exporting..."
                     : "Export CSV"}
+                </button>
+
+                <button type="button" onClick={() => exportData("pdf")} disabled={exportLoading !== null} className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:bg-zinc-900 disabled:cursor-default disabled:opacity-50">
+                  {exportLoading === "pdf" ? "Exporting..." : "Export PDF"}
                 </button>
 
                 <button
