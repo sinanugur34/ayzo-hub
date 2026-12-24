@@ -18,6 +18,10 @@ import {
   getServerEntitlement,
 } from "@/lib/billing/entitlement";
 
+import { handlePdfEvidenceExport } from "@/lib/account/pdfEvidenceExport";
+
+export const runtime = "nodejs";
+
 export const dynamic =
   "force-dynamic";
 
@@ -75,6 +79,15 @@ export async function POST(
         () =>
           null
       );
+
+  if (body && typeof body === "object" && body.format === "pdf") {
+    const result = await handlePdfEvidenceExport({
+      authenticated: userId !== null,
+      planId: entitlement.planId,
+      body,
+    });
+    return noStoreJson(result.body, result.status);
+  }
 
   const result =
     handleDataExportRequest({
