@@ -107,3 +107,11 @@ test(
     );
   }
 );
+
+
+test("failed historical comparisons are visible and do not imply no change", () => {
+  assert.equal(historicalChanges.match(/publishEvidenceChangeSummary\("error"\)/g)?.length, 2);
+  assert.ok(historicalChanges.includes("No comparison or absence of change has been established."));
+  assert.ok(researchTools.includes('evidenceChange?.status === "error"'));
+  assert.ok(researchTools.includes('"Historical evidence unavailable"'));
+});

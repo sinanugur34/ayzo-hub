@@ -14,7 +14,8 @@ type EvidenceChangeSummaryStatus =
   | "loading"
   | "locked"
   | "no-baseline"
-  | "ready";
+  | "ready"
+  | "error";
 
 type EvidenceChangeSummary = {
   status:
@@ -75,7 +76,9 @@ export default function AnalysisWorkspaceResearchTools({
         status !==
           "no-baseline" &&
         status !==
-          "ready"
+          "ready" &&
+        status !==
+          "error"
       ) {
         return;
       }
@@ -147,6 +150,11 @@ export default function AnalysisWorkspaceResearchTools({
 
   let helperClass =
     "text-zinc-500";
+
+  if (evidenceChange?.status === "error") {
+    helper = "Historical evidence unavailable";
+    helperClass = "text-zinc-400";
+  }
 
   if (
     evidenceChange?.status ===
