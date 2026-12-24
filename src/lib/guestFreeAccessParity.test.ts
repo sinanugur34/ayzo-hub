@@ -223,3 +223,11 @@ test(
     );
   }
 );
+
+
+test("public plans exposes the live network inventory from the canonical registry", () => {
+  assert.ok(publicPlans.includes("Object.values(NETWORKS)"));
+  assert.ok(publicPlans.includes('network.status === "live"'));
+  assert.ok(publicPlans.includes("const liveNetworkCount = liveNetworks.length;"));
+  assert.ok(publicPlans.includes("liveNetworkCount,\n      liveNetworks,"));
+});
