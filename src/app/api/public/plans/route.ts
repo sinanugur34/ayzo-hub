@@ -14,14 +14,18 @@ import {
   GUEST_ANALYSIS_POLICY,
 } from "@/lib/guestAnalysisPolicy";
 
-const liveNetworkCount =
-  Object.values(
-    NETWORKS
-  ).filter(
-    network =>
-      network.status ===
-      "live"
-  ).length;
+// Public catalog only: declared capabilities are not a guarantee of
+// complete evidence for any particular subject or provider response.
+const liveNetworks = Object.values(NETWORKS)
+  .filter(network => network.status === "live")
+  .map(({ id, name, family, capabilities }) => ({
+    id,
+    name,
+    family,
+    capabilities,
+  }));
+
+const liveNetworkCount = liveNetworks.length;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin":
@@ -44,6 +48,7 @@ export async function GET() {
         "AYZO Pricing & Access",
 
       liveNetworkCount,
+      liveNetworks,
 
       guestAccess: {
         accountRequired:
