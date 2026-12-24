@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -199,3 +200,31 @@ test(
     );
   }
 );
+
+
+test("export integrity hashes exact downloaded UTF-8 bytes, not an inferred report", () => {
+  const unicodeReport = { ...report, title: "AYZO — Türkçe kanıt" };
+  for (const format of ["json", "csv"] as const) {
+    const result = buildDataExport(unicodeReport, format);
+    assert.equal(result.integrity.algorithm, "SHA-256");
+    assert.equal(result.integrity.encoding, "hex");
+    assert.equal(result.integrity.scope, "export-utf8-bytes");
+    assert.equal(result.integrity.provenance, "client-submitted-snapshot");
+    assert.equal(result.integrity.byteLength, Buffer.byteLength(result.content, "utf8"));
+    assert.equal(result.integrity.digest, createHash("sha256").update(result.content, "utf8").digest("hex"));
+    assert.notEqual(result.integrity.digest, createHash("sha256").update(result.content + " ", "utf8").digest("hex"));
+    assert.notEqual(result.integrity.digest, buildDataExport({ ...unicodeReport, title: "Modified" }, format).integrity.digest);
+  }
+});
+
+test("CSV protects formula-like text even after leading whitespace or full-width characters", () => {
+  for (const title of [" =1+1", "\t=1+1", "\n+1", "＠SUM(1)", "＋1", "－1"]) {
+    const result = buildDataExport({ ...report, title }, "csv");
+    assert.ok(result.content.includes("'" + title));
+  }
+});
+
+test("reports disclose unverified input provenance and the limits of a checksum", () => {
+  assert.ok(report.methodology.some(line => line.includes("client-submitted") && line.includes("does not independently authenticate")));
+  assert.ok(report.limitations.some(line => line.includes("not authenticity")));
+});
