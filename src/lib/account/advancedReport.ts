@@ -250,10 +250,9 @@ function metricEntries(
         key,
 
         label:
-          METRIC_LABELS[
-            key
-          ] ??
-          key,
+          Object.prototype.hasOwnProperty.call(METRIC_LABELS, key)
+            ? METRIC_LABELS[key]
+            : key,
 
         value,
       })
@@ -452,7 +451,7 @@ export function buildAdvancedReport(
       ),
 
     methodology: [
-      "This report is generated from the canonical AYZO analysis snapshot supplied for the current investigation.",
+      "This report is generated from the client-submitted AYZO analysis snapshot. The server formats this snapshot but does not independently authenticate its origin or re-fetch on-chain evidence for this report.",
       "Module states, metrics and findings are preserved as evidence summaries rather than converted into ownership, identity, intent or trading conclusions.",
       "The report does not combine incomparable asset values or estimate fiat value unless such data is explicitly present in a future evidence contract.",
     ],
@@ -461,6 +460,7 @@ export function buildAdvancedReport(
       "This report reflects bounded evidence available to AYZO at the recorded analysis time and must not be interpreted as exhaustive blockchain history.",
       "Absence of a finding is not proof that the underlying condition does not exist.",
       "Observed relationships, funding paths and transaction activity do not by themselves establish common ownership, identity, control, coordination or malicious intent.",
+      "A matching export checksum establishes byte consistency with a retained reference digest, not authenticity, accuracy, legal admissibility or proof of a blockchain event.",
     ],
   };
 }
