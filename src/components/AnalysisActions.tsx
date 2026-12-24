@@ -52,6 +52,14 @@ type DataExportResponse = {
     string;
   content:
     string;
+  integrity: {
+    algorithm: "SHA-256";
+    encoding: "hex";
+    digest: string;
+    byteLength: number;
+    scope: "export-utf8-bytes";
+    provenance: "client-submitted-snapshot";
+  };
 };
 
 type AdvancedReport = {
@@ -249,6 +257,14 @@ export default function AnalysisActions({
     setExportError,
   ] =
     useState("");
+
+  const [exportChecksum, setExportChecksum] = useState<{
+    filename: string;
+    digest: string;
+    network: string;
+    subjectValue: string;
+    subjectType: string;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled =
@@ -607,6 +623,7 @@ export default function AnalysisActions({
     );
 
     setExportError("");
+    setExportChecksum(null);
 
     try {
       const response =
@@ -713,6 +730,29 @@ export default function AnalysisActions({
           }
         );
 
+      const integrity = data.integrity;
+      if (
+        !integrity ||
+        integrity.algorithm !== "SHA-256" ||
+        integrity.encoding !== "hex" ||
+        integrity.scope !== "export-utf8-bytes" ||
+        integrity.provenance !== "client-submitted-snapshot" ||
+        typeof integrity.digest !== "string" ||
+        !/^[a-f0-9]{64}$/.test(integrity.digest) ||
+        integrity.byteLength !== blob.size ||
+        !/^[a-z0-9-]+\.(json|csv)$/.test(data.filename)
+      ) {
+        setExportError("Missing or invalid export integrity metadata.");
+        return;
+      }
+
+      const hash = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+      const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+      if (digest !== integrity.digest) {
+        setExportError("Export integrity check failed. No file was downloaded.");
+        return;
+      }
+
       const url =
         URL.createObjectURL(
           blob
@@ -739,9 +779,8 @@ export default function AnalysisActions({
       link.click();
       link.remove();
 
-      URL.revokeObjectURL(
-        url
-      );
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setExportChecksum({ filename: data.filename, digest, network, subjectValue, subjectType });
     } catch {
       setExportError(
         "Unable to export analysis data."
@@ -751,6 +790,23 @@ export default function AnalysisActions({
         null
       );
     }
+  }
+
+  function downloadExportChecksum() {
+    if (!exportChecksum || exportChecksum.network !== network ||
+        exportChecksum.subjectValue !== subjectValue ||
+        exportChecksum.subjectType !== subjectType) return;
+    const blob = new Blob([`${exportChecksum.digest}  ${exportChecksum.filename}\n`], {
+      type: "text/plain; charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = exportChecksum.filename + ".sha256";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function addItem(
@@ -1393,6 +1449,22 @@ export default function AnalysisActions({
           {exportError && (
             <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs leading-5 text-amber-200">
               {exportError}
+            </div>
+          )}
+
+          {exportChecksum && exportChecksum.network === network &&
+            exportChecksum.subjectValue === subjectValue &&
+            exportChecksum.subjectType === subjectType && (
+            <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3 text-xs leading-5 text-zinc-300">
+              <p className="font-medium text-emerald-300">SHA-256 matches the exported bytes</p>
+              <p className="mt-1 break-all">{exportChecksum.filename}</p>
+              <p className="mt-1 break-all font-mono text-zinc-400">{exportChecksum.digest}</p>
+              <p className="mt-2 text-zinc-400">
+                Keep the original checksum separately. A match confirms byte consistency only, not AYZO authorship or blockchain evidence authenticity. This export uses a client-submitted snapshot.
+              </p>
+              <button type="button" onClick={downloadExportChecksum} className="mt-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">
+                Download SHA-256 checksum
+              </button>
             </div>
           )}
 
