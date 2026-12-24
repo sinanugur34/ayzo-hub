@@ -670,6 +670,12 @@ export default function Home() {
   }, []);
 
   function acceptResearchHandoff(handoff: SeoAnalysisHandoff) {
+    if (tokenAddress.trim() === handoff.address && network === handoff.network) {
+      // The existing detection effect already owns this unchanged input.
+      setAnalysisSource("seo");
+      setPendingHandoff(null);
+      return;
+    }
     // Treat the research network as a user-confirmed fallback, not evidence.
     // Existing smart detection and manual network checks remain in control.
     manuallySelectedAddress.current = null;
