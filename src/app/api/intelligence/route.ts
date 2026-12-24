@@ -163,6 +163,8 @@ import {
   isAuthorizedAnalysisSmokeRequest,
 } from "@/lib/intelligence/analysisSmokeRequest";
 
+import { issueServerEvidenceReceipt } from "@/lib/account/serverEvidenceReceipt";
+
 const EVM_ADDRESS =
   /^0x[0-9a-fA-F]{40}$/;
 
@@ -928,6 +930,29 @@ switch (resolution.engine) {
           result.status,
           result.data
         );
+
+        // Optional receipt from actual engine output, never from request data.
+        // Failure to issue a receipt must not change analysis or quota behavior.
+        if (!isDevelopmentTestRequest && result.status === 200 &&
+            quota?.userId && (analysisPlan === "pro" || analysisPlan === "advanced")) {
+          try {
+            const receipt = issueServerEvidenceReceipt({
+              userId: quota.userId,
+              network: resolution.networkId,
+              address,
+              engineResult: result.data,
+              secret: process.env.AYZO_EVIDENCE_RECEIPT_KEY,
+            });
+            if (receipt) {
+              return Response.json({ ...result.data, serverEvidenceReceipt: receipt }, {
+                status: result.status,
+                headers: { "Cache-Control": "private, no-store" },
+              });
+            }
+          } catch {
+            // Existing analysis remains available without a receipt.
+          }
+        }
 
         return Response.json(
           result.data,
