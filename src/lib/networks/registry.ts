@@ -530,11 +530,11 @@ export const NETWORK_IDS =
 export function getNetwork(
   id: string
 ): NetworkDefinition | null {
-  return NETWORKS[id as NetworkId] ?? null;
+  return isNetworkId(id) ? NETWORKS[id] : null;
 }
 
 export function isNetworkId(
   value: string
 ): value is NetworkId {
-  return value in NETWORKS;
+  return Object.prototype.hasOwnProperty.call(NETWORKS, value);
 }
