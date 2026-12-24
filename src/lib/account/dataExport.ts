@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 import type {
   AdvancedReportV1,
 } from "./advancedReport";
@@ -9,7 +11,7 @@ export type DataExportFormat =
   | "json"
   | "csv";
 
-export type DataExportV1 = {
+type ExportPayload = {
   version:
     typeof DATA_EXPORT_SCHEMA_VERSION;
 
@@ -25,6 +27,32 @@ export type DataExportV1 = {
   content:
     string;
 };
+
+export type DataExportV1 = ExportPayload & {
+  integrity: {
+    algorithm: "SHA-256";
+    encoding: "hex";
+    digest: string;
+    byteLength: number;
+    scope: "export-utf8-bytes";
+    provenance: "client-submitted-snapshot";
+  };
+};
+
+function withIntegrity(payload: ExportPayload): DataExportV1 {
+  const bytes = Buffer.from(payload.content, "utf8");
+  return {
+    ...payload,
+    integrity: {
+      algorithm: "SHA-256",
+      encoding: "hex",
+      digest: createHash("sha256").update(bytes).digest("hex"),
+      byteLength: bytes.length,
+      scope: "export-utf8-bytes",
+      provenance: "client-submitted-snapshot",
+    },
+  };
+}
 
 function safeSegment(
   value:
@@ -126,7 +154,7 @@ function filenameFor(
 function jsonExport(
   report:
     AdvancedReportV1
-): DataExportV1 {
+): ExportPayload {
   const payload = {
     schemaVersion:
       DATA_EXPORT_SCHEMA_VERSION,
@@ -167,9 +195,7 @@ function safeCsvText(
     string
 ) {
   if (
-    /^[=+\-@]/.test(
-      value
-    )
+    /^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(value) || /^[\t\r\n]/.test(value)
   ) {
     return `'${value}`;
   }
@@ -648,7 +674,7 @@ function csvRows(
 function csvExport(
   report:
     AdvancedReportV1
-): DataExportV1 {
+): ExportPayload {
   const headers = [
     "section",
     "key",
@@ -714,18 +740,14 @@ export function buildDataExport(
     format ===
     "json"
   ) {
-    return jsonExport(
-      report
-    );
+    return withIntegrity(jsonExport(report));
   }
 
   if (
     format ===
     "csv"
   ) {
-    return csvExport(
-      report
-    );
+    return withIntegrity(csvExport(report));
   }
 
   throw new Error(
