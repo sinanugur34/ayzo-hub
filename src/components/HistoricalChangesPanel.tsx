@@ -363,7 +363,8 @@ type EvidenceChangeSummaryStatus =
   | "loading"
   | "locked"
   | "no-baseline"
-  | "ready";
+  | "ready"
+  | "error";
 
 function publishEvidenceChangeSummary(
   status:
@@ -533,7 +534,9 @@ export default function HistoricalChangesPanel({
           return;
         }
 
-        if (!response.ok) {
+        if (!response.ok || !body) {
+          publishEvidenceChangeSummary("error");
+          setTrackingActive(false);
           setState(
             "error"
           );
@@ -594,6 +597,8 @@ export default function HistoricalChangesPanel({
         if (
           !cancelled
         ) {
+          publishEvidenceChangeSummary("error");
+          setTrackingActive(false);
           setState(
             "error"
           );
@@ -656,7 +661,16 @@ export default function HistoricalChangesPanel({
     state ===
     "error"
   ) {
-    return null;
+    return (
+      <div role="status" className="mt-5 rounded-2xl border border-zinc-900 bg-black/20 p-4">
+        <div className="text-[10px] font-medium tracking-[0.14em] text-violet-400">
+          EVIDENCE CHANGE
+        </div>
+        <p className="mt-2 text-xs leading-5 text-zinc-400">
+          Historical evidence is unavailable right now. No comparison or absence of change has been established. Try analyzing the subject again later.
+        </p>
+      </div>
+    );
   }
 
   if (
