@@ -3000,19 +3000,18 @@ function SettingsScreen({
         getMobileAnalyticsConsent()
     );
 
+  const [analyticsNotice, setAnalyticsNotice] = useState("");
+  const [analyticsBusy, setAnalyticsBusy] = useState(false);
   async function updateAnalyticsConsent(
     value:
       "granted" |
       "denied"
   ) {
-    await setMobileAnalyticsConsent(
-      value
-    );
-
-    if (
-      value ===
-      "granted"
-    ) {
+    if (analyticsBusy) return;
+    setAnalyticsBusy(true);
+    const result = await setMobileAnalyticsConsent(value);
+    setAnalyticsNotice(!result.nativeApplied ? "Native analytics preference could not be confirmed." : !result.persisted ? "Preference could not be saved; optional app events are off for this session." : "");
+    if (result.effective === "granted") {
       try {
         const {
           data,
@@ -3031,9 +3030,8 @@ function SettingsScreen({
       }
     }
 
-    setAnalyticsConsentState(
-      value
-    );
+    setAnalyticsConsentState(result.effective);
+    setAnalyticsBusy(false);
   }
 
   return (
@@ -3073,13 +3071,14 @@ function SettingsScreen({
               Product analytics
             </strong>
             <span>
-              Anonymous feature-usage measurement. Wallet addresses and Ask AYZO question text are excluded.
+              Optional pseudonymous feature-usage measurement. Wallet addresses and Ask AYZO question text are excluded.
             </span>
           </div>
 
           <div className="analytics-setting-actions">
             <button
               type="button"
+              disabled={analyticsBusy}
               className={
                 analyticsConsent ===
                   "denied"
@@ -3113,6 +3112,7 @@ function SettingsScreen({
             </button>
           </div>
         </div>
+      {analyticsNotice && <p role="status">{analyticsNotice}</p>}
       </section>
     </SimpleAccountScreen>
   );
