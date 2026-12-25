@@ -62,7 +62,7 @@ export function lockServerEvidence(input: {
       sealVersion: SEAL_VERSION,
     },
     analysis: {
-      network: verified.network, subjectType: input.subjectType, subjectValue: verified.address,
+      network: verified.network, subjectType: receiptSubject(verified.network, verified.address)!.subjectType, subjectValue: verified.address,
       title: "AYZO " + verified.network + " Address Analysis",
       payload: verified.snapshot,
     },
