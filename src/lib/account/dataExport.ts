@@ -35,11 +35,11 @@ export type DataExportV1 = ExportPayload & {
     digest: string;
     byteLength: number;
     scope: "export-utf8-bytes";
-    provenance: "client-submitted-snapshot";
+    provenance: AdvancedReportV1["provenance"];
   };
 };
 
-function withIntegrity(payload: ExportPayload): DataExportV1 {
+function withIntegrity(payload: ExportPayload, provenance: AdvancedReportV1["provenance"]): DataExportV1 {
   const bytes = Buffer.from(payload.content, "utf8");
   return {
     ...payload,
@@ -49,7 +49,7 @@ function withIntegrity(payload: ExportPayload): DataExportV1 {
       digest: createHash("sha256").update(bytes).digest("hex"),
       byteLength: bytes.length,
       scope: "export-utf8-bytes",
-      provenance: "client-submitted-snapshot",
+      provenance,
     },
   };
 }
@@ -310,6 +310,14 @@ function csvRows(
 
     title:
       report.title,
+  });
+
+  push({
+    section: "evidence",
+    key: "provenance",
+    label: "Snapshot provenance",
+    value: report.provenance,
+    status: null, category: null, severity: null, confidence: null, title: null,
   });
 
   push({
@@ -740,14 +748,14 @@ export function buildDataExport(
     format ===
     "json"
   ) {
-    return withIntegrity(jsonExport(report));
+    return withIntegrity(jsonExport(report), report.provenance);
   }
 
   if (
     format ===
     "csv"
   ) {
-    return withIntegrity(csvExport(report));
+    return withIntegrity(csvExport(report), report.provenance);
   }
 
   throw new Error(
