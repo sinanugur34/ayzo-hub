@@ -81,12 +81,31 @@ export default function PrivacyPage() {
             operational, security, legal, accounting, and service purposes.
             Automatic Evidence History is designed to retain the latest 20
             automatic baselines per account and exact research subject, subject
-            to successful cleanup. Manually saved research is separate.
+            to successful cleanup. Manually saved research is separate. When enabled, the server-issued receipt is configured to expire after 24 hours; this does not delete a saved or downloaded copy. Evidence Locker records are separate account-linked records.
           </p>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white">7. Your Rights</h2>
+          <h2 className="text-lg font-semibold text-white">7. Optional sharing and integrations</h2>
+          <p className="mt-2">
+            Where available, you can explicitly create a shared evidence link
+            that permits anyone holding the link to view the research subject
+            and selected observations for up to 24 hours. The link can be
+            revoked, but revocation cannot recall copies already obtained by
+            recipients. Shared evidence is not a private account session.
+            Keep sharing links confidential until you choose to disclose them.
+          </p>
+          <p className="mt-2">
+            Where enabled, the optional bridge lookup sends the selected
+            transaction hash to Wormholescan after your confirmation. External
+            integrations such as a locally configured Telegram bot are subject
+            to those services&apos; own data practices. Do not send private
+            research or API credentials to a third party you do not trust.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-white">8. Your Rights</h2>
           <p className="mt-2">
             Depending on your jurisdiction, you may have rights regarding
             access, correction, deletion, objection, restriction, or data
@@ -101,7 +120,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white">8. Changes</h2>
+          <h2 className="text-lg font-semibold text-white">9. Changes</h2>
           <p className="mt-2">
             We may update this Privacy Policy as our practices or legal
             obligations change. The current version will be published here.
