@@ -117,6 +117,7 @@ type MintInfo = {
 };
 
 type TokenSuccess = {
+  mintControls?: import("@/lib/intelligence/solana/mintControls").MintControls;
   ok: true;
   network: string;
   address: string;
@@ -2221,6 +2222,31 @@ export default function Home() {
                 />
               </div>
             </div>
+
+            {solanaResult.mintControls && (
+              <section className="mt-4 rounded-2xl border border-zinc-800 bg-black/20 p-5">
+                <h3 className="text-sm font-semibold text-zinc-200">Mint control evidence</h3>
+                <p className="mt-2 text-xs text-zinc-400">
+                  {solanaResult.mintControls.program} · {solanaResult.mintControls.coverage} coverage
+                  {solanaResult.mintControls.rpcSlot !== null ? " · RPC slot " + solanaResult.mintControls.rpcSlot : ""}
+                </p>
+                {solanaResult.mintControls.observations.map(item => (
+                  <div key={item.extension} className="mt-3 rounded-xl border border-zinc-800 p-3">
+                    <p className="text-xs font-medium text-zinc-200">{item.label}</p>
+                    {item.fields.map(field => (
+                      <p key={field.name} className="mt-1 break-all text-xs text-zinc-400">{field.name}: {field.value}</p>
+                    ))}
+                  </div>
+                ))}
+                {solanaResult.mintControls.unassessedExtensions.length > 0 && (
+                  <p className="mt-3 break-all text-xs text-zinc-400">Unassessed: {solanaResult.mintControls.unassessedExtensions.join(", ")}</p>
+                )}
+                {solanaResult.mintControls.coverage === "partial" && solanaResult.mintControls.observations.length === 0 && (
+                  <p className="mt-2 text-xs text-zinc-400">No supported control extension was reported in the parsed response. This does not establish absence of controls.</p>
+                )}
+                <p className="mt-3 text-xs text-zinc-500">{solanaResult.mintControls.limitation}</p>
+              </section>
+            )}
 
             <IntelligenceReport
               key={
