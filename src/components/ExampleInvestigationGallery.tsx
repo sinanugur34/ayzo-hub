@@ -238,7 +238,7 @@ export default function ExampleInvestigationGallery() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-zinc-800/80 bg-zinc-950/70 p-6">
+    <div id="sample-report" className="scroll-mt-24 relative overflow-hidden rounded-3xl border border-zinc-800/80 bg-zinc-950/70 p-6">
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/10 blur-3xl" />
 
       <div className="relative">
