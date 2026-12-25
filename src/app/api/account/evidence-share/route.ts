@@ -18,6 +18,8 @@ export async function POST(request: Request) {
     if (!parsed.ok) return parsed.response;
     const { itemId, action, confirmPublicDisclosure } = parsed.body;
     if (!isEvidenceLockerUuid(itemId)) return json({ error: "Invalid locker item." }, 400);
+    const rate = await checkRateLimit({ key: "evidence-share-manage:" + userId, limit: 10, windowMs: 60_000 });
+    if (!rate.allowed) return json({ error: "Too many sharing requests." }, 429);
     if (action === "revoke") {
       await revokeEvidenceShare(itemId, userId);
       return json({ ok: true });
@@ -25,8 +27,6 @@ export async function POST(request: Request) {
     if (action !== "create" || confirmPublicDisclosure !== true) return json({ error: "Explicit disclosure consent is required." }, 400);
     if (process.env.AYZO_EVIDENCE_SHARE_ENABLED !== "1") return json({ error: "Evidence sharing unavailable." }, 503);
     if (!await canUseEvidenceLocker(userId)) return json({ error: "Evidence sharing requires AYZO Advanced." }, 403);
-    const rate = await checkRateLimit({ key: "evidence-share-create:" + userId, limit: 10, windowMs: 60_000 });
-    if (!rate.allowed) return json({ error: "Too many sharing requests." }, 429);
     const { data, error } = await supabase.from("evidence_locker_items")
       .select("id,source_saved_analysis_id,snapshot,snapshot_sha256").eq("id", itemId).eq("user_id", userId).maybeSingle();
     if (error) return json({ error: "Unable to load evidence." }, 503);
