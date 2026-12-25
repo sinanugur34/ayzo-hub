@@ -2,9 +2,7 @@ import {
   buildAdvancedReport,
 } from "./advancedReport";
 
-import {
-  parseHistoricalSnapshot,
-} from "./historicalChanges";
+import { resolveReportEvidence, type ReportReceiptContext } from "./reportEvidenceInput";
 
 import {
   isRecord,
@@ -49,6 +47,7 @@ export function handleAdvancedReportRequest({
   planId,
   body,
   generatedAt,
+  receiptContext,
 }: {
   authenticated:
     boolean;
@@ -61,6 +60,7 @@ export function handleAdvancedReportRequest({
 
   generatedAt?:
     string;
+  receiptContext?: ReportReceiptContext;
 }): AdvancedReportRequestResult {
   if (!authenticated) {
     return {
@@ -133,17 +133,17 @@ export function handleAdvancedReportRequest({
       256
     );
 
-  const snapshot =
-    parseHistoricalSnapshot(
-      body.currentSnapshot
-    );
+  const evidence = network && subjectType && subjectValue
+    ? resolveReportEvidence(body, network, subjectType, subjectValue, receiptContext)
+    : null;
+  const snapshot = evidence?.snapshot;
 
   if (
     !network ||
     !subjectType ||
     !subjectValue ||
     !title ||
-    !snapshot
+    !snapshot || !evidence
   ) {
     return {
       status:
@@ -151,7 +151,9 @@ export function handleAdvancedReportRequest({
 
       body: {
         error:
-          "Invalid advanced report fields.",
+          Object.prototype.hasOwnProperty.call(body, "serverEvidenceReceipt")
+          ? "Evidence receipt is invalid, expired or unavailable. Run a new analysis."
+          : "Invalid advanced report fields.",
       },
     };
   }
@@ -181,11 +183,12 @@ export function handleAdvancedReportRequest({
 
       report:
         buildAdvancedReport({
-          title,
+          title: evidence.provenance === "server-engine-snapshot" ? `AYZO ${network} Address Analysis` : title,
           subjectType,
-          subjectValue,
+          subjectValue: evidence.address,
           snapshot,
           generatedAt,
+          provenance: evidence.provenance,
         }),
     },
   };

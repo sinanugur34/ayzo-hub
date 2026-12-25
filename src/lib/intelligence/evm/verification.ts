@@ -1,3 +1,4 @@
+import { observeRuntimeControls } from "./runtimeControls";
 import type {
   EvmContractCodeProvider,
 } from "./provider";
@@ -81,6 +82,8 @@ export async function verifyEvmContract({
     return result;
   }
 
+  const runtimeControls = observeRuntimeControls(result.data.code);
+  if (runtimeControls.coverage === "unavailable") return { ok: false, providerId: result.providerId, latencyMs: result.latencyMs, code: "UPSTREAM_ERROR", error: "Invalid runtime code evidence." };
   return {
     ok: true,
     providerId: result.providerId,
@@ -88,8 +91,8 @@ export async function verifyEvmContract({
     data: {
       networkId: network.networkId,
       address,
-      isContract:
-        result.data.isContract,
+      isContract: runtimeControls.pattern !== "no-code",
+      runtimeControls,
       providerId: result.providerId,
       latencyMs: result.latencyMs,
     },

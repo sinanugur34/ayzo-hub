@@ -124,6 +124,7 @@ type BitcoinCanonicalTransaction = {
 };
 
 type BitcoinSuccess = {
+  serverEvidenceReceipt?: { payload: string; mac: string };
   ok: true;
   network: "bitcoin";
   address: string;
@@ -1421,6 +1422,7 @@ export default function BitcoinIntelligenceReport({
                 subjectValue={address}
                 title="Bitcoin Address Analysis"
                 analysisPayload={historicalSnapshot}
+                serverEvidenceReceipt={data.serverEvidenceReceipt}
                 askEvidencePayload={askEvidencePayload}
               />
       </AnalysisWorkspaceResearchTools>

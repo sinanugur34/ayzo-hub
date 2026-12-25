@@ -163,6 +163,8 @@ import {
   isAuthorizedAnalysisSmokeRequest,
 } from "@/lib/intelligence/analysisSmokeRequest";
 
+import { issueServerEvidenceReceipt } from "@/lib/account/serverEvidenceReceipt";
+
 const EVM_ADDRESS =
   /^0x[0-9a-fA-F]{40}$/;
 
@@ -879,6 +881,28 @@ export async function POST(request: Request) {
         return measured.value;
       };
 
+    const analysisResponse = (result: { status: number; data: unknown }) => {
+      // Issue only on the server engine result, never on request-supplied data.
+      const data = result.data;
+      if (!isDevelopmentTestRequest && result.status === 200 && quota?.userId &&
+          (analysisPlan === "pro" || analysisPlan === "advanced") &&
+          data && typeof data === "object" && !Array.isArray(data) &&
+          (data as Record<string, unknown>).ok === true) {
+        try {
+          const receipt = issueServerEvidenceReceipt({
+            userId: quota.userId, network: resolution.networkId, address,
+            engineResult: data, secret: process.env.AYZO_EVIDENCE_RECEIPT_KEY,
+          });
+          if (receipt) return Response.json({ ...data, serverEvidenceReceipt: receipt }, {
+            status: result.status, headers: { "Cache-Control": "private, no-store" },
+          });
+        } catch {
+          // Receipt availability never changes existing analysis or quota behavior.
+        }
+      }
+      return Response.json(data, { status: result.status });
+    };
+
     /* AYZO_PROVIDER_USAGE_SCOPE_V1 */
     return runMeasuredAnalysis(async () => {
 switch (resolution.engine) {
@@ -903,10 +927,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          { status: result.status }
-        );
+        return analysisResponse(result);
       }
 
       case "evm": {
@@ -929,13 +950,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "bitcoin": {
@@ -956,13 +971,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "dogecoin": {
@@ -983,13 +992,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "litecoin": {
@@ -1010,13 +1013,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "sui": {
@@ -1037,13 +1034,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "cardano": {
@@ -1064,13 +1055,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "aptos": {
@@ -1091,13 +1076,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "near": {
@@ -1118,13 +1097,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "zcash": {
@@ -1145,13 +1118,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "algorand": {
@@ -1172,13 +1139,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "polkadot": {
@@ -1199,13 +1160,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "cosmos": {
@@ -1226,13 +1181,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "injective": {
@@ -1253,13 +1202,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "hedera": {
@@ -1280,13 +1223,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "ton": {
@@ -1307,13 +1244,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "stellar": {
@@ -1334,13 +1265,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "hyperliquid": {
@@ -1361,13 +1286,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "tron": {
@@ -1388,13 +1307,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
 
       case "xrpl": {
@@ -1415,13 +1328,7 @@ switch (resolution.engine) {
           result.data
         );
 
-        return Response.json(
-          result.data,
-          {
-            status:
-              result.status,
-          }
-        );
+        return analysisResponse(result);
       }
     }
 

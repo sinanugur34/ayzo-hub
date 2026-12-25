@@ -57,7 +57,7 @@ function sidecarResponse() {
         33242792,
 
       hash:
-        "0xabc",
+        "0x" + "ab".repeat(32),
     },
   };
 }
@@ -1613,3 +1613,24 @@ test(
     );
   }
 );
+
+test("Polkadot rejects malformed or non-DOT account success envelopes before indexed requests", async () => {
+  for (const malformed of [
+    {},
+    {...sidecarResponse(), tokenSymbol: "KSM"},
+    {...sidecarResponse(), free: null},
+    {...sidecarResponse(), at: {height: 42, hash: "0xabc"}},
+  ]) {
+    let calls = 0;
+    const result = await getPolkadotEvidence({address: ADDRESS, analysisPlan: "free"}, {
+      fetchImpl: async () => { calls++; return json(malformed); },
+      sidecarUrl: "https://sidecar.test/",
+      subscanUrl: "https://subscan.test",
+      subscanApiKey: "test-only",
+      timeoutMs: 1000,
+    });
+    assert.equal(calls, 1);
+    assert.equal(result.ok, false);
+    if (!result.ok) assert.equal(result.code, "MALFORMED_RESPONSE");
+  }
+});

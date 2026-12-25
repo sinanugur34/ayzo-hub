@@ -7,9 +7,11 @@ import {
 
 export default function EvidenceLockerQuickAdd({
   ensureSavedAnalysis,
+  serverEvidenceReceipt,
 }: {
   ensureSavedAnalysis:
     () => Promise<string | null>;
+  serverEvidenceReceipt?: { payload: string; mac: string };
 }) {
   const [
     allowed,
@@ -107,6 +109,7 @@ export default function EvidenceLockerQuickAdd({
             body:
               JSON.stringify({
                 savedAnalysisId,
+                serverEvidenceReceipt,
               }),
           }
         );
@@ -130,8 +133,10 @@ export default function EvidenceLockerQuickAdd({
         setMessage(
           response.status ===
             409
-            ? "Evidence is already locked."
-            : "Evidence locked with SHA-256 fingerprint."
+            ? "An item for this saved analysis already exists; its provenance has not changed. Review it in Evidence Locker."
+            : body?.item?.verification === "server-authenticated"
+              ? "Server-authenticated snapshot locked. Its seal is checked when retrieved."
+              : "Snapshot locked. Its source is not authenticated."
         );
 
         return;
@@ -165,7 +170,7 @@ export default function EvidenceLockerQuickAdd({
           </div>
 
           <p className="mt-2 text-xs leading-5 text-zinc-500">
-            Capture an immutable snapshot of this saved analysis with a SHA-256 fingerprint.
+            {serverEvidenceReceipt ? "Lock the server-issued evidence snapshot. The receipt must still be valid." : "Lock a saved analysis with a SHA-256 fingerprint. Its source is not authenticated."}
           </p>
         </div>
 

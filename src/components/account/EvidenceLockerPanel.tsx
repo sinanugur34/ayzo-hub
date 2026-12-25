@@ -18,6 +18,7 @@ type LockerItem = {
     };
   };
   snapshot_sha256: string;
+  verification?: "server-authenticated" | "legacy-unverified" | "integrity-mismatch" | "verification-unavailable" | "invalid-seal";
   locked_at: string;
 };
 
@@ -48,6 +49,10 @@ export default function EvidenceLockerPanel() {
   ] =
     useState("");
 
+  const [share, setShare] = useState<{ itemId: string; url: string; expiresAt: string } | null>(null);
+  const [shareBusy, setShareBusy] = useState(false);
+  const [shareMessage, setShareMessage] = useState("");
+
   const load =
     useCallback(async () => {
       setError("");
@@ -75,6 +80,7 @@ export default function EvidenceLockerPanel() {
           response.status ===
           403
         ) {
+          setItems([]);
           setLockedOut(
             true
           );
@@ -82,6 +88,7 @@ export default function EvidenceLockerPanel() {
         }
 
         if (!response.ok) {
+          setItems([]);
           setError(
             typeof body?.error ===
               "string"
@@ -103,6 +110,7 @@ export default function EvidenceLockerPanel() {
             : []
         );
       } catch {
+        setItems([]);
         setError(
           "Unable to load Evidence Locker."
         );
@@ -128,6 +136,40 @@ export default function EvidenceLockerPanel() {
         true;
     };
   }, [load]);
+
+  function downloadSnapshot(item: LockerItem) {
+    // This is a readable record, not a publicly signed report or an exact-byte checksum file.
+    const blob = new Blob([JSON.stringify({ snapshot: item.snapshot, snapshotSha256: item.snapshot_sha256, verificationAtRetrieval: item.verification ?? "verification-unavailable", lockedAt: item.locked_at }, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `ayzo-locker-${item.id}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function manageShare(itemId: string, action: "create" | "revoke") {
+    if (shareBusy) return;
+    if (action === "create" && !window.confirm("Anyone holding the link can see the exact research subject and bounded evidence for up to 24 hours. Creating a new link revokes any previous link for this item. Continue?")) return;
+    setShareBusy(true);
+    setShare(null);
+    setShareMessage("");
+    try {
+      const response = await fetch("/api/account/evidence-share", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId, action, confirmPublicDisclosure: action === "create" }),
+      });
+      const body = await response.json();
+      if (!response.ok) throw Error(typeof body?.error === "string" ? body.error : "Sharing unavailable.");
+      if (action === "create") {
+        if (typeof body.shareCode !== "string" || !/^[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}$/.test(body.shareCode)) throw Error("Invalid share response.");
+        setShare({ itemId, url: window.location.origin + "/evidence-share#" + body.shareCode, expiresAt: String(body.expiresAt) });
+      } else setShareMessage("Share revoked if active.");
+    } catch (error) { setShareMessage(error instanceof Error ? error.message : "Sharing unavailable."); }
+    finally { setShareBusy(false); }
+  }
 
   async function removeItem(
     itemId: string
@@ -160,6 +202,7 @@ export default function EvidenceLockerPanel() {
       return;
     }
 
+    setShare(current => current?.itemId === itemId ? null : current);
     await load();
   }
 
@@ -174,7 +217,7 @@ export default function EvidenceLockerPanel() {
       </h2>
 
       <p className="mt-2 text-xs leading-5 text-zinc-500">
-        Preserve immutable snapshots of important analyses with SHA-256 fingerprints.
+        Preserve snapshots of important analyses and review their integrity and source status. A matching fingerprint alone does not authenticate evidence.
       </p>
 
       {loading ? (
@@ -231,6 +274,18 @@ export default function EvidenceLockerPanel() {
                           "evidence"}
                       </div>
 
+                      <p className="mt-2 text-xs text-zinc-300">
+                        {item.verification === "server-authenticated"
+                          ? "Server-authenticated snapshot"
+                          : item.verification === "legacy-unverified"
+                            ? "Source not authenticated (legacy or client-submitted)"
+                            : item.verification === "integrity-mismatch"
+                              ? "Snapshot integrity mismatch"
+                              : item.verification === "invalid-seal"
+                                ? "Server seal invalid"
+                                : "Source verification unavailable"}
+                      </p>
+                      <p className="mt-1 text-xs text-zinc-500">Locked: {item.locked_at}</p>
                       <div className="mt-3 break-all font-mono text-[10px] text-zinc-700">
                         SHA-256{" "}
                         {
@@ -239,6 +294,12 @@ export default function EvidenceLockerPanel() {
                       </div>
                     </div>
 
+                    <div className="flex flex-wrap gap-3">
+                    {item.verification === "server-authenticated" || item.verification === "legacy-unverified" ? (
+                      <button type="button" onClick={() => downloadSnapshot(item)} className="text-xs text-violet-300">Download snapshot JSON</button>
+                    ) : null}
+                    {item.verification === "server-authenticated" && <button type="button" disabled={shareBusy} onClick={() => manageShare(item.id, "create")} className="text-xs text-violet-300">Create 24h share link</button>}
+                    <button type="button" disabled={shareBusy} onClick={() => manageShare(item.id, "revoke")} className="text-xs text-zinc-400">Revoke share</button>
                     <button
                       type="button"
                       onClick={() =>
@@ -250,6 +311,7 @@ export default function EvidenceLockerPanel() {
                     >
                       Remove
                     </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -258,6 +320,12 @@ export default function EvidenceLockerPanel() {
         </div>
       )}
 
+      {share && <div className="mt-4 rounded-xl border border-zinc-800 p-4">
+        <p className="text-xs text-zinc-300">Share link (expires {share.expiresAt}). Keep this link private until you choose to send it.</p>
+        <input readOnly value={share.url} aria-label="Share link" className="mt-2 w-full rounded-lg bg-black/40 p-2 text-xs" onFocus={event => event.target.select()} />
+        <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(share.url); setShareMessage("Link copied."); } catch { setShareMessage("Copy the displayed link manually."); } }} className="mt-2 text-xs text-violet-300">Copy link</button>
+      </div>}
+      {shareMessage && <p role="status" className="mt-3 text-xs text-zinc-300">{shareMessage}</p>}
       {error && (
         <div className="mt-4 text-xs text-rose-300">
           {error}

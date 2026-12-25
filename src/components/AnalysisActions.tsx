@@ -9,6 +9,7 @@ import InvestigationTimelinePanel from "@/components/InvestigationTimelinePanel"
 import AskAyzoPanel from "@/components/AskAyzoPanel";
 import CaseQuickAdd from "@/components/CaseQuickAdd";
 import EvidenceLockerQuickAdd from "@/components/EvidenceLockerQuickAdd";
+import type { SignedExportManifest } from "@/lib/account/evidenceExportSignature";
 import SmartAlertQuickAdd from "@/components/SmartAlertQuickAdd";
 
 import {
@@ -40,7 +41,8 @@ type AuthState =
 
 type DataExportFormat =
   | "json"
-  | "csv";
+  | "csv"
+  | "pdf";
 
 type DataExportResponse = {
   version: 1;
@@ -52,9 +54,18 @@ type DataExportResponse = {
     string;
   content:
     string;
+  integrity: {
+    algorithm: "SHA-256";
+    encoding: "hex";
+    digest: string;
+    byteLength: number;
+    scope: "export-utf8-bytes" | "export-pdf-bytes";
+    provenance: "client-submitted-snapshot" | "server-engine-snapshot";
+  };
 };
 
 type AdvancedReport = {
+  provenance: "client-submitted-snapshot" | "server-engine-snapshot";
   version: 1;
   reportType: "advanced-analysis";
   generatedAt: string;
@@ -121,6 +132,7 @@ type Props = {
   subjectValue: string;
   title: string;
   analysisPayload?: unknown;
+  serverEvidenceReceipt?: { payload: string; mac: string };
   entityEvidencePayload?: unknown;
   askEvidencePayload?: unknown;
 };
@@ -131,6 +143,7 @@ export default function AnalysisActions({
   subjectValue,
   title,
   analysisPayload,
+  serverEvidenceReceipt,
   entityEvidencePayload,
   askEvidencePayload,
 }: Props) {
@@ -249,6 +262,16 @@ export default function AnalysisActions({
     setExportError,
   ] =
     useState("");
+
+  const [exportChecksum, setExportChecksum] = useState<{
+    filename: string;
+    digest: string;
+    provenance: "client-submitted-snapshot" | "server-engine-snapshot";
+    signature: SignedExportManifest | null;
+    network: string;
+    subjectValue: string;
+    subjectType: string;
+  } | null>(null);
 
   useEffect(() => {
     let cancelled =
@@ -529,6 +552,7 @@ export default function AnalysisActions({
                 title,
                 currentSnapshot:
                   analysisPayload,
+                serverEvidenceReceipt,
               }),
           }
         );
@@ -607,6 +631,7 @@ export default function AnalysisActions({
     );
 
     setExportError("");
+    setExportChecksum(null);
 
     try {
       const response =
@@ -633,6 +658,7 @@ export default function AnalysisActions({
                 format,
                 currentSnapshot:
                   analysisPayload,
+                serverEvidenceReceipt,
               }),
           }
         );
@@ -702,16 +728,38 @@ export default function AnalysisActions({
         return;
       }
 
-      const blob =
-        new Blob(
-          [
-            data.content,
-          ],
-          {
-            type:
-              data.contentType,
-          }
-        );
+      const isPdf = format === "pdf";
+      if (isPdf && (data.contentType !== "application/pdf" || data.content.length > 6 * 1024 * 1024)) {
+        setExportError("Invalid PDF response.");
+        return;
+      }
+      const blob = new Blob(
+        [isPdf ? Uint8Array.from(atob(data.content), c => c.charCodeAt(0)) : data.content],
+        { type: data.contentType }
+      );
+
+      const integrity = data.integrity;
+      if (
+        !integrity ||
+        integrity.algorithm !== "SHA-256" ||
+        integrity.encoding !== "hex" ||
+        integrity.scope !== (isPdf ? "export-pdf-bytes" : "export-utf8-bytes") ||
+        integrity.provenance !== (serverEvidenceReceipt ? "server-engine-snapshot" : "client-submitted-snapshot") ||
+        typeof integrity.digest !== "string" ||
+        !/^[a-f0-9]{64}$/.test(integrity.digest) ||
+        integrity.byteLength !== blob.size ||
+        !/^[a-z0-9-]+\.(json|csv|pdf)$/.test(data.filename) || !data.filename.endsWith("." + format)
+      ) {
+        setExportError("Missing or invalid export integrity metadata.");
+        return;
+      }
+
+      const hash = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
+      const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+      if (digest !== integrity.digest) {
+        setExportError("Export integrity check failed. No file was downloaded.");
+        return;
+      }
 
       const url =
         URL.createObjectURL(
@@ -739,9 +787,16 @@ export default function AnalysisActions({
       link.click();
       link.remove();
 
-      URL.revokeObjectURL(
-        url
-      );
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const candidate = body.signature as SignedExportManifest | null | undefined;
+      // Metadata consistency only. Independent verification uses the published public key.
+      const signature = candidate?.version === 1 && candidate.algorithm === "Ed25519" &&
+        candidate.filename === data.filename && candidate.sha256 === digest &&
+        candidate.byteLength === blob.size && candidate.provenance === "server-engine-snapshot" &&
+        integrity.provenance === "server-engine-snapshot" &&
+        /^[a-f0-9]{64}$/.test(candidate.keyId) &&
+        /^[A-Za-z0-9_-]{86}$/.test(candidate.signature) ? candidate : null;
+      setExportChecksum({ filename: data.filename, digest, provenance: integrity.provenance, signature, network, subjectValue, subjectType });
     } catch {
       setExportError(
         "Unable to export analysis data."
@@ -751,6 +806,37 @@ export default function AnalysisActions({
         null
       );
     }
+  }
+
+  function downloadExportChecksum() {
+    if (!exportChecksum || exportChecksum.network !== network ||
+        exportChecksum.subjectValue !== subjectValue ||
+        exportChecksum.subjectType !== subjectType) return;
+    const blob = new Blob([`${exportChecksum.digest}  ${exportChecksum.filename}\n`], {
+      type: "text/plain; charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = exportChecksum.filename + ".sha256";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadExportSignature() {
+    if (!exportChecksum?.signature || exportChecksum.network !== network ||
+        exportChecksum.subjectValue !== subjectValue || exportChecksum.subjectType !== subjectType) return;
+    const blob = new Blob([JSON.stringify(exportChecksum.signature, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = exportChecksum.filename + ".signature.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function addItem(
@@ -1261,6 +1347,8 @@ export default function AnalysisActions({
       />
 
       <EvidenceLockerQuickAdd
+        key={`${network}:${subjectType}:${subjectValue}:${serverEvidenceReceipt?.mac ?? "legacy"}`}
+        serverEvidenceReceipt={serverEvidenceReceipt}
         ensureSavedAnalysis={
           saveAnalysis
         }
@@ -1324,6 +1412,7 @@ export default function AnalysisActions({
               <h4 className="mt-2 text-sm font-semibold text-zinc-100">
                 Evidence-first investigation report
               </h4>
+              {report && <p className="mt-1 text-xs text-zinc-400">{report.provenance === "server-engine-snapshot" ? "Server-authenticated snapshot (not a signed report)" : "Client-submitted snapshot"}</p>}
             </div>
 
             {report && (
@@ -1366,6 +1455,10 @@ export default function AnalysisActions({
                     : "Export CSV"}
                 </button>
 
+                <button type="button" onClick={() => exportData("pdf")} disabled={exportLoading !== null} className="rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-300 transition hover:bg-zinc-900 disabled:cursor-default disabled:opacity-50">
+                  {exportLoading === "pdf" ? "Exporting..." : "Export PDF"}
+                </button>
+
                 <button
                   type="button"
                   onClick={() =>
@@ -1393,6 +1486,28 @@ export default function AnalysisActions({
           {exportError && (
             <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 text-xs leading-5 text-amber-200">
               {exportError}
+            </div>
+          )}
+
+          {exportChecksum && exportChecksum.network === network &&
+            exportChecksum.subjectValue === subjectValue &&
+            exportChecksum.subjectType === subjectType && (
+            <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-950/70 p-3 text-xs leading-5 text-zinc-300">
+              <p className="font-medium text-emerald-300">SHA-256 matches the exported bytes</p>
+              <p className="mt-1 break-all">{exportChecksum.filename}</p>
+              <p className="mt-1 break-all font-mono text-zinc-400">{exportChecksum.digest}</p>
+              <p className="mt-2 text-zinc-400">
+                Keep the original checksum separately. A match confirms byte consistency only, not AYZO authorship or blockchain evidence authenticity. {exportChecksum.provenance === "server-engine-snapshot" ? " The server authenticated the source snapshot receipt." : " This export uses a client-submitted snapshot."}
+              </p>
+              <button type="button" onClick={downloadExportChecksum} className="mt-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">
+                Download SHA-256 checksum
+              </button>
+              {exportChecksum.signature ? (
+                <div className="mt-2">
+                  <p>Detached Ed25519 signature available. Verify independently using the trusted AYZO public key; the browser has checked the file hash, not the signature.</p>
+                  <button type="button" onClick={downloadExportSignature} className="mt-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">Download signature manifest</button>
+                </div>
+              ) : <p className="mt-2">No detached digital signature available.</p>}
             </div>
           )}
 

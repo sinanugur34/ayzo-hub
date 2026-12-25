@@ -1,4 +1,5 @@
 import { isAddress } from "@solana/kit";
+import { observeMintControls, LEGACY_TOKEN_PROGRAM, TOKEN_2022_PROGRAM } from "@/lib/intelligence/solana/mintControls";
 import {
   checkRateLimit,
   getClientIp,
@@ -131,6 +132,16 @@ export async function POST(request: Request) {
     }
 
     const info = parsed.info;
+    if (account.owner !== LEGACY_TOKEN_PROGRAM && account.owner !== TOKEN_2022_PROGRAM) {
+      return Response.json({ ok: false, error: "Account owner is not a recognized SPL token program." }, { status: 422 });
+    }
+    const validAuthority = (value: unknown) => value === null || (typeof value === "string" && isAddress(value));
+    if (!validAuthority(info.mintAuthority) || !validAuthority(info.freezeAuthority) ||
+        typeof info.supply !== "string" || !/^\d{1,20}$/.test(info.supply) ||
+        !Number.isInteger(info.decimals) || info.decimals < 0 || info.decimals > 255 ||
+        typeof info.isInitialized !== "boolean") {
+      return Response.json({ ok: false, error: "Mint evidence is incomplete or malformed." }, { status: 502 });
+    }
 
     return Response.json({
       ok: true,
@@ -141,6 +152,7 @@ export async function POST(request: Request) {
       accountOwner: account.owner ?? null,
       executable: account.executable ?? false,
       lamports: account.lamports ?? null,
+      mintControls: observeMintControls(account.owner, info, accountResult?.context?.slot),
       mint: {
         supply: info.supply,
         decimals: info.decimals,

@@ -1,5 +1,6 @@
 "use client";
 
+import { readServerEvidenceReceipt } from "@/lib/account/receiptTransport";
 import {
   useEffect,
   useMemo,
@@ -461,6 +462,7 @@ export default function PolkadotIntelligenceReport({
       <div className="border-t border-zinc-900 p-6 sm:p-8">
         <AnalysisWorkspaceResearchTools>
           <AnalysisActions
+            serverEvidenceReceipt={readServerEvidenceReceipt(data)}
             network="polkadot"
             subjectType="wallet"
             subjectValue={

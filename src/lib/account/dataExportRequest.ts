@@ -10,9 +10,7 @@ import type {
   DataExportFormat,
 } from "./dataExport";
 
-import {
-  parseHistoricalSnapshot,
-} from "./historicalChanges";
+import { resolveReportEvidence, type ReportReceiptContext } from "./reportEvidenceInput";
 
 import {
   isRecord,
@@ -74,6 +72,7 @@ export function handleDataExportRequest({
   planId,
   body,
   generatedAt,
+  receiptContext,
 }: {
   authenticated:
     boolean;
@@ -86,6 +85,7 @@ export function handleDataExportRequest({
 
   generatedAt?:
     string;
+  receiptContext?: ReportReceiptContext;
 }): DataExportRequestResult {
   if (!authenticated) {
     return {
@@ -163,10 +163,10 @@ export function handleDataExportRequest({
       body.format
     );
 
-  const snapshot =
-    parseHistoricalSnapshot(
-      body.currentSnapshot
-    );
+  const evidence = network && subjectType && subjectValue
+    ? resolveReportEvidence(body, network, subjectType, subjectValue, receiptContext)
+    : null;
+  const snapshot = evidence?.snapshot;
 
   if (
     !network ||
@@ -174,7 +174,7 @@ export function handleDataExportRequest({
     !subjectValue ||
     !title ||
     !format ||
-    !snapshot
+    !snapshot || !evidence
   ) {
     return {
       status:
@@ -182,7 +182,9 @@ export function handleDataExportRequest({
 
       body: {
         error:
-          "Invalid data export fields.",
+          Object.prototype.hasOwnProperty.call(body, "serverEvidenceReceipt")
+          ? "Evidence receipt is invalid, expired or unavailable. Run a new analysis."
+          : "Invalid data export fields.",
       },
     };
   }
@@ -204,11 +206,12 @@ export function handleDataExportRequest({
 
   const report =
     buildAdvancedReport({
-      title,
+      title: evidence.provenance === "server-engine-snapshot" ? `AYZO ${network} Address Analysis` : title,
       subjectType,
-      subjectValue,
+      subjectValue: evidence.address,
       snapshot,
       generatedAt,
+      provenance: evidence.provenance,
     });
 
   return {
