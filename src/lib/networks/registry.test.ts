@@ -4,6 +4,8 @@ import test from "node:test";
 import {
   NETWORKS,
   NETWORK_IDS,
+  getNetwork,
+  isNetworkId,
 } from "./registry";
 
 test(
@@ -706,3 +708,16 @@ test(
     );
   }
 );
+
+
+test("rejects unknown and inherited network keys", () => {
+  for (const value of ["", "unknown", "__proto__", "constructor", "toString", "hasOwnProperty"]) {
+    assert.equal(isNetworkId(value), false);
+    assert.equal(getNetwork(value), null);
+  }
+
+  for (const id of NETWORK_IDS) {
+    assert.equal(isNetworkId(id), true);
+    assert.equal(getNetwork(id), NETWORKS[id]);
+  }
+});
