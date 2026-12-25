@@ -9,6 +9,7 @@ import InvestigationTimelinePanel from "@/components/InvestigationTimelinePanel"
 import AskAyzoPanel from "@/components/AskAyzoPanel";
 import CaseQuickAdd from "@/components/CaseQuickAdd";
 import EvidenceLockerQuickAdd from "@/components/EvidenceLockerQuickAdd";
+import type { SignedExportManifest } from "@/lib/account/evidenceExportSignature";
 import SmartAlertQuickAdd from "@/components/SmartAlertQuickAdd";
 
 import {
@@ -266,6 +267,7 @@ export default function AnalysisActions({
     filename: string;
     digest: string;
     provenance: "client-submitted-snapshot" | "server-engine-snapshot";
+    signature: SignedExportManifest | null;
     network: string;
     subjectValue: string;
     subjectType: string;
@@ -786,7 +788,15 @@ export default function AnalysisActions({
       link.remove();
 
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setExportChecksum({ filename: data.filename, digest, provenance: integrity.provenance, network, subjectValue, subjectType });
+      const candidate = body.signature as SignedExportManifest | null | undefined;
+      // Metadata consistency only. Independent verification uses the published public key.
+      const signature = candidate?.version === 1 && candidate.algorithm === "Ed25519" &&
+        candidate.filename === data.filename && candidate.sha256 === digest &&
+        candidate.byteLength === blob.size && candidate.provenance === "server-engine-snapshot" &&
+        integrity.provenance === "server-engine-snapshot" &&
+        /^[a-f0-9]{64}$/.test(candidate.keyId) &&
+        /^[A-Za-z0-9_-]{86}$/.test(candidate.signature) ? candidate : null;
+      setExportChecksum({ filename: data.filename, digest, provenance: integrity.provenance, signature, network, subjectValue, subjectType });
     } catch {
       setExportError(
         "Unable to export analysis data."
@@ -809,6 +819,20 @@ export default function AnalysisActions({
     const link = document.createElement("a");
     link.href = url;
     link.download = exportChecksum.filename + ".sha256";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function downloadExportSignature() {
+    if (!exportChecksum?.signature || exportChecksum.network !== network ||
+        exportChecksum.subjectValue !== subjectValue || exportChecksum.subjectType !== subjectType) return;
+    const blob = new Blob([JSON.stringify(exportChecksum.signature, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = exportChecksum.filename + ".signature.json";
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -1473,11 +1497,17 @@ export default function AnalysisActions({
               <p className="mt-1 break-all">{exportChecksum.filename}</p>
               <p className="mt-1 break-all font-mono text-zinc-400">{exportChecksum.digest}</p>
               <p className="mt-2 text-zinc-400">
-                Keep the original checksum separately. A match confirms byte consistency only, not AYZO authorship or blockchain evidence authenticity. {exportChecksum.provenance === "server-engine-snapshot" ? " The server authenticated the source snapshot receipt; this file is not digitally signed." : " This export uses a client-submitted snapshot."}
+                Keep the original checksum separately. A match confirms byte consistency only, not AYZO authorship or blockchain evidence authenticity. {exportChecksum.provenance === "server-engine-snapshot" ? " The server authenticated the source snapshot receipt." : " This export uses a client-submitted snapshot."}
               </p>
               <button type="button" onClick={downloadExportChecksum} className="mt-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">
                 Download SHA-256 checksum
               </button>
+              {exportChecksum.signature ? (
+                <div className="mt-2">
+                  <p>Detached Ed25519 signature available. Verify independently using the trusted AYZO public key; the browser has checked the file hash, not the signature.</p>
+                  <button type="button" onClick={downloadExportSignature} className="mt-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">Download signature manifest</button>
+                </div>
+              ) : <p className="mt-2">No detached digital signature available.</p>}
             </div>
           )}
 
