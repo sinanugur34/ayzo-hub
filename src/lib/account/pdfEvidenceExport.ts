@@ -4,6 +4,7 @@ import roboto from "pdfmake/fonts/Roboto";
 import { handleAdvancedReportRequest } from "./advancedReportRequest";
 import { planHasFeature } from "../plans/registry";
 import type { PlanId } from "../plans/types";
+import type { ReportReceiptContext } from "./reportEvidenceInput";
 import type { AdvancedReportV1 } from "./advancedReport";
 import { buildDataExport } from "./dataExport";
 
@@ -31,6 +32,7 @@ export async function renderEvidencePdf(report: AdvancedReportV1): Promise<Buffe
   if (Buffer.byteLength(JSON.stringify(report), "utf8") > MAX_REPORT_BYTES) {
     throw new Error("Report exceeds PDF size limit.");
   }
+  const provenanceLabel = report.provenance === "server-engine-snapshot" ? "Server-authenticated snapshot" : "Client-submitted snapshot";
   const section = (text: string) => ({ text, style: "section" });
   const line = (label: string, value: string | number | null) => ({
     text: [{ text: display(label) + ": ", bold: true }, display(value)],
@@ -46,13 +48,13 @@ export async function renderEvidencePdf(report: AdvancedReportV1): Promise<Buffe
     },
     header: { text: "AYZO   /   EVIDENCE REPORT", color: "#64748b", fontSize: 9, margin: [42, 20, 42, 0] },
     footer: (page: number, pages: number) => ({
-      text: `Client-submitted snapshot | Not digitally signed     ${page} / ${pages}`,
+      text: `${provenanceLabel} | Not digitally signed     ${page} / ${pages}`,
       fontSize: 8, color: "#64748b", margin: [42, 14, 42, 0],
     }),
-    info: { title: "AYZO Evidence Report", subject: "Client-submitted snapshot" },
+    info: { title: "AYZO Evidence Report", subject: provenanceLabel },
     content: [
       { text: display(report.title), style: "title" },
-      { text: "Client-submitted snapshot. This is not independently authenticated blockchain evidence.", bold: true, color: "#89501d", margin: [0, 0, 0, 12] },
+      { text: provenanceLabel + ". This is not independently authenticated blockchain evidence.", bold: true, color: "#89501d", margin: [0, 0, 0, 12] },
       section("Subject and coverage"),
       line("Network", report.subject.network),
       line("Subject type", report.subject.type),
@@ -89,6 +91,7 @@ export async function handlePdfEvidenceExport(input: {
   planId: PlanId;
   body: unknown;
   generatedAt?: string;
+  receiptContext?: ReportReceiptContext;
 }) {
   if (!input.authenticated) return { status: 401, body: { error: "Unauthorized" } };
   if (!planHasFeature(input.planId, "dataExport")) {
@@ -117,7 +120,7 @@ export async function handlePdfEvidenceExport(input: {
           digest: createHash("sha256").update(bytes).digest("hex"),
           byteLength: bytes.length,
           scope: "export-pdf-bytes",
-          provenance: "client-submitted-snapshot",
+          provenance: report.provenance,
         },
       } },
     };
