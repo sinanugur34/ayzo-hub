@@ -11,11 +11,15 @@ test(
         "utf8"
       );
 
-    assert.ok(
-      css.includes(
-        "#050506 0"
-      )
-    );
+    const page = fs.readFileSync("src/app/page.tsx", "utf8");
+    const heroBackground = page.match(/<main className="[^"]*bg-\[(#[0-9a-f]{6})\]/i)?.[1];
+    assert.equal(heroBackground, "#080f17");
+    for (const selector of [".layout", ".rail"]) {
+      const block = css.match(new RegExp(`\\${selector}\\s*\\{([^}]+)\\}`))?.[1];
+      assert.ok(block, `Missing ${selector} styles`);
+      assert.ok(block.includes("linear-gradient("));
+      assert.ok(block.includes(`${heroBackground} 0,`));
+    }
 
     assert.ok(
       css.includes(
