@@ -881,7 +881,7 @@ export async function POST(request: Request) {
         return measured.value;
       };
 
-    function analysisResponse(result: { status: number; data: unknown }) {
+    const analysisResponse = (result: { status: number; data: unknown }) => {
       // Issue only on the server engine result, never on request-supplied data.
       const data = result.data;
       if (!isDevelopmentTestRequest && result.status === 200 && quota?.userId &&
@@ -901,7 +901,7 @@ export async function POST(request: Request) {
         }
       }
       return Response.json(data, { status: result.status });
-    }
+    };
 
     /* AYZO_PROVIDER_USAGE_SCOPE_V1 */
     return runMeasuredAnalysis(async () => {
