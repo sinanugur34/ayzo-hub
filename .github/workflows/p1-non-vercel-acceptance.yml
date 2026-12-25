@@ -2,6 +2,7 @@ name: P1 non-Vercel acceptance
 on:
   push:
     branches: [audit/p1-non-vercel-acceptance]
+    paths: [scripts/p1-public-network-probes.ts, scripts/p1-pdf-render-acceptance.ts]
 permissions:
   contents: read
 jobs:

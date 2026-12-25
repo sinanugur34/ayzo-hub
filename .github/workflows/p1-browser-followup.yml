@@ -1,0 +1,45 @@
+name: P1 Polkadot and browser follow-up
+on:
+  push:
+    branches: [audit/p1-non-vercel-acceptance]
+    paths: [scripts/p1-polkadot-live.mjs, scripts/p1-browser-acceptance.mjs, .github/workflows/p1-browser-followup.yml]
+permissions:
+  contents: read
+jobs:
+  polkadot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.10.0"
+      - run: node scripts/p1-polkadot-live.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CI: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      SENTRY_AUTH_TOKEN: ""
+      AYZO_EVIDENCE_SHARE_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.10.0"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Local Chrome desktop and mobile viewport consent checks
+        run: |
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3180 >/tmp/ayzo-next.log 2>&1 &
+          server=$!
+          google-chrome --headless=new --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9222 --user-data-dir="$(mktemp -d)" about:blank >/tmp/ayzo-chrome.log 2>&1 &
+          chrome=$!
+          trap 'kill "$server" "$chrome" 2>/dev/null || true' EXIT
+          node scripts/p1-browser-acceptance.mjs
