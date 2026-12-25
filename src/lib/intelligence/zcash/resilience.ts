@@ -11,6 +11,10 @@ import type {
   ZcashProviderResult,
 } from "./types";
 
+import {
+  getZcashZecblockEvidence,
+} from "./zecblock";
+
 type Loader =
   (
     input:
@@ -33,6 +37,9 @@ export async function getZcashResilientEvidence(
       Loader;
 
     fallback?:
+      Loader;
+
+    keylessFallback?:
       Loader;
   } = {}
 ): Promise<
@@ -78,7 +85,25 @@ export async function getZcashResilientEvidence(
       input
     );
 
-  return fallback.ok
-    ? fallback
+  if (
+    fallback.ok
+  ) {
+    return fallback;
+  }
+
+  /*
+   * NOWNodes answers only when its API key is
+   * configured. ZecBlock needs none.
+   */
+  const keylessFallback =
+    await (
+      deps.keylessFallback ??
+      getZcashZecblockEvidence
+    )(
+      input
+    );
+
+  return keylessFallback.ok
+    ? keylessFallback
     : primary;
 }
