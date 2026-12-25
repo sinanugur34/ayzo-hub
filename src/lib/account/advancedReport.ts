@@ -2,6 +2,8 @@ import type {
   HistoricalSnapshotV1,
 } from "./historicalSnapshot";
 
+import type { ReportProvenance } from "./reportEvidenceInput";
+
 export const ADVANCED_REPORT_SCHEMA_VERSION =
   1 as const;
 
@@ -36,6 +38,7 @@ export type AdvancedReportFinding = {
 };
 
 export type AdvancedReportV1 = {
+  provenance: ReportProvenance;
   version:
     typeof ADVANCED_REPORT_SCHEMA_VERSION;
 
@@ -110,6 +113,8 @@ export type BuildAdvancedReportInput = {
 
   snapshot:
     HistoricalSnapshotV1;
+
+  provenance?: ReportProvenance;
 
   generatedAt?:
     string;
@@ -394,6 +399,8 @@ export function buildAdvancedReport(
     reportType:
       "advanced-analysis",
 
+    provenance: input.provenance ?? "client-submitted-snapshot",
+
     generatedAt,
 
     title,
@@ -451,7 +458,9 @@ export function buildAdvancedReport(
       ),
 
     methodology: [
-      "This report is generated from the client-submitted AYZO analysis snapshot. The server formats this snapshot but does not independently authenticate its origin or re-fetch on-chain evidence for this report.",
+      input.provenance === "server-engine-snapshot"
+        ? "The server authenticated an account-bound receipt for its bounded EVM engine snapshot. The capture time is receipt issuance; the report does not re-fetch or independently verify blockchain evidence."
+        : "This report is generated from the client-submitted AYZO analysis snapshot. The server formats this snapshot but does not independently authenticate its origin or re-fetch on-chain evidence for this report.",
       "Module states, metrics and findings are preserved as evidence summaries rather than converted into ownership, identity, intent or trading conclusions.",
       "The report does not combine incomparable asset values or estimate fiat value unless such data is explicitly present in a future evidence contract.",
     ],
