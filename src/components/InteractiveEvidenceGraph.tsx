@@ -758,7 +758,7 @@ export default function InteractiveEvidenceGraph({
               >
                 <path
                   d="M0 0 L6 3.5 L0 7 Z"
-                  fill="#63ddf1"
+                  fill="#22d3ee"
                 />
               </marker>
 
@@ -772,7 +772,7 @@ export default function InteractiveEvidenceGraph({
               >
                 <path
                   d="M0 0 L6 3.5 L0 7 Z"
-                  fill="#ac96fb"
+                  fill="#93b7ff"
                 />
               </marker>
             </defs>

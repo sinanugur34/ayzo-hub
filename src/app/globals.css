@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #080f17;
+  --foreground: #eaf8ff;
+  --ayzo-surface: #101e2b;
+  --ayzo-accent: #22d3ee;
+  --ayzo-accent-soft: #94eaf5;
 }
 
 @theme inline {
@@ -12,11 +16,52 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* AYZO Arctic: legacy utility names resolve to one central brand palette. */
+@theme {
+  --color-violet-50: #ecfeff;
+  --color-violet-100: #cffafe;
+  --color-violet-200: #a5f3fc;
+  --color-violet-300: #94eaf5;
+  --color-violet-400: #22d3ee;
+  --color-violet-500: #0891b2;
+  --color-violet-600: #0e7490;
+  --color-violet-700: #155e75;
+  --color-violet-800: #164e63;
+  --color-violet-900: #164052;
+  --color-violet-950: #102733;
+  --color-purple-50: #ecfeff;
+  --color-purple-100: #cffafe;
+  --color-purple-200: #a5f3fc;
+  --color-purple-300: #94eaf5;
+  --color-purple-400: #22d3ee;
+  --color-purple-500: #0891b2;
+  --color-purple-600: #0e7490;
+  --color-purple-700: #155e75;
+  --color-purple-800: #164e63;
+  --color-purple-900: #164052;
+  --color-purple-950: #102733;
+  --color-fuchsia-50: #ecfeff;
+  --color-fuchsia-100: #cffafe;
+  --color-fuchsia-200: #a5f3fc;
+  --color-fuchsia-300: #94eaf5;
+  --color-fuchsia-400: #22d3ee;
+  --color-fuchsia-500: #0891b2;
+  --color-fuchsia-600: #0e7490;
+  --color-fuchsia-700: #155e75;
+  --color-fuchsia-800: #164e63;
+  --color-fuchsia-900: #164052;
+  --color-fuchsia-950: #102733;
+  --color-zinc-50: #f5fbff;
+  --color-zinc-100: #eaf8ff;
+  --color-zinc-200: #d2e2ed;
+  --color-zinc-300: #b7c9d8;
+  --color-zinc-400: #9fb3c3;
+  --color-zinc-500: #8197a9;
+  --color-zinc-600: #698092;
+  --color-zinc-700: #43596b;
+  --color-zinc-800: #293d4d;
+  --color-zinc-900: #192c3b;
+  --color-zinc-950: #101e2b;
 }
 
 body {
@@ -24,3 +69,6 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+::selection { background: #164e63; color: #eaf8ff; }
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }

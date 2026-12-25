@@ -7,7 +7,7 @@
   background:
     linear-gradient(
       to bottom,
-      #050506 0,
+      #080f17 0,
       #060912 42px,
       #07101d 88px,
       #080f1d 132px,
@@ -28,7 +28,7 @@
   background:
     linear-gradient(
       to bottom,
-      #050506 0,
+      #080f17 0,
       #070b14 42px,
       #091321 88px,
       #0a1424 132px,
@@ -44,7 +44,7 @@
 }
 
 .brand i {
-  color: #63ddf1;
+  color: #22d3ee;
   font-style: normal;
 }
 
@@ -63,7 +63,7 @@
 
 .railLink:hover,
 .railActive {
-  color: #63ddf1;
+  color: #22d3ee;
   background: #18334a;
 }
 
@@ -113,12 +113,12 @@
   display: inline-block;
   width: 17px;
   margin-right: 5px;
-  border-top: 3px solid #63ddf1;
+  border-top: 3px solid #22d3ee;
   vertical-align: middle;
 }
 
 .legendSwap {
-  border-color: #ac96fb;
+  border-color: #93b7ff;
   border-top-style: dashed;
 }
 
@@ -175,18 +175,18 @@
 }
 
 .graphEdgeObserved {
-  stroke: #ac96fb;
+  stroke: #93b7ff;
   stroke-dasharray: 6 5;
 }
 
 .graphEdgeSelected {
-  stroke: #63ddf1;
+  stroke: #22d3ee;
   stroke-width: 3.7;
   opacity: 1;
   filter:
     drop-shadow(
       0 0 6px
-      rgba(99, 221, 241, .67)
+      rgba(34, 211, 238, .67)
     );
 }
 
@@ -217,7 +217,7 @@
 
 .graphNode:hover {
   background: #224761;
-  border-color: #63ddf1;
+  border-color: #22d3ee;
 }
 
 .graphNode small {
@@ -235,7 +235,7 @@
   min-width: 104px;
   min-height: 75px;
   background: #153e58;
-  border-color: #63ddf1;
+  border-color: #22d3ee;
 }
 
 .graphNodeFunding {
@@ -253,10 +253,10 @@
 
 .graphNodeSelected {
   background: #16506a;
-  border-color: #63ddf1;
+  border-color: #22d3ee;
   box-shadow:
-    0 0 0 4px rgba(99, 221, 241, .15),
-    0 0 26px rgba(99, 221, 241, .33);
+    0 0 0 4px rgba(34, 211, 238, .15),
+    0 0 26px rgba(34, 211, 238, .33);
 }
 
 .graphNodeCentered {
@@ -303,7 +303,7 @@
   letter-spacing: .16em;
   text-transform: uppercase;
   font-weight: 750;
-  color: #63ddf1;
+  color: #22d3ee;
 }
 
 .title {
@@ -365,7 +365,7 @@
 
 .subjectSymbol {
   font-size: 20px;
-  color: #63ddf1;
+  color: #22d3ee;
 }
 
 .subjectText {
@@ -491,7 +491,7 @@
   padding: 16px;
   border-radius: 10px;
   background: #183246;
-  border-left: 3px solid #63ddf1;
+  border-left: 3px solid #22d3ee;
   margin: 4px 0 18px;
 }
 
@@ -643,7 +643,7 @@
 
 .flow:hover,
 .flowSelected {
-  border-color: #63ddf1;
+  border-color: #22d3ee;
   background: #183a52;
 }
 
@@ -667,7 +667,7 @@
   border-radius: inherit;
   background: linear-gradient(
     90deg,
-    #63ddf1,
+    #22d3ee,
     #62a7ff
   );
 }
@@ -675,8 +675,8 @@
 .flowOutgoing .flowBarFill {
   background: linear-gradient(
     90deg,
-    #ac96fb,
-    #8979e1
+    #93b7ff,
+    #6287ce
   );
 }
 
@@ -722,7 +722,7 @@
 
 .chartCurve {
   fill: none;
-  stroke: #63ddf1;
+  stroke: #22d3ee;
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -735,7 +735,7 @@
 
 .chartMarker {
   fill: #10243a;
-  stroke: #63ddf1;
+  stroke: #22d3ee;
   stroke-width: 3;
 }
 
@@ -758,7 +758,7 @@
 }
 
 .chartInfo strong {
-  color: #63ddf1;
+  color: #22d3ee;
   font-variant-numeric: tabular-nums;
 }
 
@@ -806,7 +806,7 @@
 
 .event:hover,
 .eventSelected {
-  border-color: #63ddf1;
+  border-color: #22d3ee;
   background: #173a53;
 }
 
@@ -877,7 +877,7 @@
 
 .detailHead span {
   font-size: 11px;
-  color: #63ddf1;
+  color: #22d3ee;
 }
 
 .detailTitle {
@@ -1123,8 +1123,8 @@
   background:
     radial-gradient(
       circle,
-      rgba(99, 221, 241, .10) 0%,
-      rgba(99, 221, 241, .035) 38%,
+      rgba(34, 211, 238, .10) 0%,
+      rgba(34, 211, 238, .035) 38%,
       transparent 70%
     );
   pointer-events: none;
@@ -1182,7 +1182,7 @@
   background:
     radial-gradient(
       circle at 50% 35%,
-      rgba(99, 221, 241, .055),
+      rgba(34, 211, 238, .055),
       transparent 45%
     ),
     #102237;
@@ -1209,9 +1209,9 @@
   width: 34px;
   height: 34px;
   place-items: center;
-  color: #63ddf1;
+  color: #22d3ee;
   background: #153e58;
-  border: 1px solid rgba(99, 221, 241, .32);
+  border: 1px solid rgba(34, 211, 238, .32);
   border-radius: 9px;
   font-size: 15px;
 }
@@ -1433,7 +1433,7 @@
   background:
     linear-gradient(
       90deg,
-      rgba(99, 221, 241, .30),
+      rgba(34, 211, 238, .30),
       rgba(98, 167, 255, .13)
     );
 }
@@ -1442,8 +1442,8 @@
   background:
     linear-gradient(
       90deg,
-      rgba(172, 150, 251, .30),
-      rgba(137, 121, 225, .13)
+      rgba(147, 183, 255, .30),
+      rgba(98, 135, 206, .13)
     );
 }
 

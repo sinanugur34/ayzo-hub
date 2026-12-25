@@ -44,7 +44,7 @@ export async function renderEvidencePdf(report: AdvancedReportV1): Promise<Buffe
     defaultStyle: { font: "Roboto", fontSize: 10, color: "#273449", lineHeight: 1.18 },
     styles: {
       title: { fontSize: 21, bold: true, color: "#18243a", margin: [0, 0, 0, 12] },
-      section: { fontSize: 13, bold: true, color: "#4c368a", margin: [0, 14, 0, 6] },
+      section: { fontSize: 13, bold: true, color: "#155e75", margin: [0, 14, 0, 6] },
     },
     header: { text: "AYZO   /   EVIDENCE REPORT", color: "#64748b", fontSize: 9, margin: [42, 20, 42, 0] },
     footer: (page: number, pages: number) => ({

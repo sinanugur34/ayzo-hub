@@ -1757,7 +1757,7 @@ export default function Home() {
   ]);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#050506] text-white">
+    <main className="relative min-h-screen overflow-hidden bg-[#080f17] text-white">
       <div className="pointer-events-none absolute left-1/2 top-[-300px] h-[650px] w-[650px] -translate-x-1/2 rounded-full bg-violet-700/20 blur-[150px]" />
 
       <div className="pointer-events-none absolute bottom-[-350px] right-[-200px] h-[600px] w-[600px] rounded-full bg-purple-800/10 blur-[160px]" />
@@ -1890,7 +1890,7 @@ export default function Home() {
               </div>
 
               <details className="group relative z-50 w-full shrink-0 sm:w-52">
-                <summary className="relative flex h-14 cursor-pointer list-none flex-col justify-center rounded-xl border border-violet-500/30 bg-violet-500/[0.06] px-3 pr-10 text-left shadow-[0_0_24px_rgba(139,92,246,0.06)] transition hover:border-violet-400/50 hover:bg-violet-500/[0.09]">
+                <summary className="relative flex h-14 cursor-pointer list-none flex-col justify-center rounded-xl border border-violet-500/30 bg-violet-500/[0.06] px-3 pr-10 text-left shadow-[0_0_24px_rgba(34,211,238,0.06)] transition hover:border-violet-400/50 hover:bg-violet-500/[0.09]">
                   <span className="text-[8px] font-semibold tracking-[0.16em] text-violet-400">
                     ALL NETWORKS · {LIVE_NETWORKS.length} LIVE
                   </span>
@@ -2591,7 +2591,7 @@ export default function Home() {
                       className="group flex items-center gap-4 rounded-2xl border border-zinc-900 bg-black/20 p-4 transition hover:border-violet-500/20 hover:bg-violet-500/[0.03]"
                     >
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-violet-500/15 bg-violet-500/[0.06]">
-                        <span className="h-2 w-2 rounded-full bg-violet-400 transition group-hover:shadow-[0_0_18px_rgba(167,139,250,0.8)]" />
+                        <span className="h-2 w-2 rounded-full bg-violet-400 transition group-hover:shadow-[0_0_18px_rgba(148,234,245,0.8)]" />
                       </div>
 
                       <div>
@@ -2636,7 +2636,7 @@ function PlansAccessPanel() {
             current => !current
           )
         }
-        className="group mx-auto flex w-full max-w-md cursor-pointer items-center gap-4 rounded-2xl border border-violet-500/30 bg-violet-500/[0.07] px-5 py-4 text-left shadow-[0_0_32px_rgba(139,92,246,0.06)] transition hover:border-violet-400/50 hover:bg-violet-500/[0.1]"
+        className="group mx-auto flex w-full max-w-md cursor-pointer items-center gap-4 rounded-2xl border border-violet-500/30 bg-violet-500/[0.07] px-5 py-4 text-left shadow-[0_0_32px_rgba(34,211,238,0.06)] transition hover:border-violet-400/50 hover:bg-violet-500/[0.1]"
       >
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-sm font-medium text-violet-300">
           {isOpen

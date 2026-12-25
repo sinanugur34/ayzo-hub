@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 
@@ -26,6 +26,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = { themeColor: "#080f17", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://app.ayzo.io"),
