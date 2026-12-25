@@ -22,8 +22,9 @@ import type {
   PolkadotTransferEvidence,
 } from "./types";
 
-const DEFAULT_SIDECAR =
-  "https://polkadot-public-sidecar.parity-chains.parity.io";
+// Parity relay-chain REST API; explicit deployment URL overrides remain supported.
+export const DEFAULT_POLKADOT_SIDECAR_URL =
+  "https://polkadot-relay-rest-api.parity.io/v1";
 
 const DEFAULT_SUBSCAN =
   "https://polkadot.api.subscan.io";
@@ -104,7 +105,7 @@ const DEFAULT_DEPS:
       process.env
         .POLKADOT_SIDECAR_URL
         ?.trim() ||
-      DEFAULT_SIDECAR,
+      DEFAULT_POLKADOT_SIDECAR_URL,
 
     pubfiUrl:
       process.env
@@ -824,7 +825,7 @@ export async function getPolkadotEvidence(
 
   const accountResult =
     await requestJson(
-      `${deps.sidecarUrl}/accounts/${encodeURIComponent(normalized)}/balance-info`,
+      `${deps.sidecarUrl.replace(/\/+$/, "")}/accounts/${encodeURIComponent(normalized)}/balance-info`,
       {
         fetchImpl:
           deps.fetchImpl,
@@ -862,6 +863,26 @@ export async function getPolkadotEvidence(
       accountResult
         .data.at
     );
+
+  // Do not treat a transport-success error envelope or a different chain's
+  // balance as valid Polkadot account evidence.
+  const height = integer(at?.height);
+  if (
+    accountResult.data.tokenSymbol !== "DOT" ||
+    numericString(accountResult.data.nonce) === null ||
+    numericString(accountResult.data.free) === null ||
+    numericString(accountResult.data.reserved) === null ||
+    height === null || height < 0 ||
+    typeof at?.hash !== "string" || !/^0x[0-9a-f]{64}$/i.test(at.hash)
+  ) {
+    return {
+      ok: false,
+      providerId: "polkadot-sidecar",
+      latencyMs: Date.now() - started,
+      code: "MALFORMED_RESPONSE",
+      error: "Polkadot account evidence is incomplete or does not match the relay-chain schema.",
+    };
+  }
 
   const unavailableEvidence:
     string[] = [];

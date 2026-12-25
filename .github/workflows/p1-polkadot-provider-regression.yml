@@ -1,0 +1,24 @@
+name: P1 Polkadot provider regression
+on:
+  push:
+    branches: [audit/p1-non-vercel-acceptance]
+    paths: [src/lib/intelligence/polkadot/provider.ts, src/lib/intelligence/polkadot/provider.test.ts, scripts/p1-polkadot-provider-live.ts]
+permissions:
+  contents: read
+jobs:
+  provider:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.10.0"
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install tsx --test src/lib/intelligence/polkadot/provider.test.ts
+      - run: npx --no-install tsx scripts/p1-polkadot-provider-live.ts
+      - run: npx --no-install tsc --noEmit
+      - run: npx --no-install eslint src/lib/intelligence/polkadot/provider.ts src/lib/intelligence/polkadot/provider.test.ts scripts/p1-polkadot-provider-live.ts
