@@ -3,10 +3,10 @@ import {
   registerPlugin,
 } from "@capacitor/core";
 
-export type MobileAnalyticsConsent =
-  | "granted"
-  | "denied"
-  | null;
+import { createMobileConsentStore, type MobileConsent } from "./mobileConsentStore";
+
+export type MobileAnalyticsConsent = MobileConsent;
+const consentStore = createMobileConsentStore(() => localStorage);
 
 export type MobileAnalyticsValue =
   | string
@@ -19,8 +19,6 @@ export type MobileAnalyticsParams =
     MobileAnalyticsValue
   >;
 
-const CONSENT_KEY =
-  "ayzo:mobile:analytics-consent:v1";
 
 type AyzoAnalyticsPlugin = {
   setCollectionEnabled(
@@ -63,21 +61,8 @@ function available() {
   );
 }
 
-export function getMobileAnalyticsConsent():
-  MobileAnalyticsConsent {
-  const value =
-    localStorage.getItem(
-      CONSENT_KEY
-    );
-
-  if (
-    value === "granted" ||
-    value === "denied"
-  ) {
-    return value;
-  }
-
-  return null;
+export function getMobileAnalyticsConsent(): MobileAnalyticsConsent {
+  return consentStore.read();
 }
 
 export async function initializeMobileAnalytics() {
@@ -100,40 +85,21 @@ export async function initializeMobileAnalytics() {
   }
 }
 
-export async function setMobileAnalyticsConsent(
-  consent:
-    Exclude<
-      MobileAnalyticsConsent,
-      null
-    >
-) {
-  localStorage.setItem(
-    CONSENT_KEY,
-    consent
-  );
-
-  if (!available()) {
-    return;
-  }
-
-  try {
-    await AyzoAnalytics
-      .setCollectionEnabled({
-        enabled:
-          consent ===
-          "granted",
-      });
-
-    if (
-      consent ===
-      "denied"
-    ) {
-      await AyzoAnalytics
-        .clearUserId();
+export async function setMobileAnalyticsConsent(choice: Exclude<MobileAnalyticsConsent, null>) {
+  const result = consentStore.write(choice);
+  let nativeApplied = !available();
+  if (available()) {
+    try {
+      await AyzoAnalytics.setCollectionEnabled({ enabled: result.effective === "granted" });
+      nativeApplied = true;
+      if (result.effective === "denied") await AyzoAnalytics.clearUserId();
+    } catch {
+      // Do not claim the native SDK changed when the plugin failed.
+      nativeApplied = false;
+      if (result.effective === "granted") consentStore.write("denied");
     }
-  } catch {
-    // Analytics must never interrupt AYZO.
   }
+  return { effective: consentStore.read(), persisted: result.persisted && consentStore.read() === choice, nativeApplied };
 }
 
 async function analyticsUserId(
@@ -181,13 +147,9 @@ export async function identifyMobileAnalyticsUser(
   }
 
   try {
-    await AyzoAnalytics
-      .setUserId({
-        userId:
-          await analyticsUserId(
-            userId
-          ),
-      });
+    const id = await analyticsUserId(userId);
+    if (getMobileAnalyticsConsent() !== "granted") return;
+    await AyzoAnalytics.setUserId({ userId: id });
   } catch {
     // Analytics must never interrupt AYZO.
   }
