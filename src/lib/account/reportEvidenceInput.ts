@@ -1,5 +1,5 @@
 import { parseHistoricalSnapshot } from "./historicalChanges";
-import { verifyServerEvidenceReceipt } from "./serverEvidenceReceipt";
+import { receiptSubject, verifyServerEvidenceReceipt } from "./serverEvidenceReceipt";
 
 export type ReportProvenance = "client-submitted-snapshot" | "server-engine-snapshot";
 export type ReportReceiptContext = { userId: string | null; secret: string | undefined; now?: number };
@@ -18,7 +18,7 @@ export function resolveReportEvidence(
 
   // A supplied receipt is a request for authenticated provenance.
   // Never silently fall back to client data when verification fails.
-  if (!context?.userId || subjectType !== "entity") return null;
+  if (!context?.userId || receiptSubject(network, subjectValue)?.subjectType !== subjectType) return null;
   const verified = verifyServerEvidenceReceipt({
     receipt: body.serverEvidenceReceipt,
     userId: context.userId,
@@ -27,5 +27,5 @@ export function resolveReportEvidence(
     secret: context.secret,
     now: context.now,
   });
-  return verified ? { snapshot: verified.snapshot, provenance: "server-engine-snapshot" as const } : null;
+  return verified ? { snapshot: verified.snapshot, address: verified.address, provenance: "server-engine-snapshot" as const } : null;
 }
