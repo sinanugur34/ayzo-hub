@@ -10,9 +10,7 @@ import {
   handleDataExportRequest,
 } from "@/lib/account/dataExportRequest";
 
-import {
-  requestTooLarge,
-} from "@/lib/account/validation";
+import { readJsonObjectBody } from "@/lib/requestBody";
 
 import {
   getServerEntitlement,
@@ -46,20 +44,6 @@ export async function POST(
   request:
     Request
 ) {
-  if (
-    requestTooLarge(
-      request
-    )
-  ) {
-    return noStoreJson(
-      {
-        error:
-          "Request too large.",
-      },
-      413
-    );
-  }
-
   const {
     userId,
   } =
@@ -70,13 +54,13 @@ export async function POST(
   } =
     await getServerEntitlement();
 
-  const body =
-    await request
-      .json()
-      .catch(
-        () =>
-          null
-      );
+  const parsed = await readJsonObjectBody(request, 524_288);
+  if (!parsed.ok) {
+    parsed.response.headers.set("Cache-Control", "private, no-store");
+    return parsed.response;
+  }
+  const body = parsed.body;
+  const receiptContext = { userId, secret: process.env.AYZO_EVIDENCE_RECEIPT_KEY };
 
   if (body && typeof body === "object" && body.format === "pdf") {
     try {
@@ -85,6 +69,7 @@ export async function POST(
         authenticated: userId !== null,
         planId: entitlement.planId,
         body,
+        receiptContext,
       });
       return noStoreJson(result.body, result.status);
     } catch {
@@ -101,6 +86,7 @@ export async function POST(
         entitlement.planId,
 
       body,
+      receiptContext,
     });
 
   return noStoreJson(

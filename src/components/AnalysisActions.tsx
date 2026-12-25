@@ -59,11 +59,12 @@ type DataExportResponse = {
     digest: string;
     byteLength: number;
     scope: "export-utf8-bytes" | "export-pdf-bytes";
-    provenance: "client-submitted-snapshot";
+    provenance: "client-submitted-snapshot" | "server-engine-snapshot";
   };
 };
 
 type AdvancedReport = {
+  provenance: "client-submitted-snapshot" | "server-engine-snapshot";
   version: 1;
   reportType: "advanced-analysis";
   generatedAt: string;
@@ -130,6 +131,7 @@ type Props = {
   subjectValue: string;
   title: string;
   analysisPayload?: unknown;
+  serverEvidenceReceipt?: { payload: string; mac: string };
   entityEvidencePayload?: unknown;
   askEvidencePayload?: unknown;
 };
@@ -140,6 +142,7 @@ export default function AnalysisActions({
   subjectValue,
   title,
   analysisPayload,
+  serverEvidenceReceipt,
   entityEvidencePayload,
   askEvidencePayload,
 }: Props) {
@@ -262,6 +265,7 @@ export default function AnalysisActions({
   const [exportChecksum, setExportChecksum] = useState<{
     filename: string;
     digest: string;
+    provenance: "client-submitted-snapshot" | "server-engine-snapshot";
     network: string;
     subjectValue: string;
     subjectType: string;
@@ -546,6 +550,7 @@ export default function AnalysisActions({
                 title,
                 currentSnapshot:
                   analysisPayload,
+                serverEvidenceReceipt,
               }),
           }
         );
@@ -651,6 +656,7 @@ export default function AnalysisActions({
                 format,
                 currentSnapshot:
                   analysisPayload,
+                serverEvidenceReceipt,
               }),
           }
         );
@@ -736,7 +742,7 @@ export default function AnalysisActions({
         integrity.algorithm !== "SHA-256" ||
         integrity.encoding !== "hex" ||
         integrity.scope !== (isPdf ? "export-pdf-bytes" : "export-utf8-bytes") ||
-        integrity.provenance !== "client-submitted-snapshot" ||
+        integrity.provenance !== (serverEvidenceReceipt ? "server-engine-snapshot" : "client-submitted-snapshot") ||
         typeof integrity.digest !== "string" ||
         !/^[a-f0-9]{64}$/.test(integrity.digest) ||
         integrity.byteLength !== blob.size ||
@@ -780,7 +786,7 @@ export default function AnalysisActions({
       link.remove();
 
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-      setExportChecksum({ filename: data.filename, digest, network, subjectValue, subjectType });
+      setExportChecksum({ filename: data.filename, digest, provenance: integrity.provenance, network, subjectValue, subjectType });
     } catch {
       setExportError(
         "Unable to export analysis data."
@@ -1380,6 +1386,7 @@ export default function AnalysisActions({
               <h4 className="mt-2 text-sm font-semibold text-zinc-100">
                 Evidence-first investigation report
               </h4>
+              {report && <p className="mt-1 text-xs text-zinc-400">{report.provenance === "server-engine-snapshot" ? "Server-authenticated snapshot (not a signed report)" : "Client-submitted snapshot"}</p>}
             </div>
 
             {report && (
@@ -1464,7 +1471,7 @@ export default function AnalysisActions({
               <p className="mt-1 break-all">{exportChecksum.filename}</p>
               <p className="mt-1 break-all font-mono text-zinc-400">{exportChecksum.digest}</p>
               <p className="mt-2 text-zinc-400">
-                Keep the original checksum separately. A match confirms byte consistency only, not AYZO authorship or blockchain evidence authenticity. This export uses a client-submitted snapshot.
+                Keep the original checksum separately. A match confirms byte consistency only, not AYZO authorship or blockchain evidence authenticity. {exportChecksum.provenance === "server-engine-snapshot" ? " The server authenticated the source snapshot receipt; this file is not digitally signed." : " This export uses a client-submitted snapshot."}
               </p>
               <button type="button" onClick={downloadExportChecksum} className="mt-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs text-zinc-200">
                 Download SHA-256 checksum
