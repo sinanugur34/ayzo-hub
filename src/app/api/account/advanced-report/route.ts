@@ -10,6 +10,7 @@ import {
   handleAdvancedReportRequest,
 } from "@/lib/account/advancedReportRequest";
 
+import { reportAccessFailure } from "@/lib/account/reportAccess";
 import { readJsonObjectBody } from "@/lib/requestBody";
 
 import {
@@ -32,7 +33,7 @@ function noStoreJson(
 
       headers: {
         "Cache-Control":
-          "no-store",
+          "private, no-store",
       },
     }
   );
@@ -47,10 +48,11 @@ export async function POST(
   } =
     await getAuthenticatedAccountContext();
 
-  const {
-    entitlement,
-  } =
-    await getServerEntitlement();
+  if (!userId) return noStoreJson({ error: "Unauthorized" }, 401);
+  const billing = await getServerEntitlement().catch(() => null);
+  const denied = reportAccessFailure(userId, billing, "advancedReports");
+  if (denied || !billing) return noStoreJson({ error: denied?.error ?? "Subscription verification temporarily unavailable.", ...(denied && "code" in denied ? { code: denied.code } : {}) }, denied?.status ?? 503);
+  const { entitlement } = billing;
 
   const parsed = await readJsonObjectBody(request, 524_288);
   if (!parsed.ok) {

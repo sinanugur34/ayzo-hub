@@ -1,6 +1,6 @@
 import { getAuthenticatedAccountContext } from "@/lib/account/auth";
 import { getServerEntitlement } from "@/lib/billing/entitlement";
-import { planHasFeature } from "@/lib/plans/registry";
+import { reportAccessFailure } from "@/lib/account/reportAccess";
 import { readJsonObjectBody } from "@/lib/requestBody";
 import { verifyServerEvidenceReceipt } from "@/lib/account/serverEvidenceReceipt";
 
@@ -14,10 +14,9 @@ function json(body: unknown, status: number) {
 export async function POST(request: Request) {
   const { userId } = await getAuthenticatedAccountContext();
   if (!userId) return json({ error: "Unauthorized" }, 401);
-  const { entitlement } = await getServerEntitlement();
-  if (!planHasFeature(entitlement.planId, "advancedReports")) {
-    return json({ error: "Evidence receipt verification requires Pro or Advanced." }, 403);
-  }
+  const billing = await getServerEntitlement().catch(() => null);
+  const denied = reportAccessFailure(userId, billing, "advancedReports");
+  if (denied) return json({ error: denied.error }, denied.status);
   const secret = process.env.AYZO_EVIDENCE_RECEIPT_KEY;
   if (!secret || !/^[a-f0-9]{64}$/.test(secret)) {
     return json({ error: "Evidence receipt verification unavailable." }, 503);
