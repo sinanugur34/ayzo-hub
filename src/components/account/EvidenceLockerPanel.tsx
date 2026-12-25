@@ -18,6 +18,7 @@ type LockerItem = {
     };
   };
   snapshot_sha256: string;
+  verification?: "server-authenticated" | "legacy-unverified" | "integrity-mismatch" | "verification-unavailable" | "invalid-seal";
   locked_at: string;
 };
 
@@ -75,6 +76,7 @@ export default function EvidenceLockerPanel() {
           response.status ===
           403
         ) {
+          setItems([]);
           setLockedOut(
             true
           );
@@ -82,6 +84,7 @@ export default function EvidenceLockerPanel() {
         }
 
         if (!response.ok) {
+          setItems([]);
           setError(
             typeof body?.error ===
               "string"
@@ -103,6 +106,7 @@ export default function EvidenceLockerPanel() {
             : []
         );
       } catch {
+        setItems([]);
         setError(
           "Unable to load Evidence Locker."
         );
@@ -128,6 +132,19 @@ export default function EvidenceLockerPanel() {
         true;
     };
   }, [load]);
+
+  function downloadSnapshot(item: LockerItem) {
+    // This is a readable record, not a publicly signed report or an exact-byte checksum file.
+    const blob = new Blob([JSON.stringify({ snapshot: item.snapshot, snapshotSha256: item.snapshot_sha256, verificationAtRetrieval: item.verification ?? "verification-unavailable", lockedAt: item.locked_at }, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `ayzo-locker-${item.id}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 
   async function removeItem(
     itemId: string
@@ -174,7 +191,7 @@ export default function EvidenceLockerPanel() {
       </h2>
 
       <p className="mt-2 text-xs leading-5 text-zinc-500">
-        Preserve immutable snapshots of important analyses with SHA-256 fingerprints.
+        Preserve snapshots of important analyses and review their integrity and source status. A matching fingerprint alone does not authenticate evidence.
       </p>
 
       {loading ? (
@@ -231,6 +248,18 @@ export default function EvidenceLockerPanel() {
                           "evidence"}
                       </div>
 
+                      <p className="mt-2 text-xs text-zinc-300">
+                        {item.verification === "server-authenticated"
+                          ? "Server-authenticated snapshot"
+                          : item.verification === "legacy-unverified"
+                            ? "Source not authenticated (legacy or client-submitted)"
+                            : item.verification === "integrity-mismatch"
+                              ? "Snapshot integrity mismatch"
+                              : item.verification === "invalid-seal"
+                                ? "Server seal invalid"
+                                : "Source verification unavailable"}
+                      </p>
+                      <p className="mt-1 text-xs text-zinc-500">Locked: {item.locked_at}</p>
                       <div className="mt-3 break-all font-mono text-[10px] text-zinc-700">
                         SHA-256{" "}
                         {
@@ -239,6 +268,10 @@ export default function EvidenceLockerPanel() {
                       </div>
                     </div>
 
+                    <div className="flex flex-wrap gap-3">
+                    {item.verification === "server-authenticated" || item.verification === "legacy-unverified" ? (
+                      <button type="button" onClick={() => downloadSnapshot(item)} className="text-xs text-violet-300">Download snapshot JSON</button>
+                    ) : null}
                     <button
                       type="button"
                       onClick={() =>
@@ -250,6 +283,7 @@ export default function EvidenceLockerPanel() {
                     >
                       Remove
                     </button>
+                    </div>
                   </div>
                 </div>
               );

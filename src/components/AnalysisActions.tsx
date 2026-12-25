@@ -1323,6 +1323,8 @@ export default function AnalysisActions({
       />
 
       <EvidenceLockerQuickAdd
+        key={`${network}:${subjectType}:${subjectValue}:${serverEvidenceReceipt?.mac ?? "legacy"}`}
+        serverEvidenceReceipt={serverEvidenceReceipt}
         ensureSavedAnalysis={
           saveAnalysis
         }
