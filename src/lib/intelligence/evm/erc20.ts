@@ -184,6 +184,7 @@ export async function readErc20Metadata({
       ),
       data: {
         address,
+        runtimeControls: verification.data.runtimeControls,
         name: null,
         symbol: null,
         decimals: null,
@@ -317,6 +318,7 @@ export async function readErc20Metadata({
     ),
     data: {
       address,
+      runtimeControls: verification.data.runtimeControls,
       name:
         decodeAbiString(
           resultValue(nameResult) ?? ""
