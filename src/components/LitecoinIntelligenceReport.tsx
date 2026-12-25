@@ -44,7 +44,7 @@ type ModuleState = {
     string | null;
 };
 
-type LitecoinSuccess = LitecoinIntelligence;
+type LitecoinSuccess = LitecoinIntelligence & { serverEvidenceReceipt?: { payload: string; mac: string } };
 
 type LitecoinFailure = {
   ok: false;
@@ -851,6 +851,7 @@ export default function LitecoinIntelligenceReport({
                 subjectValue={address}
                 title="Litecoin Address Analysis"
                 analysisPayload={historicalSnapshot}
+                serverEvidenceReceipt={data.serverEvidenceReceipt}
                 askEvidencePayload={askEvidencePayload}
               />
       </AnalysisWorkspaceResearchTools>
