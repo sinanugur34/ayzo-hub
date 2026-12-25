@@ -1,0 +1,64 @@
+name: P1 follow-up mobile and public HTTP acceptance
+
+on:
+  push:
+    branches:
+      - release/p1-privacy-catalog-ci
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Tests, lint, build, audit
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    env:
+      CI: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      SENTRY_AUTH_TOKEN: ""
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "24.10.0"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run TypeScript tests
+        run: npm run test:all
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
+
+      - name: Mobile web shell
+        run: npx --no-install vite build --config mobile/vite.config.ts
+
+      - name: Read-only production HTTP acceptance
+        run: node scripts/p1-production-public-smoke.mjs
+
+      - name: Security audit
+        run: |
+          # Block HIGH+ vulnerabilities in production dependencies.
+          npm audit --omit=dev --audit-level=high
+          # Dev dependencies remain CRITICAL-blocking because the current
+          # eslint-config-next chain includes unpatched braces GHSA-vfj7-8cjw-p6xm.
+          npm audit --include=dev --audit-level=critical
