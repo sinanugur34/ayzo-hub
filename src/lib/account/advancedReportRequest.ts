@@ -185,7 +185,7 @@ export function handleAdvancedReportRequest({
         buildAdvancedReport({
           title: evidence.provenance === "server-engine-snapshot" ? `AYZO ${network} Address Analysis` : title,
           subjectType,
-          subjectValue: evidence.provenance === "server-engine-snapshot" ? subjectValue.toLowerCase() : subjectValue,
+          subjectValue: evidence.provenance === "server-engine-snapshot" ? evidence.address : subjectValue,
           snapshot,
           generatedAt,
           provenance: evidence.provenance,
