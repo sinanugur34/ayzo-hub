@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AYZO Research</title><link rel="stylesheet" href="popup.css"></head><body>
+<h1>AYZO Research</h1>
+<p>Advanced API access. The key is used only for this request and not stored. Analysis consumes your existing quota.</p>
+<label for="network">Network</label><select id="network" disabled></select>
+<label for="address">Address</label><input id="address" maxlength="200" autocomplete="off" spellcheck="false">
+<label for="key">Personal Advanced API key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
+<label><input id="confirm" type="checkbox"> I authorize one quota-consuming analysis.</label>
+<button id="analyze" disabled>Analyze</button>
+<p id="status" role="status"></p>
+<pre id="result"></pre><a href="https://app.ayzo.io" target="_blank" rel="noopener noreferrer">Open AYZO Hub</a>
+<script src="popup.js"></script></body></html>
