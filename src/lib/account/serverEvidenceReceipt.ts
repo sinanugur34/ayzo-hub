@@ -29,6 +29,7 @@ export type ServerEvidenceReceipt = {
 };
 
 export function receiptSubject(network: string, address: string): { address: string; subjectType: "entity" | "wallet"; version: typeof VERSION | typeof UTXO_VERSION } | null {
+  if (!address || address.length > 128 || address !== address.trim()) return null;
   const definition = getNetwork(network);
   if (definition?.status !== "live") return null;
   if (definition.family === "evm" && EVM_ADDRESS.test(address)) return { address: address.toLowerCase(), subjectType: "entity", version: VERSION };
