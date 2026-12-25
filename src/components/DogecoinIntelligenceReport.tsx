@@ -44,7 +44,7 @@ type ModuleState = {
     string | null;
 };
 
-type DogecoinSuccess = DogecoinIntelligence;
+type DogecoinSuccess = DogecoinIntelligence & { serverEvidenceReceipt?: { payload: string; mac: string } };
 
 type DogecoinFailure = {
   ok: false;
@@ -851,6 +851,7 @@ export default function DogecoinIntelligenceReport({
                 subjectValue={address}
                 title="Dogecoin Address Analysis"
                 analysisPayload={historicalSnapshot}
+                serverEvidenceReceipt={data.serverEvidenceReceipt}
                 askEvidencePayload={askEvidencePayload}
               />
       </AnalysisWorkspaceResearchTools>

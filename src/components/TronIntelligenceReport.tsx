@@ -1,5 +1,6 @@
 "use client";
 
+import { readServerEvidenceReceipt } from "@/lib/account/receiptTransport";
 import {
   trackEvent,
 } from "@/lib/analytics/client";
@@ -875,6 +876,7 @@ export default function TronIntelligenceReport({
       <div className="border-t border-zinc-900 p-6 sm:p-8">
         <AnalysisWorkspaceResearchTools>
         <AnalysisActions
+            serverEvidenceReceipt={readServerEvidenceReceipt(data)}
                   network="tron"
                   subjectType="wallet"
                   subjectValue={address}

@@ -1,5 +1,6 @@
 "use client";
 
+import { readServerEvidenceReceipt } from "@/lib/account/receiptTransport";
 import {
   trackEvent,
 } from "@/lib/analytics/client";
@@ -732,6 +733,7 @@ export default function XrplIntelligenceReport({
       <div className="border-t border-zinc-900 p-6 sm:p-8">
         <AnalysisWorkspaceResearchTools>
         <AnalysisActions
+            serverEvidenceReceipt={readServerEvidenceReceipt(data)}
                   network="xrp"
                   subjectType="wallet"
                   subjectValue={address}

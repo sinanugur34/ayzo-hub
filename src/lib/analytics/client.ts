@@ -1,3 +1,5 @@
+import { ANALYTICS_SESSION_KEY, isAnalyticsDisabled, readAnalyticsConsent } from "./consent";
+
 type AnalyticsValue =
   | string
   | number
@@ -16,24 +18,12 @@ type AnalyticsWindow =
     ) => void;
   };
 
-const CONSENT_KEY =
-  "ayzo_analytics_consent";
-
-const SESSION_KEY =
-  "ayzo_product_analytics_session_v1";
-
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function analyticsAllowed() {
   try {
-    return (
-      window.localStorage
-        .getItem(
-          CONSENT_KEY
-        ) ===
-      "granted"
-    );
+    return window.location.pathname !== "/evidence-share" && !isAnalyticsDisabled() && readAnalyticsConsent(window.localStorage) === "granted";
   } catch {
     return false;
   }
@@ -44,7 +34,7 @@ function analyticsSessionId() {
     const existing =
       window.sessionStorage
         .getItem(
-          SESSION_KEY
+          ANALYTICS_SESSION_KEY
         );
 
     if (
@@ -69,7 +59,7 @@ function analyticsSessionId() {
 
     window.sessionStorage
       .setItem(
-        SESSION_KEY,
+        ANALYTICS_SESSION_KEY,
         created
       );
 

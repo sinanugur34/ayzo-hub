@@ -10,9 +10,8 @@ import {
   handleAdvancedReportRequest,
 } from "@/lib/account/advancedReportRequest";
 
-import {
-  requestTooLarge,
-} from "@/lib/account/validation";
+import { reportAccessFailure } from "@/lib/account/reportAccess";
+import { readJsonObjectBody } from "@/lib/requestBody";
 
 import {
   getServerEntitlement,
@@ -34,7 +33,7 @@ function noStoreJson(
 
       headers: {
         "Cache-Control":
-          "no-store",
+          "private, no-store",
       },
     }
   );
@@ -44,37 +43,24 @@ export async function POST(
   request:
     Request
 ) {
-  if (
-    requestTooLarge(
-      request
-    )
-  ) {
-    return noStoreJson(
-      {
-        error:
-          "Request too large.",
-      },
-      413
-    );
-  }
-
   const {
     userId,
   } =
     await getAuthenticatedAccountContext();
 
-  const {
-    entitlement,
-  } =
-    await getServerEntitlement();
+  if (!userId) return noStoreJson({ error: "Unauthorized" }, 401);
+  const billing = await getServerEntitlement().catch(() => null);
+  const denied = reportAccessFailure(userId, billing, "advancedReports");
+  if (denied || !billing) return noStoreJson({ error: denied?.error ?? "Subscription verification temporarily unavailable.", ...(denied && "code" in denied ? { code: denied.code } : {}) }, denied?.status ?? 503);
+  const { entitlement } = billing;
 
-  const body =
-    await request
-      .json()
-      .catch(
-        () =>
-          null
-      );
+  const parsed = await readJsonObjectBody(request, 524_288);
+  if (!parsed.ok) {
+    parsed.response.headers.set("Cache-Control", "private, no-store");
+    return parsed.response;
+  }
+  const body = parsed.body;
+  const receiptContext = { userId, secret: process.env.AYZO_EVIDENCE_RECEIPT_KEY };
 
   const result =
     handleAdvancedReportRequest({
@@ -85,6 +71,7 @@ export async function POST(
         entitlement.planId,
 
       body,
+      receiptContext,
     });
 
   return noStoreJson(

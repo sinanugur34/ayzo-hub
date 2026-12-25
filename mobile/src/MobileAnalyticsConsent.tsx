@@ -34,10 +34,9 @@ export default function MobileAnalyticsConsentBanner() {
     []
   );
 
-  if (
-    consent !==
-      null
-  ) {
+  const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
+  if (consent !== null && !notice) {
     return null;
   }
 
@@ -46,14 +45,11 @@ export default function MobileAnalyticsConsentBanner() {
       "granted" |
       "denied"
   ) {
-    await setMobileAnalyticsConsent(
-      value
-    );
-
-    if (
-      value ===
-      "granted"
-    ) {
+    if (busy) return;
+    setBusy(true);
+    const result = await setMobileAnalyticsConsent(value);
+    setNotice(!result.nativeApplied ? "Native analytics setting could not be confirmed. Please check again in Settings." : !result.persisted ? "Preference could not be saved. Optional app events are off for this session." : "");
+    if (result.effective === "granted") {
       try {
         const {
           data,
@@ -72,9 +68,8 @@ export default function MobileAnalyticsConsentBanner() {
       }
     }
 
-    setConsent(
-      value
-    );
+    setConsent(result.effective);
+    setBusy(false);
   }
 
   return (
@@ -93,9 +88,11 @@ export default function MobileAnalyticsConsentBanner() {
         </span>
       </div>
 
+      {notice && <p role="status">{notice}</p>}
       <div className="mobile-analytics-consent-actions">
         <button
           type="button"
+          disabled={busy}
           onClick={() =>
             void choose(
               "denied"
@@ -107,6 +104,7 @@ export default function MobileAnalyticsConsentBanner() {
 
         <button
           type="button"
+          disabled={busy}
           className="primary"
           onClick={() =>
             void choose(
