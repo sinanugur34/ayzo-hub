@@ -1,5 +1,6 @@
 "use client";
 
+import { readServerEvidenceReceipt } from "@/lib/account/receiptTransport";
 import {
   trackEvent,
 } from "@/lib/analytics/client";
@@ -719,6 +720,7 @@ export default function IntelligenceReport({
 
         <AnalysisWorkspaceResearchTools>
           <AnalysisActions
+            serverEvidenceReceipt={readServerEvidenceReceipt(data)}
             network="solana"
             subjectType="token"
             subjectValue={address}
@@ -1055,6 +1057,7 @@ export default function IntelligenceReport({
 
       <AnalysisWorkspaceResearchTools>
         <AnalysisActions
+            serverEvidenceReceipt={readServerEvidenceReceipt(data)}
                 network="solana"
                 subjectType="token"
                 subjectValue={address}

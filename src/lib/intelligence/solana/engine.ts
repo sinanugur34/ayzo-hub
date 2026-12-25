@@ -503,7 +503,7 @@ export async function runSolanaIntelligence({
     evidenceCoverage: {
       ...policy,
     },
-    coverage: "full",
+    coverage: relationshipsAvailable && fundingAvailable ? "full" : "partial",
     wallets,
     holders,
     relationships: relationshipsAvailable

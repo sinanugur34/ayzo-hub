@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "AYZO Research",
+  "version": "0.1.0",
+  "description": "User-initiated AYZO Advanced analysis from a local popup; no page access or persistent credential storage.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "host_permissions": [
+    "https://app.ayzo.io/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://app.ayzo.io"
+  }
+}

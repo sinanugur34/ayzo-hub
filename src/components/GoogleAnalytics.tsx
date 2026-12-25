@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics/client";
 import {
@@ -32,6 +33,11 @@ function stopAnalytics() {
 }
 
 export default function GoogleAnalytics() {
+  const path = usePathname();
+  return path === "/evidence-share" ? null : <ConsentAnalytics />;
+}
+
+function ConsentAnalytics() {
   const [consent, setConsent] = useState<AnalyticsConsent>(null);
   const [ready, setReady] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);

@@ -463,12 +463,10 @@ export class AlchemyEvmProvider
     const code =
       result.data.trim();
 
-    const normalized =
-      code.toLowerCase();
-
-    const isContract =
-      normalized.length > 2 &&
-      normalized !== "0x0";
+    if (!/^0x(?:[0-9a-fA-F]{2})*$/.test(code)) {
+      return { ok: false, providerId: this.id, latencyMs: result.latencyMs, code: "UPSTREAM_ERROR", error: "Malformed runtime bytecode." };
+    }
+    const isContract = hasEvmRuntimeCode(code);
 
     return {
       ok: true,

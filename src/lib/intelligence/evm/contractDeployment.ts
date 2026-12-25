@@ -51,12 +51,7 @@ export function hasEvmRuntimeCode(
     value.trim().toLowerCase();
 
   return (
-    /^0x[0-9a-f]*$/.test(
-      normalized
-    ) &&
-    normalized !== "0x" &&
-    normalized !== "0x0" &&
-    !/^0x0+$/.test(normalized)
+    /^0x(?:[0-9a-f]{2})+$/.test(normalized)
   );
 }
 

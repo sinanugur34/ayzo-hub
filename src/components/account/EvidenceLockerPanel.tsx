@@ -49,6 +49,10 @@ export default function EvidenceLockerPanel() {
   ] =
     useState("");
 
+  const [share, setShare] = useState<{ itemId: string; url: string; expiresAt: string } | null>(null);
+  const [shareBusy, setShareBusy] = useState(false);
+  const [shareMessage, setShareMessage] = useState("");
+
   const load =
     useCallback(async () => {
       setError("");
@@ -146,6 +150,27 @@ export default function EvidenceLockerPanel() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  async function manageShare(itemId: string, action: "create" | "revoke") {
+    if (shareBusy) return;
+    if (action === "create" && !window.confirm("Anyone holding the link can see the exact research subject and bounded evidence for up to 24 hours. Creating a new link revokes any previous link for this item. Continue?")) return;
+    setShareBusy(true);
+    setShare(null);
+    setShareMessage("");
+    try {
+      const response = await fetch("/api/account/evidence-share", {
+        method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ itemId, action, confirmPublicDisclosure: action === "create" }),
+      });
+      const body = await response.json();
+      if (!response.ok) throw Error(typeof body?.error === "string" ? body.error : "Sharing unavailable.");
+      if (action === "create") {
+        if (typeof body.shareCode !== "string" || !/^[0-9a-f-]{36}\.[A-Za-z0-9_-]{43}$/.test(body.shareCode)) throw Error("Invalid share response.");
+        setShare({ itemId, url: window.location.origin + "/evidence-share#" + body.shareCode, expiresAt: String(body.expiresAt) });
+      } else setShareMessage("Share revoked if active.");
+    } catch (error) { setShareMessage(error instanceof Error ? error.message : "Sharing unavailable."); }
+    finally { setShareBusy(false); }
+  }
+
   async function removeItem(
     itemId: string
   ) {
@@ -177,6 +202,7 @@ export default function EvidenceLockerPanel() {
       return;
     }
 
+    setShare(current => current?.itemId === itemId ? null : current);
     await load();
   }
 
@@ -272,6 +298,8 @@ export default function EvidenceLockerPanel() {
                     {item.verification === "server-authenticated" || item.verification === "legacy-unverified" ? (
                       <button type="button" onClick={() => downloadSnapshot(item)} className="text-xs text-violet-300">Download snapshot JSON</button>
                     ) : null}
+                    {item.verification === "server-authenticated" && <button type="button" disabled={shareBusy} onClick={() => manageShare(item.id, "create")} className="text-xs text-violet-300">Create 24h share link</button>}
+                    <button type="button" disabled={shareBusy} onClick={() => manageShare(item.id, "revoke")} className="text-xs text-zinc-400">Revoke share</button>
                     <button
                       type="button"
                       onClick={() =>
@@ -292,6 +320,12 @@ export default function EvidenceLockerPanel() {
         </div>
       )}
 
+      {share && <div className="mt-4 rounded-xl border border-zinc-800 p-4">
+        <p className="text-xs text-zinc-300">Share link (expires {share.expiresAt}). Keep this link private until you choose to send it.</p>
+        <input readOnly value={share.url} aria-label="Share link" className="mt-2 w-full rounded-lg bg-black/40 p-2 text-xs" onFocus={event => event.target.select()} />
+        <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(share.url); setShareMessage("Link copied."); } catch { setShareMessage("Copy the displayed link manually."); } }} className="mt-2 text-xs text-violet-300">Copy link</button>
+      </div>}
+      {shareMessage && <p role="status" className="mt-3 text-xs text-zinc-300">{shareMessage}</p>}
       {error && (
         <div className="mt-4 text-xs text-rose-300">
           {error}

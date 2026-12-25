@@ -23,7 +23,7 @@ const UUID =
 
 function analyticsAllowed() {
   try {
-    return !isAnalyticsDisabled() && readAnalyticsConsent(window.localStorage) === "granted";
+    return window.location.pathname !== "/evidence-share" && !isAnalyticsDisabled() && readAnalyticsConsent(window.localStorage) === "granted";
   } catch {
     return false;
   }
