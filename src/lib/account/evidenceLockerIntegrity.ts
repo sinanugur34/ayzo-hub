@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { isRecord } from "./validation";
-import { verifyServerEvidenceReceipt } from "./serverEvidenceReceipt";
+import { receiptSubject, verifyServerEvidenceReceipt } from "./serverEvidenceReceipt";
 
 const HEX = /^[a-f0-9]{64}$/;
 const SEAL_VERSION = "ayzo-locker-seal-v1";
@@ -44,7 +44,7 @@ export function lockServerEvidence(input: {
 }) {
   const key = sealKey(input.lockerSecret);
   if (!key || !input.receiptSecret || !HEX.test(input.receiptSecret) ||
-      input.lockerSecret === input.receiptSecret || input.subjectType !== "entity") return null;
+      input.lockerSecret === input.receiptSecret || receiptSubject(input.network, input.subjectValue)?.subjectType !== input.subjectType) return null;
   const now = input.now ?? Date.now();
   const verified = verifyServerEvidenceReceipt({
     userId: input.binding.userId, network: input.network, address: input.subjectValue,
@@ -62,7 +62,7 @@ export function lockServerEvidence(input: {
       sealVersion: SEAL_VERSION,
     },
     analysis: {
-      network: verified.network, subjectType: "entity", subjectValue: verified.address,
+      network: verified.network, subjectType: receiptSubject(verified.network, verified.address)!.subjectType, subjectValue: verified.address,
       title: "AYZO " + verified.network + " Address Analysis",
       payload: verified.snapshot,
     },

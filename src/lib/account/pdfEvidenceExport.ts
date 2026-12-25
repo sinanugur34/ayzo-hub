@@ -48,7 +48,7 @@ export async function renderEvidencePdf(report: AdvancedReportV1): Promise<Buffe
     },
     header: { text: "AYZO   /   EVIDENCE REPORT", color: "#64748b", fontSize: 9, margin: [42, 20, 42, 0] },
     footer: (page: number, pages: number) => ({
-      text: `${provenanceLabel} | Not digitally signed     ${page} / ${pages}`,
+      text: `${provenanceLabel} | No embedded PDF signature     ${page} / ${pages}`,
       fontSize: 8, color: "#64748b", margin: [42, 14, 42, 0],
     }),
     info: { title: "AYZO Evidence Report", subject: provenanceLabel },

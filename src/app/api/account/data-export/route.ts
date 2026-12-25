@@ -10,6 +10,7 @@ import {
   handleDataExportRequest,
 } from "@/lib/account/dataExportRequest";
 
+import { signEvidenceExport } from "@/lib/account/evidenceExportSignature";
 import { readJsonObjectBody } from "@/lib/requestBody";
 
 import {
@@ -71,6 +72,10 @@ export async function POST(
         body,
         receiptContext,
       });
+      if (result.status === 200 && "export" in result.body && result.body.export) {
+        const signature = signEvidenceExport(result.body.export, process.env.AYZO_EVIDENCE_SIGNING_PRIVATE_KEY);
+        return noStoreJson({ ...result.body, signature }, result.status);
+      }
       return noStoreJson(result.body, result.status);
     } catch {
       return noStoreJson({ error: "PDF generation is unavailable. Use CSV or JSON." }, 503);
@@ -89,8 +94,9 @@ export async function POST(
       receiptContext,
     });
 
-  return noStoreJson(
-    result.body,
-    result.status
-  );
+  if (result.status === 200) {
+    const signature = signEvidenceExport(result.body.export, process.env.AYZO_EVIDENCE_SIGNING_PRIVATE_KEY);
+    return noStoreJson({ ...result.body, signature }, result.status);
+  }
+  return noStoreJson(result.body, result.status);
 }
