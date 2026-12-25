@@ -1,6 +1,6 @@
 import { NETWORKS } from "../networks/registry";
 
-export const publicApiNetworks = Object.values(NETWORKS).filter(n => n.status === "live").map(n => n.id);
+export const publicApiNetworks: readonly string[] = Object.values(NETWORKS).filter(n => n.status === "live").map(n => n.id);
 
 const errorResponse = (description: string) => ({
   description, content: { "application/json": { schema: {
