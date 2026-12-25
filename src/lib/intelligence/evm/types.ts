@@ -1,3 +1,4 @@
+import type { RuntimeControlEvidence } from "./runtimeControls";
 import type { NetworkId } from "@/lib/networks/registry";
 import type { ProviderId } from "@/lib/providers/types";
 
@@ -39,6 +40,7 @@ export type EvmProviderResult<T> =
   | EvmProviderFailure;
 
 export type EvmTokenMetadata = {
+  runtimeControls?: RuntimeControlEvidence;
   address: string;
   name: string | null;
   symbol: string | null;
@@ -97,6 +99,7 @@ export type EvmContractCode = {
 };
 
 export type EvmContractVerification = {
+  runtimeControls?: RuntimeControlEvidence;
   networkId: NetworkId;
   address: string;
   isContract: boolean;
