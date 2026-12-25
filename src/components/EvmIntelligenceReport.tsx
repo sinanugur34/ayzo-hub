@@ -766,6 +766,7 @@ type MarketFlowIntelligence = {
 
 type EvmSuccess = {
   ok: true;
+  serverEvidenceReceipt?: { payload: string; mac: string };
 
   engine:
     "evm";
@@ -3368,6 +3369,7 @@ export default function EvmIntelligenceReport({
                 subjectValue={address}
                 title={`${networkDefinition.name} Address Analysis`}
                 analysisPayload={historicalSnapshot}
+                 serverEvidenceReceipt={data?.serverEvidenceReceipt}
                 entityEvidencePayload={entityEvidencePayload}
                 askEvidencePayload={askEvidencePayload}
               />
