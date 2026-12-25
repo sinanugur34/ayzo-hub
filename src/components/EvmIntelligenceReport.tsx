@@ -81,6 +81,7 @@ type Finding = {
 };
 
 type AssetVerification = {
+  runtimeControls?: import("@/lib/intelligence/evm/runtimeControls").RuntimeControlEvidence;
   address: string;
   name: string | null;
   symbol: string | null;
@@ -2270,7 +2271,9 @@ export default function EvmIntelligenceReport({
         title="Asset Verification"
         subtitle="Contract and ERC-20 evidence"
         metric={
-          asset?.isErc20
+          asset?.runtimeControls?.pattern === "eip7702-indicator"
+            ? "DELEGATION INDICATOR"
+            : asset?.isErc20
             ? "ERC-20"
             : asset?.isContract
               ? "CONTRACT"
@@ -2319,6 +2322,14 @@ export default function EvmIntelligenceReport({
           </div>
         ) : (
           <Unavailable />
+        )}
+        {asset?.runtimeControls && (
+          <div className="mt-3 rounded-xl border border-zinc-800 p-3 text-xs text-zinc-400">
+            <p className="font-medium text-zinc-200">Runtime code observations · {asset.runtimeControls.coverage}</p>
+            <p className="mt-1">Pattern: {asset.runtimeControls.pattern} · byte length: {asset.runtimeControls.byteLength ?? "Unavailable"}</p>
+            {asset.runtimeControls.target && <p className="mt-1 break-all">Embedded target: {asset.runtimeControls.target}</p>}
+            <p className="mt-2">Exact bytecode patterns at latest RPC state only. Other proxy patterns, storage slots, owners, privileges and target behavior are not assessed.</p>
+          </div>
         )}
       </EvidenceSection>
 
