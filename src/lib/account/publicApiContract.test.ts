@@ -11,6 +11,6 @@ test("OpenAPI describes the existing authenticated API and canonical live networ
   assert.equal(spec.components.securitySchemes.ayzoBearer.scheme, "bearer");
   assert.deepEqual(publicApiNetworks, Object.values(NETWORKS).filter(n => n.status === "live").map(n => n.id));
   assert.equal(new Set(publicApiNetworks).size, 30);
-  assert.ok(!publicApiNetworks.includes("near"));
+  assert.ok(!publicApiNetworks.some(network => String(network) === "near"));
   assert.ok(post.responses["429"]);
 });
