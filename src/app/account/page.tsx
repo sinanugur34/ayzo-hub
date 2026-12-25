@@ -13,6 +13,7 @@ import AdvancedWatchlistsPanel from "@/components/account/AdvancedWatchlistsPane
 import DeviceSecurityPanel from "@/components/account/DeviceSecurityPanel";
 import CasesPanel from "@/components/account/CasesPanel";
 import EvidenceLockerPanel from "@/components/account/EvidenceLockerPanel";
+import ResearchPilotPanel from "@/components/account/ResearchPilotPanel";
 import CompareInvestigationsPanel from "@/components/account/CompareInvestigationsPanel";
 import EvidenceHistoryPanel from "@/components/account/EvidenceHistoryPanel";
 import WalletProfileMemoryPanel from "@/components/account/WalletProfileMemoryPanel";
@@ -497,7 +498,10 @@ export default async function AccountPage() {
                 {accountFeatureEnabled(
                   "evidenceLocker"
                 ) && (
-                  <EvidenceLockerPanel />
+                  <>
+                    <EvidenceLockerPanel />
+                    <ResearchPilotPanel />
+                  </>
                 )}
               </>
             }
