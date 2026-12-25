@@ -1,6 +1,6 @@
-import {
-  createHash,
-} from "node:crypto";
+import { randomUUID } from "node:crypto";
+import { lockerSnapshotHash, lockServerEvidence, verifyLockerSnapshot } from "@/lib/account/evidenceLockerIntegrity";
+import { readJsonObjectBody } from "@/lib/requestBody";
 
 import {
   NextResponse,
@@ -18,10 +18,6 @@ import {
   isEvidenceLockerUuid,
   parseEvidenceLockerCreateInput,
 } from "@/lib/account/evidenceLocker";
-
-import {
-  requestTooLarge,
-} from "@/lib/account/validation";
 
 export const dynamic =
   "force-dynamic";
@@ -89,46 +85,6 @@ async function authorize() {
   };
 }
 
-function stableStringify(
-  value: unknown
-): string {
-  if (
-    value === null ||
-    typeof value !== "object"
-  ) {
-    return JSON.stringify(
-      value
-    );
-  }
-
-  if (Array.isArray(value)) {
-    return `[${value
-      .map(stableStringify)
-      .join(",")}]`;
-  }
-
-  const record =
-    value as Record<
-      string,
-      unknown
-    >;
-
-  const keys =
-    Object.keys(record)
-      .sort();
-
-  return `{${keys
-    .map(
-      key =>
-        `${JSON.stringify(
-          key
-        )}:${stableStringify(
-          record[key]
-        )}`
-    )
-    .join(",")}}`;
-}
-
 export async function GET() {
   const {
     context,
@@ -179,29 +135,18 @@ export async function GET() {
   }
 
   return noStoreJson({
-    items:
-      data ?? [],
+    items: (data ?? []).map(row => ({
+      ...row,
+      verification: verifyLockerSnapshot(row.snapshot, row.snapshot_sha256, {
+        userId: context.userId!, itemId: row.id, savedAnalysisId: row.source_saved_analysis_id,
+      }, process.env.AYZO_EVIDENCE_LOCKER_KEY),
+    })),
   });
 }
 
 export async function POST(
   request: Request
 ) {
-  if (
-    requestTooLarge(
-      request,
-      8_192
-    )
-  ) {
-    return noStoreJson(
-      {
-        error:
-          "Request too large.",
-      },
-      413
-    );
-  }
-
   const {
     context,
     response,
@@ -212,12 +157,12 @@ export async function POST(
     return response;
   }
 
-  const body =
-    await request
-      .json()
-      .catch(
-        () => null
-      );
+  const parsed = await readJsonObjectBody(request, 96 * 1024);
+  if (!parsed.ok) {
+    parsed.response.headers.set("Cache-Control", "private, no-store");
+    return parsed.response;
+  }
+  const body = parsed.body;
 
   const input =
     parseEvidenceLockerCreateInput(
@@ -284,7 +229,7 @@ export async function POST(
     );
   }
 
-  const snapshot = {
+  const legacySnapshot = {
     version:
       1,
     sourceSavedAnalysisId:
@@ -313,18 +258,24 @@ export async function POST(
     },
   };
 
-  const snapshotSha256 =
-    createHash(
-      "sha256"
-    )
-      .update(
-        stableStringify(
-          snapshot
-        )
-      )
-      .digest(
-        "hex"
-      );
+  const itemId = randomUUID();
+  const binding = { userId: context.userId!, itemId, savedAnalysisId: analysis.id };
+  const requestedReceipt = Object.prototype.hasOwnProperty.call(body, "serverEvidenceReceipt");
+  let snapshot: unknown = legacySnapshot;
+  if (requestedReceipt) {
+    const sealed = lockServerEvidence({
+      receipt: body.serverEvidenceReceipt,
+      binding,
+      network: analysis.network,
+      subjectType: analysis.subject_type,
+      subjectValue: analysis.subject_value,
+      receiptSecret: process.env.AYZO_EVIDENCE_RECEIPT_KEY,
+      lockerSecret: process.env.AYZO_EVIDENCE_LOCKER_KEY,
+    });
+    if (!sealed) return noStoreJson({ error: "Server evidence receipt is invalid, expired or unavailable. No evidence was locked." }, 400);
+    snapshot = sealed;
+  }
+  const snapshotSha256 = lockerSnapshotHash(snapshot);
 
   const {
     data,
@@ -335,6 +286,7 @@ export async function POST(
         "evidence_locker_items"
       )
       .insert({
+        id: itemId,
         user_id:
           context.userId!,
         source_saved_analysis_id:
@@ -379,8 +331,10 @@ export async function POST(
 
   return noStoreJson(
     {
-      item:
-        data,
+      item: {
+        ...data,
+        verification: verifyLockerSnapshot(data.snapshot, data.snapshot_sha256, binding, process.env.AYZO_EVIDENCE_LOCKER_KEY),
+      },
     },
     201
   );
