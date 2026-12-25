@@ -13,7 +13,7 @@ export function resolveReportEvidence(
 ) {
   if (!Object.prototype.hasOwnProperty.call(body, "serverEvidenceReceipt")) {
     const snapshot = parseHistoricalSnapshot(body.currentSnapshot);
-    return snapshot ? { snapshot, provenance: "client-submitted-snapshot" as const } : null;
+    return snapshot ? { snapshot, address: subjectValue, provenance: "client-submitted-snapshot" as const } : null;
   }
 
   // A supplied receipt is a request for authenticated provenance.
