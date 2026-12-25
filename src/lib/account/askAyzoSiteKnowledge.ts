@@ -186,9 +186,9 @@ export const ASK_AYZO_SITE_KNOWLEDGE:
     title: "Historical Changes",
     route: "/",
     description:
-      "Historical Changes compares supported current evidence with saved historical evidence.",
+      "Historical Changes (Evidence Change) is included in Pro and Advanced. It compares bounded current evidence with automatic or manually saved baselines for the same subject when available. Missing evidence is not proof that nothing changed.",
     directions:
-      "Run the analysis first, then use Historical Changes in the AYZO research/account actions area.",
+      "Run a supported analysis, then open Evidence Change in Research Tools. Analyze the same subject again later to compare with an available baseline. Account Evidence History shows automatic baselines where available.",
     keywords: [
       "historical changes",
       "history",
