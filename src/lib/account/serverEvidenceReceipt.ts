@@ -7,6 +7,23 @@ import { isBitcoinMainnetAddress } from "../intelligence/bitcoin/address";
 import { isDogecoinMainnetAddress } from "../intelligence/dogecoin/address";
 import { isLitecoinMainnetAddress } from "../intelligence/litecoin/address";
 
+import { isAddress } from "@solana/kit";
+import { normalizeSuiAddress } from "../intelligence/sui/address";
+import { normalizeAptosAddress } from "../intelligence/aptos/address";
+import { isCardanoPaymentAddress } from "../intelligence/cardano/address";
+import { normalizeZcashTransparentAddress } from "../intelligence/zcash/address";
+import { normalizeAlgorandAddress } from "../intelligence/algorand/address";
+import { normalizePolkadotAddress } from "../intelligence/polkadot/address";
+import { normalizeCosmosAddress } from "../intelligence/cosmos/address";
+import { normalizeInjectiveAddress } from "../intelligence/injective/address";
+import { normalizeHederaAccountId } from "../intelligence/hedera/address";
+import { normalizeTonAddress } from "../intelligence/ton/address";
+import { normalizeHyperliquidAddress } from "../intelligence/hyperliquid/address";
+import { isStellarAccountAddress } from "../intelligence/stellar/address";
+import { isTronAddress } from "../intelligence/tron/address";
+import { isXrplClassicAddress } from "../intelligence/xrpl/address";
+
+const NATIVE_VERSION = "ayzo-native-evidence-v1";
 const VERSION = "ayzo-evm-evidence-v1";
 const UTXO_VERSION = "ayzo-utxo-evidence-v1";
 export const EVIDENCE_RECEIPT_TTL_MS = 24 * 60 * 60 * 1000;
@@ -15,7 +32,7 @@ const HEX = /^[a-f0-9]{64}$/;
 const EVM_ADDRESS = /^0x[0-9a-fA-F]{40}$/;
 
 type EvidencePayload = {
-  version: typeof VERSION | typeof UTXO_VERSION;
+  version: typeof VERSION | typeof UTXO_VERSION | typeof NATIVE_VERSION;
   network: string;
   address: string;
   issuedAt: number;
@@ -28,15 +45,34 @@ export type ServerEvidenceReceipt = {
   mac: string;
 };
 
-export function receiptSubject(network: string, address: string): { address: string; subjectType: "entity" | "wallet"; version: typeof VERSION | typeof UTXO_VERSION } | null {
-  if (!address || address.length > 128 || address !== address.trim()) return null;
+export function receiptSubject(network: string, address: string): { address: string; subjectType: "entity" | "wallet" | "token"; version: typeof VERSION | typeof UTXO_VERSION | typeof NATIVE_VERSION } | null {
+  if (!address || address.length > 200 || address !== address.trim()) return null;
   const definition = getNetwork(network);
   if (definition?.status !== "live") return null;
   if (definition.family === "evm" && EVM_ADDRESS.test(address)) return { address: address.toLowerCase(), subjectType: "entity", version: VERSION };
   const valid = network === "bitcoin" ? isBitcoinMainnetAddress(address)
     : network === "dogecoin" ? isDogecoinMainnetAddress(address)
     : network === "litecoin" ? isLitecoinMainnetAddress(address) : false;
-  return valid ? { address, subjectType: "wallet", version: UTXO_VERSION } : null;
+  if (valid) return { address, subjectType: "wallet", version: UTXO_VERSION };
+  let normalized: string | null = null;
+  switch (network) {
+    case "solana": normalized = isAddress(address) ? address : null; break;
+    case "sui": normalized = normalizeSuiAddress(address); break;
+    case "aptos": normalized = normalizeAptosAddress(address); break;
+    case "cardano": normalized = isCardanoPaymentAddress(address) ? address : null; break;
+    case "zcash": normalized = normalizeZcashTransparentAddress(address); break;
+    case "algorand": normalized = normalizeAlgorandAddress(address); break;
+    case "polkadot": normalized = normalizePolkadotAddress(address); break;
+    case "cosmos": normalized = normalizeCosmosAddress(address); break;
+    case "injective": normalized = normalizeInjectiveAddress(address); break;
+    case "hedera": normalized = normalizeHederaAccountId(address); break;
+    case "ton": normalized = normalizeTonAddress(address); break;
+    case "hyperliquid": normalized = normalizeHyperliquidAddress(address); break;
+    case "stellar": normalized = isStellarAccountAddress(address) ? address : null; break;
+    case "tron": normalized = isTronAddress(address) ? address : null; break;
+    case "xrp": normalized = isXrplClassicAddress(address) ? address : null; break;
+  }
+  return normalized ? { address: normalized, subjectType: network === "solana" ? "token" : "wallet", version: NATIVE_VERSION } : null;
 }
 
 function key(secret: string | undefined): Buffer | null {
