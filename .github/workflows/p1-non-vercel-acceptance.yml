@@ -1,0 +1,37 @@
+name: P1 non-Vercel acceptance
+on:
+  push:
+    branches: [audit/p1-non-vercel-acceptance]
+permissions:
+  contents: read
+jobs:
+  public-network-probes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.10.0"
+          cache: npm
+      - run: npm ci
+      - name: 30 public read-only network probes
+        run: npx --no-install tsx scripts/p1-public-network-probes.ts
+  pdf-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "24.10.0"
+          cache: npm
+      - run: npm ci
+      - name: Install PDF inspection tools if absent
+        run: command -v pdftoppm >/dev/null && command -v pdfinfo >/dev/null && command -v pdftotext >/dev/null || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Render actual PDF and verify detached signature
+        run: npx --no-install tsx scripts/p1-pdf-render-acceptance.ts
