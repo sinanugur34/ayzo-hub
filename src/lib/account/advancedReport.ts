@@ -459,7 +459,7 @@ export function buildAdvancedReport(
 
     methodology: [
       input.provenance === "server-engine-snapshot"
-        ? "The server authenticated an account-bound receipt for its bounded EVM engine snapshot. The capture time is receipt issuance; the report does not re-fetch or independently verify blockchain evidence."
+        ? "The server authenticated an account-bound receipt for its bounded engine snapshot. The capture time is receipt issuance; the report does not re-fetch or independently verify blockchain evidence."
         : "This report is generated from the client-submitted AYZO analysis snapshot. The server formats this snapshot but does not independently authenticate its origin or re-fetch on-chain evidence for this report.",
       "Module states, metrics and findings are preserved as evidence summaries rather than converted into ownership, identity, intent or trading conclusions.",
       "The report does not combine incomparable asset values or estimate fiat value unless such data is explicitly present in a future evidence contract.",
