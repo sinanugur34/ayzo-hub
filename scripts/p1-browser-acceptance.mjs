@@ -41,9 +41,10 @@ try{
   await ev("localStorage.setItem('ayzo_analytics_consent','granted')");
   const oldCount=telemetry().length,code="12345678-1234-4234-8234-123456789abc."+"A".repeat(43);
   await send("Page.navigate",{url:origin+"/evidence-share#"+code});
-  await until(()=>ev("document.body.innerText.includes('Open shared evidence')"),"share viewer");
-  await until(()=>click("Open shared evidence"),"share open");
-  await until(()=>ev("location.hash==='' && document.body.innerText.includes('unavailable')"),"share fragment removal / disabled response");
+  await until(()=>ev("location.pathname==='/evidence-share' && document.readyState==='complete' && document.body.innerText.includes('Open shared evidence')"),"share viewer");
+  // SSR markup can appear before React hydrates; retry only until the first handler clears the fragment.
+  await until(async()=>{if(await ev("location.hash===''"))return true;await click("Open shared evidence");return false;},"share fragment cleared by handler");
+  await until(()=>ev("document.querySelector('[role=alert]')?.innerText.includes('unavailable')"),"disabled response alert");
   assert.equal(telemetry().length,oldCount);
   assert.ok(!requests.some(u=>u.includes(code)));
   console.log("P1_BROWSER_PASS "+JSON.stringify({desktopConsent:true,withdrawal:true,mobileViewport:true,shareNoTelemetry:true,fragmentNotSent:true,scope:"local Chrome; external telemetry intercepted; not native or authenticated staging"}));
