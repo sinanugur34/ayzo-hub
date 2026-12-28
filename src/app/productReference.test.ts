@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import sitemap from "./sitemap";
+import robots from "./robots";
 
 test("Hub discovery sitemap lists only the public analysis entry and reference", () => {
   assert.deepEqual(sitemap().map(entry => entry.url), [
@@ -24,4 +25,11 @@ test("product reference derives access and coverage from canonical registries", 
   assert.ok(!page.includes("process.env"));
   const layout = readFileSync("src/app/layout.tsx", "utf8");
   assert.ok(layout.includes('href="/product-reference"'));
+});
+
+test("Hub robots advertises the canonical sitemap without adding agent-specific rules", () => {
+  assert.deepEqual(robots(), {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: "https://app.ayzo.io/sitemap.xml",
+  });
 });
