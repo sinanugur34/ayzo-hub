@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.ayzo/ayzo-public",
+  "title": "AYZO Public MCP Server",
+  "description": "Read-only AYZO product information, evidence methodology and public resource discovery.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ayzo.io/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ayzo.io/api/mcp"
+    }
+  ]
+}
