@@ -1,0 +1,30 @@
+name: AYZO Plugin Draft Package
+on:
+  pull_request:
+    paths:
+      - 'integrations/openai-plugin/**'
+      - '.github/workflows/ayzo-plugin-draft.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check and package public files
+        working-directory: integrations/openai-plugin
+        run: |
+          node -e 'const p=require("./plugin.json");const m=require("./mcp.json");if(p.name!=="ayzo-public"||m.mcpServers.ayzo.url!=="https://ayzo.io/api/mcp"||m.mcpServers.ayzo.extensions["com.openai"].auth.type!=="none")process.exit(1)'
+          grep -q '^name: ayzo-public-research$' skills/ayzo-public-research/SKILL.md
+          zip -X "$RUNNER_TEMP/ayzo-public-draft.zip" plugin.json mcp.json skills/ayzo-public-research/SKILL.md
+          unzip -t "$RUNNER_TEMP/ayzo-public-draft.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ayzo-public-draft
+          path: ${{ runner.temp }}/ayzo-public-draft.zip
+          retention-days: 7
+          if-no-files-found: error
