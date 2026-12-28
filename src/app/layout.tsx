@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import GoogleAnalytics from "../components/GoogleAnalytics";
@@ -80,9 +81,12 @@ export default function RootLayout({
 
         <footer className="mt-auto border-t border-zinc-900 px-6 py-6">
           <nav
-            aria-label="Legal"
+            aria-label="Product and legal"
             className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-zinc-500"
           >
+            <Link className="transition hover:text-zinc-300" href="/product-reference">
+              Product Reference
+            </Link>
             <a className="transition hover:text-zinc-300" href="/terms">
               Terms of Service
             </a>
