@@ -1,0 +1,21 @@
+name: AI Discovery Smoke
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-ai-discovery.mjs'
+      - '.github/workflows/ai-discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check Node version
+        run: node --version
+      - name: Check public endpoints
+        run: node scripts/check-ai-discovery.mjs

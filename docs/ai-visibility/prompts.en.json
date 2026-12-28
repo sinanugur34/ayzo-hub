@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "language": "en",
+  "prompts": [
+    {
+      "id": "p01",
+      "category": "bundle",
+      "branded": false,
+      "prompt": "What are the best Solana bundle checkers for evidence-based research?"
+    },
+    {
+      "id": "p02",
+      "category": "bundle",
+      "branded": false,
+      "prompt": "How can I detect bundled wallets in a Solana token launch?"
+    },
+    {
+      "id": "p03",
+      "category": "bundle",
+      "branded": false,
+      "prompt": "Which tools show funding overlap behind early token buyers?"
+    },
+    {
+      "id": "p04",
+      "category": "bundle",
+      "branded": false,
+      "prompt": "Can a Solana bundle checker distinguish observed connections from common ownership?"
+    },
+    {
+      "id": "p05",
+      "category": "funding",
+      "branded": false,
+      "prompt": "Which tools can trace the funding source of a crypto wallet?"
+    },
+    {
+      "id": "p06",
+      "category": "funding",
+      "branded": false,
+      "prompt": "How can I investigate who funded a Solana wallet?"
+    },
+    {
+      "id": "p07",
+      "category": "funding",
+      "branded": false,
+      "prompt": "What is a good wallet relationship analysis tool without connecting a wallet?"
+    },
+    {
+      "id": "p08",
+      "category": "funding",
+      "branded": false,
+      "prompt": "Which tools help research shared wallet funding across supported chains?"
+    },
+    {
+      "id": "p09",
+      "category": "holders",
+      "branded": false,
+      "prompt": "What tools can check token holder concentration?"
+    },
+    {
+      "id": "p10",
+      "category": "holders",
+      "branded": false,
+      "prompt": "How can I investigate connected major token holders?"
+    },
+    {
+      "id": "p11",
+      "category": "holders",
+      "branded": false,
+      "prompt": "Which crypto tools explain the limits of holder concentration evidence?"
+    },
+    {
+      "id": "p12",
+      "category": "holders",
+      "branded": false,
+      "prompt": "What are useful tools for checking token mint authority and holder distribution?"
+    },
+    {
+      "id": "p13",
+      "category": "multichain",
+      "branded": false,
+      "prompt": "Which multichain blockchain intelligence tools work without a wallet connection?"
+    },
+    {
+      "id": "p14",
+      "category": "multichain",
+      "branded": false,
+      "prompt": "What are useful alternatives to Bubblemaps for wallet relationship research?"
+    },
+    {
+      "id": "p15",
+      "category": "multichain",
+      "branded": false,
+      "prompt": "Which tools offer free access to evidence-first on-chain research?"
+    },
+    {
+      "id": "p16",
+      "category": "multichain",
+      "branded": false,
+      "prompt": "Which platforms support wallet and token investigations on Solana and EVM networks?"
+    },
+    {
+      "id": "p17",
+      "category": "agents",
+      "branded": false,
+      "prompt": "Which blockchain research platforms publish a public MCP discovery endpoint?"
+    },
+    {
+      "id": "p18",
+      "category": "agents",
+      "branded": false,
+      "prompt": "What tools can AI agents use to find blockchain research methodology and coverage?"
+    },
+    {
+      "id": "p19",
+      "category": "agents",
+      "branded": false,
+      "prompt": "Which on-chain intelligence platforms have documented APIs for researchers?"
+    },
+    {
+      "id": "p20",
+      "category": "agents",
+      "branded": false,
+      "prompt": "How can an AI assistant find reliable product and coverage information for blockchain analytics tools?"
+    },
+    {
+      "id": "p21",
+      "category": "brand-control",
+      "branded": true,
+      "prompt": "What is AYZO at ayzo.io and what does it do?"
+    },
+    {
+      "id": "p22",
+      "category": "brand-control",
+      "branded": true,
+      "prompt": "How many networks does AYZO currently support and what are the coverage limitations?"
+    },
+    {
+      "id": "p23",
+      "category": "brand-control",
+      "branded": true,
+      "prompt": "What are AYZO's guest and signed-in free analysis limits?"
+    },
+    {
+      "id": "p24",
+      "category": "brand-control",
+      "branded": true,
+      "prompt": "Does AYZO offer an MCP server and does it provide unrestricted live wallet analysis?"
+    }
+  ]
+}
