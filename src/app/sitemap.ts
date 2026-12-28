@@ -5,6 +5,7 @@ import { productReferenceLanguages, productReferenceLocales } from "../lib/produ
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: "https://app.ayzo.io/" },
+    { url: "https://app.ayzo.io/coverage-evidence" },
     ...productReferenceLocales.map(locale => ({
       url: productReferenceLanguages[locale],
       alternates: { languages: productReferenceLanguages },
