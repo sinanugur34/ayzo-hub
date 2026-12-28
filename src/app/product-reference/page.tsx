@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { productReferenceLanguages } from "@/lib/productReferenceLanguages";
 import { NETWORKS } from "@/lib/networks/registry";
 import { PLANS } from "@/lib/plans/registry";
 import { GUEST_ANALYSIS_POLICY } from "@/lib/guestAnalysisPolicy";
@@ -11,7 +12,7 @@ const description = `AYZO is an evidence-first on-chain intelligence platform fo
 export const metadata: Metadata = {
   title: "AYZO Product Reference | Networks, Access and Evidence",
   description,
-  alternates: { canonical },
+  alternates: { canonical, languages: productReferenceLanguages },
   robots: { index: true, follow: true },
   openGraph: { title: "AYZO Product Reference", description, url: canonical, type: "website", siteName: "AYZO" },
   twitter: { card: "summary", title: "AYZO Product Reference", description },
@@ -32,6 +33,11 @@ export default function ProductReferencePage() {
   return (
     <main className="mx-auto w-full max-w-5xl space-y-10 px-6 py-14 text-zinc-300">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <nav aria-label="Languages" className="flex flex-wrap gap-4 text-cyan-300">
+        <Link href="/product-reference" lang="en" hrefLang="en" aria-current="page">English</Link>
+        <Link href="/product-reference/tr" lang="tr" hrefLang="tr">Türkçe</Link>
+        <Link href="/product-reference/es" lang="es" hrefLang="es">Español</Link>
+      </nav>
       <header className="space-y-4">
         <p className="text-sm font-medium text-cyan-300">AYZO · Public product reference</p>
         <h1 className="text-3xl font-semibold text-white sm:text-4xl">AYZO on-chain intelligence: networks, access and evidence</h1>
