@@ -1,0 +1,19 @@
+name: AI Public MCP Contract
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-public-mcp.mjs'
+      - '.github/workflows/ai-public-mcp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test modern public MCP contract
+        run: node scripts/check-public-mcp.mjs
