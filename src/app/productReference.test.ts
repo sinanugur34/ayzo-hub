@@ -8,6 +8,7 @@ import { productReferenceLanguages } from "../lib/productReferenceLanguages";
 test("Hub discovery sitemap lists only the public analysis entry and reference", () => {
   assert.deepEqual(sitemap().map(entry => entry.url), [
     "https://app.ayzo.io/",
+    "https://app.ayzo.io/coverage-evidence",
     "https://app.ayzo.io/product-reference",
     "https://app.ayzo.io/product-reference/tr",
     "https://app.ayzo.io/product-reference/es",
@@ -38,7 +39,7 @@ test("Hub robots advertises the canonical sitemap without adding agent-specific 
 });
 
 test("all public references share reciprocal alternates and registry data", () => {
-  for (const entry of sitemap().slice(1)) {
+  for (const entry of sitemap().filter(entry => entry.url.includes('/product-reference'))) {
     assert.deepEqual(entry.alternates?.languages, productReferenceLanguages);
   }
   const localized = readFileSync("src/components/LocalizedProductReference.tsx", "utf8");

@@ -75,6 +75,7 @@ export default function ProductReferencePage() {
         <ul className="list-inside list-disc space-y-2">
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/methodology/">Evidence methodology</a></li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/coverage/">Network coverage and limitations</a></li>
+          <li><Link className="text-cyan-300 underline" href="/coverage-evidence">Reproducible network capability dataset and counts</Link></li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/data-sources/">Data sources</a></li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/research/">Research library</a></li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/tools/">Investigation tools</a></li>
