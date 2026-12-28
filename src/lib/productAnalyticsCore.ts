@@ -3,6 +3,7 @@ export const PRODUCT_EVENT_NAMES = [
   "example_gallery_viewed",
   "example_opened",
   "example_cta_clicked",
+  "sample_report_cta_clicked",
   "analysis_submitted",
   "analysis_started",
   "intelligence_completed",

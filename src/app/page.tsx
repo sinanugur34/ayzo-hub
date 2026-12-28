@@ -1804,6 +1804,18 @@ export default function Home() {
           wallet.
         </p>
 
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#sample-report"
+            onClick={() => trackEvent("sample_report_cta_clicked", { surface: "home", action: "scroll" })}
+            className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/[0.07] px-4 py-2 text-xs font-medium text-violet-200 transition hover:border-violet-400/40 hover:bg-violet-500/[0.11]"
+          >
+            Preview a sample investigation
+            <span aria-hidden="true">↓</span>
+          </a>
+          <span className="text-[10px] text-zinc-600">Illustrative only · No analysis credit used</span>
+        </div>
+
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <span className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-3.5 py-2 text-[11px] font-medium text-zinc-300 shadow-[0_0_24px_rgba(16,185,129,0.04)] sm:text-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
@@ -2033,7 +2045,7 @@ export default function Home() {
                   false
                 }
                 autoComplete="off"
-                className="h-[200px] min-w-0 flex-1 rounded-2xl border-2 border-zinc-400/90 bg-zinc-900/95 px-5 py-4 text-lg text-white outline-none transition placeholder:text-zinc-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 sm:h-14 sm:rounded-xl sm:border-0 sm:bg-transparent sm:px-5 sm:py-0 sm:text-sm sm:focus:ring-0"
+                className="h-14 min-w-0 flex-1 rounded-2xl border-2 border-zinc-400/90 bg-zinc-900/95 px-5 py-4 text-lg text-white outline-none transition placeholder:text-zinc-500 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 sm:rounded-xl sm:border-0 sm:bg-transparent sm:px-5 sm:py-0 sm:text-sm sm:focus:ring-0"
               />
 
               <button
