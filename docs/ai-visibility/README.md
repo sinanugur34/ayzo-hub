@@ -22,3 +22,10 @@ Report unbranded results separately from brand controls. Mention, citation and r
 - https://ayzo.io/mcp-server-card.json
 
 Compare weekly only under consistent conditions. GA4 referrals and search-console impressions are separate measures, not assistant answer share. No paid API, cron, external account or training-policy change is included in this package.
+
+## Scoring
+Copy observations.example.json to a local observations file outside version control. Enter independently verified observations using the fields above. Use one file per measurement wave and language/location; do not combine waves or different settings. The scorer separates platform, model, mode and branded status and rejects duplicate prompt/repeat combinations, ungrounded citation flags and completed answers without evidence references. Run:
+
+`node scripts/summarize-ai-visibility.mjs /path/to/observations.json`
+
+Run the synthetic-only scoring tests with `node --test scripts/summarize-ai-visibility.test.mjs`. No actual provider answers are stored in the example. An empty sample is not a zero visibility rate. Do not commit private transcripts or account identifiers.
