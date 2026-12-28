@@ -4,7 +4,7 @@ This is a baseline protocol, not evidence of rankings or integrations.
 
 ## Technical discovery
 Run `node scripts/check-ai-discovery.mjs` from a network-enabled Node 22+ runner.
-It performs 12 anonymous GETs to fixed public endpoints, checks response status, media type, origin and content markers, and exits nonzero on failure.
+It performs 16 anonymous GETs to fixed public endpoints, checks response status, media type, origin and content markers, and exits nonzero on failure.
 It never sends addresses, cookies, API keys or analysis requests. It is not a verified crawler-IP test. A failed network request is an observation from that runner, not proof of universal blocking.
 
 ## Answer benchmark
