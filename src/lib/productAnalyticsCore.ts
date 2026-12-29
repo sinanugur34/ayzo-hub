@@ -1,3 +1,5 @@
+import { AI_REFERRAL_SOURCES } from "./analytics/aiReferral";
+
 export const PRODUCT_EVENT_NAMES = [
   "product_session_started",
   "example_gallery_viewed",
@@ -189,6 +191,11 @@ export function sanitizeProductEventPayload(
           key
         )
       ) {
+        continue;
+      }
+
+      if (row.eventName === "product_session_started" && key === "source" &&
+          (typeof candidate !== "string" || !AI_REFERRAL_SOURCES.includes(candidate))) {
         continue;
       }
 
