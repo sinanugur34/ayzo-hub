@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 
 // Local owner-operated, metadata-only acceptance. Never put keys into command
 // arguments, source code, CI logs, tool arguments or chat.
+try {
 const endpoint = new URL(process.env.AYZO_MCP_PILOT_URL ?? "https://invalid.example");
 assert.equal(endpoint.protocol, "https:");
 assert.match(endpoint.hostname, /^ayzo-[a-z0-9]+-ayzo1\.vercel\.app$/);
@@ -9,7 +10,7 @@ assert.equal(endpoint.pathname, "/api/mcp/v2-pilot");
 assert.ok(!endpoint.username && !endpoint.password && !endpoint.search && !endpoint.hash && !endpoint.port);
 assert.equal(process.env.AYZO_STAGING_ISOLATION_CONFIRMED, "1", "Verify preview database/Redis/provider isolation and owner authorization before setting this flag.");
 const key = process.env.AYZO_API_KEY;
-assert.match(key ?? "", /^ayzo_live_[A-Za-z0-9_-]{43}$/);
+if (!/^ayzo_live_[A-Za-z0-9_-]{43}$/.test(key ?? "")) throw new Error("Invalid local API key configuration");
 const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 const version = "2026-07-28";
 const meta = { "io.modelcontextprotocol/protocolVersion": version, "io.modelcontextprotocol/clientCapabilities": {}, "io.modelcontextprotocol/clientInfo": { name: "ayzo-owner-pilot-acceptance", version: "1.0.0" } };
@@ -29,7 +30,6 @@ async function rpc(method, params = {}) {
   console.log("PASS " + method + (params.name ? " " + params.name : ""));
   return body.result;
 }
-try {
   const discovery = await rpc("server/discover");
   assert.ok(discovery.supportedVersions.includes(version));
   const listed = await rpc("tools/list");
