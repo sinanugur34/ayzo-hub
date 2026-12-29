@@ -41,6 +41,8 @@ export function GET() {
     "- [Coverage evidence](https://app.ayzo.io/coverage-evidence): First-party capability dataset.",
     "- [Coverage JSON](https://app.ayzo.io/api/public/coverage): Declared capabilities, not measured uptime or accuracy.",
     "- [Research Library](https://ayzo.io/research/)",
+    "- [Bitcoin block 170 evidence case](https://app.ayzo.io/research/bitcoin-block-170): Historical public transaction calculation, not a live analysis.",
+    "- [Case JSON](https://app.ayzo.io/api/public/research/bitcoin-block-170)",
     "- [XRPL Research](https://ayzo.io/research/xrpl/)",
     "- [Investigation tools](https://ayzo.io/tools/)",
     "",
