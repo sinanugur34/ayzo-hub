@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-methodology-example",
+  "scope": "Fictional role and message records; not real deployments, bridge transactions, owner identities, security findings or AYZO analysis results.",
+  "developer": {
+    "creation": {
+      "block": 100,
+      "transactionSender": "A",
+      "createdBy": "Factory",
+      "contract": "P"
+    },
+    "observations": [
+      {
+        "block": 100,
+        "admin": "B",
+        "implementation": "I1"
+      },
+      {
+        "block": 200,
+        "admin": "C",
+        "implementation": "I2"
+      },
+      {
+        "block": 300,
+        "admin": null,
+        "implementation": null
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ethereum JSON-RPC",
+        "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+      },
+      {
+        "title": "EIP-1014 CREATE2",
+        "url": "https://eips.ethereum.org/EIPS/eip-1014"
+      },
+      {
+        "title": "ERC-1967 proxy storage slots",
+        "url": "https://eips.ethereum.org/EIPS/eip-1967"
+      }
+    ]
+  },
+  "bridge": {
+    "source": {
+      "chain": 2,
+      "emitter": "synthetic-emitter-A",
+      "sequence": "42",
+      "destinationChain": 1
+    },
+    "candidates": [
+      {
+        "label": "Exact illustrative identifier",
+        "chain": 2,
+        "emitter": "synthetic-emitter-A",
+        "sequence": "42",
+        "destinationChain": 1
+      },
+      {
+        "label": "Different emitter",
+        "chain": 2,
+        "emitter": "synthetic-emitter-B",
+        "sequence": "42",
+        "destinationChain": 1
+      },
+      {
+        "label": "Different sequence",
+        "chain": 2,
+        "emitter": "synthetic-emitter-A",
+        "sequence": "43",
+        "destinationChain": 1
+      },
+      {
+        "label": "Different destination",
+        "chain": 2,
+        "emitter": "synthetic-emitter-A",
+        "sequence": "42",
+        "destinationChain": 3
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wormhole VAA documentation",
+        "url": "https://wormhole.com/docs/protocol/infrastructure/vaas/"
+      },
+      {
+        "title": "Wormhole core contracts",
+        "url": "https://wormhole.com/docs/products/messaging/guides/core-contracts/"
+      },
+      {
+        "title": "Wormhole token transfer overview",
+        "url": "https://wormhole.com/docs/products/token-transfers/overview/"
+      }
+    ]
+  }
+}
