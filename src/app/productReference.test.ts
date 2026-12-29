@@ -10,6 +10,7 @@ test("Hub discovery sitemap lists only the explicitly allowed public entry, refe
     "https://app.ayzo.io/",
     "https://app.ayzo.io/coverage-evidence",
     "https://app.ayzo.io/research/bitcoin-block-170",
+    "https://app.ayzo.io/research/solana-bundle-evidence",
     "https://app.ayzo.io/product-reference",
     "https://app.ayzo.io/product-reference/tr",
     "https://app.ayzo.io/product-reference/es",
