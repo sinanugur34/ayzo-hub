@@ -1,0 +1,33 @@
+name: AI Closure Safety Checks
+on:
+  pull_request:
+    paths:
+      - 'docs/ai-visibility/marketing-source-inventory.json'
+      - 'scripts/recover-marketing-source*.mjs'
+      - 'integrations/openai-plugin/submitted-1.0.0/ayzo-public/assets/**'
+      - '.github/workflows/ai-closure-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Recovery safety tests (no real credentials)
+        run: node --test scripts/recover-marketing-source.test.mjs
+      - name: Verify submitted text snapshots and icon if present
+        run: |
+          set -euo pipefail
+          root=integrations/openai-plugin/submitted-1.0.0/ayzo-public
+          test "$(git hash-object "$root/.codex-plugin/plugin.json")" = 62490daaad4e981e34ce3275ef313ea0572b2390
+          test "$(git hash-object "$root/.mcp.json")" = 8b27adedb3be02f7487f561b302e862d7856de01
+          test "$(git hash-object "$root/skills/ayzo-public-research/SKILL.md")" = 2805676a08b9fbae28cb04b6a888641a0be12a49
+          if test -f "$root/assets/ayzo-logo.png"; then
+            printf '%s  %s\n' a51c1035293a3baa1a7d3203d80fb1a6182a124e40e115493fe3a56ff5f3c6be "$root/assets/ayzo-logo.png" | sha256sum -c -
+          else
+            echo "Icon snapshot still incomplete: owner must upload exact original PNG."
+          fi
