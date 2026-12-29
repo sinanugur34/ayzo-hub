@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "network": "Bitcoin mainnet",
+  "txid": "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+  "blockHeight": 170,
+  "blockDateUtc": "2009-01-12",
+  "inputsSats": [
+    5000000000
+  ],
+  "outputsSats": [
+    1000000000,
+    4000000000
+  ],
+  "reportedFeeSats": 0,
+  "sourceUrls": [
+    "https://mempool.space/tx/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+    "https://www.blockchain.com/explorer/transactions/btc/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+    "https://developer.bitcoin.org/devguide/transactions.html"
+  ],
+  "scope": "Historical public transaction reference, transcribed from public explorers; not a live AYZO engine run, ownership proof or independent node validation."
+}
