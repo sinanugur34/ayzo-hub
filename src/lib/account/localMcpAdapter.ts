@@ -1,4 +1,5 @@
 import { publicApiNetworks } from "./publicApiContract";
+import { buildCoverageEvidence } from "../coverageEvidence";
 import { isValidApiKeyToken } from "./apiKeys";
 import { isRecord } from "./validation";
 
@@ -9,6 +10,9 @@ const tools = [
   { name: "list_networks", description: "List the networks in this installed AYZO catalog. No network request or analysis quota use.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false } },
+  { name: "describe_network_capabilities", description: "Read the installed public network capability registry before a quota-consuming analysis. Declared capabilities do not guarantee returned evidence, current provider health or account entitlement.",
+    inputSchema: { type: "object", required: ["network"], properties: { network: { type: "string", enum: publicApiNetworks } }, additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } },
   { name: "analyze_address", description: "Run an AYZO Advanced address analysis. Consumes existing analysis quota. Obtain user approval before setting confirmQuotaUse=true. Results are bounded evidence, not identity or risk verdicts.",
     inputSchema: { type: "object", required: ["network", "address", "confirmQuotaUse"], additionalProperties: false, properties: {
       network: { type: "string", enum: publicApiNetworks },
@@ -66,6 +70,16 @@ export function createLocalMcpAdapter(config: { apiKey?: string; fetcher?: typeo
         ? toolResult(JSON.stringify({ source: "installed registry", networks: publicApiNetworks }))
         : toolResult("Unexpected arguments.", true));
     }
+    if (m.params.name === "describe_network_capabilities") {
+      if (Object.keys(args).length !== 1 || typeof args.network !== "string" || !publicApiNetworks.includes(args.network)) {
+        return result(toolResult("Select one supported network.", true));
+      }
+      const coverage = buildCoverageEvidence();
+      const network = coverage.networks.find(n => n.id === args.network);
+      return result(toolResult(JSON.stringify({ network, source: "installed product registry", scope: coverage.scope,
+        analysis: { tool: "analyze_address", requiresAdvancedKey: true, consumesQuota: true, requiresConfirmation: true },
+        limitations: "Historical account baselines and private saved investigations are not exposed by this adapter." })));
+    }
     if (m.params.name !== "analyze_address") return error(-32602, "Unknown tool");
     if (Object.keys(args).some(k => !["network", "address", "confirmQuotaUse"].includes(k)) ||
         typeof args.network !== "string" || !publicApiNetworks.includes(args.network) ||
@@ -82,7 +96,9 @@ export function createLocalMcpAdapter(config: { apiKey?: string; fetcher?: typeo
       if (!response.ok) return result(toolResult("AYZO API returned HTTP " + response.status + ". No automatic retry; check entitlement, quota or service availability.", true));
       const data = JSON.parse(await readBounded(response));
       if (!isRecord(data)) return result(toolResult("Unexpected API response. Quota may have been used.", true));
-      return result(toolResult(JSON.stringify(data)));
+      const serialized = JSON.stringify(data);
+      if (serialized.includes(config.apiKey)) return result(toolResult("Unexpected credential in upstream response. Response withheld.", true));
+      return result(toolResult(serialized));
     } catch {
       return result(toolResult("Analysis response unavailable. Quota may have been used; do not automatically retry.", true));
     }
