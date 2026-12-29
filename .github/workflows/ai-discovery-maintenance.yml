@@ -6,6 +6,7 @@ on:
       - 'scripts/check-ai-discovery.mjs'
       - 'scripts/check-research-discovery.mjs'
       - 'scripts/check-public-mcp.mjs'
+      - 'scripts/check-mcp-pilot-production.mjs'
       - '.github/workflows/ai-discovery-maintenance.yml'
   schedule:
     - cron: '23 5 * * *'
@@ -34,3 +35,6 @@ jobs:
       - name: Published research discovery and source parity
         if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: node scripts/check-research-discovery.mjs
+      - name: Remote MCP production isolation
+        if: always()
+        run: node scripts/check-mcp-pilot-production.mjs
