@@ -62,6 +62,7 @@ export default function CoverageEvidencePage() {
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">Interpretation and limitations</h2>
+        <p><Link href="/research/bitcoin-block-170" className="text-cyan-300 underline">Historical Bitcoin transaction case: evidence versus inference</Link></p>
         <p>This is a first-party product coverage dataset, not independent validation of AYZO accuracy or a measured on-chain benchmark. It does not establish wallet ownership, identity, safety, completeness of evidence or provider uptime. No wallet addresses or private analysis data are included.</p>
         <p><Link href="/product-reference" className="text-cyan-300 underline">Product reference and access limits</Link> · <a href="https://ayzo.io/methodology/" className="text-cyan-300 underline">Evidence methodology</a> · <a href="https://ayzo.io/research/" className="text-cyan-300 underline">Research library</a></p>
       </section>
