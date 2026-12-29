@@ -35,6 +35,14 @@ assert.match(llms, new RegExp("(?:Declared live networks: " + plans.liveNetworkC
 assert.ok(llms.includes("https://app.ayzo.io/api/public/plans"), "canonical catalog link missing");
 console.log("Marketing llms network count and existing content-signal: PASS");
 
+// The search index may lag; verify the actual first-party press page against the live catalog.
+const press = await get("https://ayzo.io/press/", "text/html");
+const pressText = press.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+const counts = [...pressText.matchAll(/\b(\d+)\s+blockchain networks\b/gi)].map(m => Number(m[1]));
+assert.ok(counts.length > 0, "Press page network count missing");
+assert.ok(counts.every(count => count === plans.liveNetworkCount), "Press page network-count drift: " + counts.join(", "));
+console.log("Live press page network count: PASS; networks=" + plans.liveNetworkCount);
+
 const card = JSON.parse(await get("https://ayzo.io/mcp-server-card.json", "application/mcp-server-card+json"));
 for (const key of ["name", "version", "title", "websiteUrl"]) assert.equal(card[key], manifest[key]);
 assert.deepEqual(card.remotes.map(({type,url}) => ({type,url})), manifest.remotes);
