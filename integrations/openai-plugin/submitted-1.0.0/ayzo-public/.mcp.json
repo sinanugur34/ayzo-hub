@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "ayzo": {
+      "url": "https://ayzo.io/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
