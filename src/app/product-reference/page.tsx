@@ -78,6 +78,7 @@ export default function ProductReferencePage() {
           <li><Link className="text-cyan-300 underline" href="/coverage-evidence">Reproducible network capability dataset and counts</Link></li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/data-sources/">Data sources</a></li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/research/">Research library</a></li>
+          <li><Link className="text-cyan-300 underline" href="/research">Evidence research index and reproducible examples</Link></li>
           <li><Link className="text-cyan-300 underline" href="/research/solana-bundle-evidence">Solana bundle evidence and interpretation limits</Link></li>
           <li><Link className="text-cyan-300 underline" href="/research/holder-concentration-evidence">Token holder concentration methodology</Link></li>
           <li><Link className="text-cyan-300 underline" href="/research/funding-provenance">Wallet funding provenance methodology</Link></li>
