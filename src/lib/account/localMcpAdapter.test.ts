@@ -46,3 +46,26 @@ test("failed API call is not retried and key is not echoed", async () => {
   assert.match(JSON.stringify(response), /429/);
   assert.ok(!JSON.stringify(response).includes(key));
 });
+
+test("network capability tool is local and quota-free; unsupported networks fail closed", async () => {
+  let calls = 0;
+  const adapter = createLocalMcpAdapter({ fetcher: async () => { calls++; throw Error("unexpected network call"); } });
+  await initialize(adapter);
+  const response = await adapter(request("tools/call", { name: "describe_network_capabilities", arguments: { network: "solana" } }));
+  assert.match(JSON.stringify(response), /walletRelationships/);
+  assert.match(JSON.stringify(response), /installed product registry/);
+  const invalid = await adapter(request("tools/call", { name: "describe_network_capabilities", arguments: { network: "__proto__" } }));
+  assert.match(JSON.stringify(invalid), /Select one supported network/);
+  const extra = await adapter(request("tools/call", { name: "describe_network_capabilities", arguments: { network: "solana", apiKey: "not allowed" } }));
+  assert.match(JSON.stringify(extra), /Select one supported network/);
+  assert.equal(calls, 0);
+});
+
+test("successful upstream response containing the personal key is withheld", async () => {
+  const key = generateApiKey().token;
+  const adapter = createLocalMcpAdapter({ apiKey: key, fetcher: async () => Response.json({ data: key }) });
+  await initialize(adapter);
+  const response = await adapter(request("tools/call", { name: "analyze_address", arguments: { network: "ethereum", address: "0x" + "1".repeat(40), confirmQuotaUse: true } }));
+  assert.match(JSON.stringify(response), /Response withheld/);
+  assert.ok(!JSON.stringify(response).includes(key));
+});
