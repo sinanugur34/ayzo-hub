@@ -1,4 +1,4 @@
-import { jwtVerify, type JWTVerifyGetKey, type CryptoKey } from "jose";
+import { jwtVerify, type JWTVerifyGetKey } from "jose";
 import { publicApiNetworks } from "./publicApiContract";
 import { isRecord } from "./validation";
 
