@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/check-ai-catalog-parity.mjs'
       - 'scripts/check-ai-discovery.mjs'
+      - 'scripts/check-research-discovery.mjs'
       - 'scripts/check-public-mcp.mjs'
       - '.github/workflows/ai-discovery-maintenance.yml'
   schedule:
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   public-discovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -30,3 +31,6 @@ jobs:
       - name: Public MCP contract
         if: always()
         run: node scripts/check-public-mcp.mjs
+      - name: Published research discovery and source parity
+        if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: node scripts/check-research-discovery.mjs
