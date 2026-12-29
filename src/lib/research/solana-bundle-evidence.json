@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-methodology-example",
+  "sourceReferences": [
+    {
+      "title": "Jito bundle semantics and status",
+      "url": "https://docs.jito.wtf/lowlatencytxnsend/"
+    },
+    {
+      "title": "Solana block RPC",
+      "url": "https://solana.com/developers/docs/rpc/http/getblock"
+    },
+    {
+      "title": "Solana transaction RPC",
+      "url": "https://solana.com/developers/docs/rpc/http/gettransaction"
+    }
+  ],
+  "examples": [
+    {
+      "transactionCount": 2,
+      "sameSlotPairs": 1
+    },
+    {
+      "transactionCount": 5,
+      "sameSlotPairs": 10
+    },
+    {
+      "transactionCount": 10,
+      "sameSlotPairs": 45
+    },
+    {
+      "transactionCount": 100,
+      "sameSlotPairs": 4950
+    },
+    {
+      "transactionCount": 1000,
+      "sameSlotPairs": 499500
+    }
+  ],
+  "scope": "Illustrative unordered pairs of distinct transactions under an equal-slot-only rule. Counts are mathematical examples, not observed Solana slots, actual bundle counts, wallet pairs, detection accuracy or false-positive rates."
+}
