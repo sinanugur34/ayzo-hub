@@ -5,10 +5,12 @@ import sitemap from "./sitemap";
 import robots from "./robots";
 import { productReferenceLanguages } from "../lib/productReferenceLanguages";
 
-test("Hub discovery sitemap lists only the public analysis entry and reference", () => {
+test("Hub discovery sitemap lists only the explicitly allowed public entry, references and research case", () => {
   assert.deepEqual(sitemap().map(entry => entry.url), [
     "https://app.ayzo.io/",
     "https://app.ayzo.io/coverage-evidence",
+    "https://app.ayzo.io/research/bitcoin-block-170",
+    "https://app.ayzo.io/research/solana-bundle-evidence",
     "https://app.ayzo.io/product-reference",
     "https://app.ayzo.io/product-reference/tr",
     "https://app.ayzo.io/product-reference/es",

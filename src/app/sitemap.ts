@@ -6,6 +6,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: "https://app.ayzo.io/" },
     { url: "https://app.ayzo.io/coverage-evidence" },
+    { url: "https://app.ayzo.io/research/bitcoin-block-170" },
+    { url: "https://app.ayzo.io/research/solana-bundle-evidence" },
     ...productReferenceLocales.map(locale => ({
       url: productReferenceLanguages[locale],
       alternates: { languages: productReferenceLanguages },
