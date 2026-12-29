@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { researchLocales, researchLanguages, researchIndexPath, researchSlugs } from "../lib/research/globalLocales";
 import { productReferenceLanguages, productReferenceLocales } from "../lib/productReferenceLanguages";
 
 // Explicit allowlist: never publish account, admin, analysis or evidence-share URLs.
@@ -12,7 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://app.ayzo.io/research/funding-provenance" },
     { url: "https://app.ayzo.io/research/developer-history-evidence" },
     { url: "https://app.ayzo.io/research/cross-chain-evidence" },
-    ...["", "/tr", "/es"].map(suffix => ({ url: "https://app.ayzo.io/research" + suffix, alternates: { languages: { en: "https://app.ayzo.io/research", tr: "https://app.ayzo.io/research/tr", es: "https://app.ayzo.io/research/es", "x-default": "https://app.ayzo.io/research" } } })),
+    ...researchLocales.map(locale => ({ url: "https://app.ayzo.io" + researchIndexPath(locale), alternates: { languages: researchLanguages } })),
+    ...["tr","es"].flatMap(locale => researchSlugs.map(slug => ({ url: "https://app.ayzo.io/research/" + locale + "/" + slug }))),
     ...productReferenceLocales.map(locale => ({
       url: productReferenceLanguages[locale],
       alternates: { languages: productReferenceLanguages },
