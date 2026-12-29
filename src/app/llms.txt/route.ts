@@ -45,6 +45,8 @@ export function GET() {
     "- [Case JSON](https://app.ayzo.io/api/public/research/bitcoin-block-170)",
     "- [Solana bundle evidence methodology](https://app.ayzo.io/research/solana-bundle-evidence): Source-grounded interpretation framework and synthetic same-slot examples.",
     "- [Solana methodology examples (JSON)](https://app.ayzo.io/api/public/research/solana-bundle-evidence)",
+    "- [Holder concentration evidence](https://app.ayzo.io/research/holder-concentration-evidence): Supply denominators and synthetic account-level examples.",
+    "- [Holder concentration examples (JSON)](https://app.ayzo.io/api/public/research/holder-concentration-evidence)",
     "- [XRPL Research](https://ayzo.io/research/xrpl/)",
     "- [Investigation tools](https://ayzo.io/tools/)",
     "",

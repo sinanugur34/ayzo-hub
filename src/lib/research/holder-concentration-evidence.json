@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-methodology-example",
+  "scope": "Invented balances for demonstrating denominator selection and account-level concentration. Not an observed token, wallet distribution, beneficial ownership determination, risk score or AYZO engine benchmark.",
+  "rawSupply": "1000000000000",
+  "decimals": 6,
+  "observedAccounts": [
+    {
+      "label": "A",
+      "rawBalance": "250000000000"
+    },
+    {
+      "label": "B",
+      "rawBalance": "150000000000"
+    },
+    {
+      "label": "C",
+      "rawBalance": "100000000000"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "title": "Solana getTokenLargestAccounts",
+      "url": "https://solana.com/developers/docs/rpc/http/gettokenlargestaccounts"
+    },
+    {
+      "title": "Solana getTokenSupply",
+      "url": "https://solana.com/developers/docs/rpc/http/gettokensupply"
+    },
+    {
+      "title": "ERC-20 token standard",
+      "url": "https://eips.ethereum.org/EIPS/eip-20"
+    }
+  ]
+}
