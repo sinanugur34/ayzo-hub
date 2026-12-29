@@ -1,4 +1,24 @@
-# AYZO ChatGPT / Codex plugin candidate
+# AYZO plugin source and submission record
+
+## Submitted 1.0.0 (2026-12-29)
+
+The owner submitted AYZO 1.0.0 in the OpenAI portal; the observed status at submission was In review, not published. Domain ownership and tool discovery were confirmed in the portal. Both public metadata tools returned results in a connected ChatGPT conversation. Five positive and three negative conversational scenarios were exercised; negative scenarios are not a server-side penetration test. The supplied video summarizes actual test results and is not a live screen recording. The portal reported no metadata/skill findings before submission, with non-blocking MCP review findings. The current review status must be checked in the portal.
+
+The original submitted ZIP is ayzo-public-v1.0.0-privacy.zip. SHA-256:
+`1406786a91a2181360343a7de3b050f6a06e2b4339a81211809eb5833add9905`.
+
+The three text files under submitted-1.0.0/ayzo-public reproduce the ZIP entries byte for byte (Git blob SHAs verified):
+- .codex-plugin/plugin.json: 62490daaad4e981e34ce3275ef313ea0572b2390
+- .mcp.json: 8b27adedb3be02f7487f561b302e862d7856de01
+- skills/ayzo-public-research/SKILL.md: 2805676a08b9fbae28cb04b6a888641a0be12a49
+
+The approved icon is missing from this Git snapshot. Retrieve assets/ayzo-logo.png from the owner's original submitted ZIP, not a substitute image. Its SHA-256 must be a51c1035293a3baa1a7d3203d80fb1a6182a124e40e115493fe3a56ff5f3c6be (Git blob 3293d85ec5a714e93765b5baf8708a960f81199e). Do not package this partial snapshot for upload or overwrite the application under review. Portal-only translations, review video URL and identity settings are not part of this snapshot.
+
+The earlier root plugin.json/mcp.json and AYZO Plugin Draft Package workflow are historical prototypes and are NOT the submitted Codex package. Do not upload their artifact to the current submission.
+
+Official submission instructions: https://developers.openai.com/plugins/deploy/submission
+
+## Historical draft notes (2026-12-28; superseded for portal submission)
 
 This directory is an upload draft, not a published or approved plugin.
 
