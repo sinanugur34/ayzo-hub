@@ -38,7 +38,7 @@ const copy = {
   "tr": {
     "title": "AYZO kanıt araştırmaları kütüphanesi",
     "description": "Kaynak bağlantıları ve makine tarafından okunabilir veriler içeren tarihî işlem referansı ve açıkça belirtilmiş sentetik yöntem örnekleri.",
-    "notice": "Bu sayfa Türkçe araştırma özetleri sunar; tam makaleler İngilizcedir. Tarihî kayıt, beyan edilen ürün kapsamı ve sentetik örnekler farklı kanıt türleridir. Bağımsız doğruluk veya güvenlik ölçümü değildir.",
+    "notice": "Bu sayfa Türkçe araştırma özetleri sunar; Altı konuda Türkçe yöntem rehberleri ve İngilizce ayrıntılı makaleler sunulur. Tarihî kayıt, beyan edilen ürün kapsamı ve sentetik örnekler farklı kanıt türleridir. Bağımsız doğruluk veya güvenlik ölçümü değildir.",
     "read": "Tam makaleyi oku (İngilizce)",
     "items": [
       [
@@ -70,7 +70,7 @@ const copy = {
   "es": {
     "title": "Biblioteca de investigación de evidencias de AYZO",
     "description": "Referencias históricas y ejemplos metodológicos sintéticos identificados, con fuentes y datos legibles por máquinas.",
-    "notice": "Esta página ofrece resúmenes en español; los artículos completos están en inglés. Los registros históricos, la cobertura declarada del producto y los ejemplos sintéticos son distintos. No constituyen una evaluación independiente de precisión o seguridad.",
+    "notice": "Esta página ofrece resúmenes en español; incluye seis guías en español y los artículos detallados en inglés. Los registros históricos, la cobertura declarada del producto y los ejemplos sintéticos son distintos. No constituyen una evaluación independiente de precisión o seguridad.",
     "read": "Leer el artículo completo (inglés)",
     "items": [
       [
@@ -112,7 +112,7 @@ export default function LocalizedResearchIndex({ locale }: { locale: ResearchLoc
       <nav aria-label="Languages" className="flex flex-wrap gap-4 text-cyan-300">{researchLocales.map(code => <Link key={code} href={researchIndexPath(code)} hrefLang={researchLanguageTag(code)} lang={researchLanguageTag(code)} aria-current={code === locale ? "page" : undefined}>{researchLocaleNames[code]}</Link>)}</nav>
       <h1 className="text-3xl font-semibold text-white">{c.title}</h1>
       <p>{c.description}</p><p>{c.notice}</p>
-      <ul className="space-y-4">{researchSlugs.map((slug,i) => <li key={slug} className="border-b border-zinc-800 pb-4"><h2 className="font-semibold text-white">{c.items[i][0]}</h2><p>{c.items[i][1]}</p><Link className="text-cyan-300 underline" href={"/research/"+slug} hrefLang="en">{c.read}</Link></li>)}</ul>
+      <ul className="space-y-4">{researchSlugs.map((slug,i) => <li key={slug} className="border-b border-zinc-800 pb-4"><h2 className="font-semibold text-white">{c.items[i][0]}</h2><p>{c.items[i][1]}</p>{(locale === "tr" || locale === "es") && <Link className="mr-4 text-cyan-300 underline" href={"/research/"+locale+"/"+slug}>{locale === "tr" ? "Türkçe yöntem rehberi" : "Guía en español"}</Link>}<Link className="text-cyan-300 underline" href={"/research/"+slug} hrefLang="en">{c.read}</Link></li>)}</ul>
       <p><Link className="text-cyan-300 underline" href="/coverage-evidence">Coverage dataset (EN)</Link> · <a className="text-cyan-300 underline" href="https://ayzo.io/research/">AYZO Research</a></p>
     </main>
   );
