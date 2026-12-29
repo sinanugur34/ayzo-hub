@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const handle = createMcpHttpKeyPilot({
-    enabled: isMcpKeyPilotEnabled(process.env),
+    enabled: isMcpKeyPilotEnabled({ VERCEL_ENV: process.env.VERCEL_ENV, AYZO_MCP_V2_KEY_PILOT_ENABLED: process.env.AYZO_MCP_V2_KEY_PILOT_ENABLED }),
     analyze: async downstream => {
       const { POST: analyze } = await import("../../v1/intelligence/route");
       return analyze(downstream);
