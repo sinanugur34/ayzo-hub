@@ -17,5 +17,5 @@
     "https://www.blockchain.com/explorer/transactions/btc/f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
     "https://developer.bitcoin.org/devguide/transactions.html"
   ],
-  "scope": "Historical public transaction reference, transcribed from public explorers; not a live AYZO engine run, ownership proof or independent node validation."
+  "scope": "Historical public transaction reference checked against the Mempool.space API; not a live AYZO engine run, ownership proof or independent node validation."
 }
