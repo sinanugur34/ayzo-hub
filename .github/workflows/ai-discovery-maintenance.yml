@@ -1,0 +1,32 @@
+name: AI Discovery Maintenance
+on:
+  pull_request:
+    paths:
+      - 'scripts/check-ai-catalog-parity.mjs'
+      - 'scripts/check-ai-discovery.mjs'
+      - 'scripts/check-public-mcp.mjs'
+      - '.github/workflows/ai-discovery-maintenance.yml'
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ai-discovery-maintenance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  public-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Public HTTP discovery
+        run: node scripts/check-ai-discovery.mjs
+      - name: Catalog and Registry consistency
+        if: always()
+        run: node scripts/check-ai-catalog-parity.mjs
+      - name: Public MCP contract
+        if: always()
+        run: node scripts/check-public-mcp.mjs
