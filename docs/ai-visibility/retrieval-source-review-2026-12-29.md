@@ -15,7 +15,7 @@ The returned press search snippet described 14 blockchain networks. A separate l
 ## Primary documentation checked
 
 - https://docs.jito.wtf/lowlatencytxnsend/ describes sequential, atomic bundles of at most five transactions. Equal-slot observations alone do not establish Jito membership.
-- https://solana.com/developers/docs/rpc/http/gettokenlargestaccounts states that the method returns twenty large token accounts and that the official public cluster endpoints disable it. Use a provider supporting the call or a local validator; a rejection must not be interpreted as no holders.
+- https://solana.com/developers/docs/rpc/http/gettokenlargestaccounts documents the twenty largest token accounts. Current documentation was rechecked during global expansion; it did not establish a universal public-endpoint ban. Availability must be checked per endpoint. A rejection is missing data, not evidence of no holders.
 - https://solana.com/developers/docs/rpc/http/gettokensupply documents raw supply, decimals and the response slot.
 - https://eips.ethereum.org/EIPS/eip-1967 defines standard proxy information slots; this is not a complete ownership or authorization model.
 - https://wormhole.com/docs/protocol/infrastructure/vaas/ documents the emitter-chain/address/sequence key, finality caveat and application payload distinction. Destination is not a generic VAA identity field.
