@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const fixture = JSON.parse(readFileSync(new URL("../src/lib/research/bitcoin-block-170.json", import.meta.url), "utf8"));
+const url = "https://mempool.space/api/tx/" + fixture.txid;
+const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(20000) });
+assert.equal(response.status, 200);
+const tx = await response.json();
+assert.equal(tx.txid, fixture.txid);
+assert.equal(tx.status.confirmed, true);
+assert.equal(tx.status.block_height, fixture.blockHeight);
+assert.equal(new Date(tx.status.block_time * 1000).toISOString().slice(0,10), fixture.blockDateUtc);
+assert.deepEqual(tx.vin.map(v => v.prevout.value), fixture.inputsSats);
+assert.deepEqual(tx.vout.map(v => v.value), fixture.outputsSats);
+const sum = values => values.reduce((a,b) => a+b,0);
+assert.equal(sum(fixture.inputsSats) - sum(fixture.outputsSats), fixture.reportedFeeSats);
+assert.equal(tx.fee, fixture.reportedFeeSats);
+console.log(JSON.stringify({txid:fixture.txid,blockHeight:fixture.blockHeight,inputSats:sum(fixture.inputsSats),outputSats:sum(fixture.outputsSats),feeSats:tx.fee,scope:"Public explorer API parity; not an AYZO engine or independent node validation",pass:true},null,2));
