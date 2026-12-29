@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const slugs = ["bitcoin-block-170","solana-bundle-evidence","holder-concentration-evidence","funding-provenance","developer-history-evidence","cross-chain-evidence"];
+import { extraResearchCopy, researchSlugs, researchLocales, researchLanguages, researchIndexPath, researchLanguageTag, researchLocaleNames, type ResearchLocale } from "@/lib/research/globalLocales";
 const copy = {
   "en": {
     "title": "AYZO evidence research library",
@@ -99,21 +99,20 @@ const copy = {
       ]
     ]
   }
+  , ...extraResearchCopy
 } as const;
-export type ResearchLocale = keyof typeof copy;
-export const researchLanguages = { en: "https://app.ayzo.io/research", tr: "https://app.ayzo.io/research/tr", es: "https://app.ayzo.io/research/es", "x-default": "https://app.ayzo.io/research" };
 export function researchMetadata(locale: ResearchLocale): Metadata {
   const c = copy[locale];
-  return { title: c.title, description: c.description, alternates: { canonical: researchLanguages[locale], languages: researchLanguages }, robots: { index: true, follow: true } };
+  return { title: c.title, description: c.description, alternates: { canonical: researchLanguages[researchLanguageTag(locale)], languages: researchLanguages }, robots: { index: true, follow: true } };
 }
 export default function LocalizedResearchIndex({ locale }: { locale: ResearchLocale }) {
   const c = copy[locale];
   return (
-    <main lang={locale} className="mx-auto w-full max-w-4xl space-y-6 px-6 py-14 text-zinc-300">
-      <nav aria-label="Languages" className="flex flex-wrap gap-4 text-cyan-300"><Link href="/research" hrefLang="en" lang="en">English</Link><Link href="/research/tr" hrefLang="tr" lang="tr">Türkçe</Link><Link href="/research/es" hrefLang="es" lang="es">Español</Link></nav>
+    <main lang={researchLanguageTag(locale)} dir={locale === "ar" || locale === "fa" ? "rtl" : "ltr"} className="mx-auto w-full max-w-4xl space-y-6 px-6 py-14 text-zinc-300">
+      <nav aria-label="Languages" className="flex flex-wrap gap-4 text-cyan-300">{researchLocales.map(code => <Link key={code} href={researchIndexPath(code)} hrefLang={researchLanguageTag(code)} lang={researchLanguageTag(code)} aria-current={code === locale ? "page" : undefined}>{researchLocaleNames[code]}</Link>)}</nav>
       <h1 className="text-3xl font-semibold text-white">{c.title}</h1>
       <p>{c.description}</p><p>{c.notice}</p>
-      <ul className="space-y-4">{slugs.map((slug,i) => <li key={slug} className="border-b border-zinc-800 pb-4"><h2 className="font-semibold text-white">{c.items[i][0]}</h2><p>{c.items[i][1]}</p><Link className="text-cyan-300 underline" href={"/research/"+slug} hrefLang="en">{c.read}</Link></li>)}</ul>
+      <ul className="space-y-4">{researchSlugs.map((slug,i) => <li key={slug} className="border-b border-zinc-800 pb-4"><h2 className="font-semibold text-white">{c.items[i][0]}</h2><p>{c.items[i][1]}</p><Link className="text-cyan-300 underline" href={"/research/"+slug} hrefLang="en">{c.read}</Link></li>)}</ul>
       <p><Link className="text-cyan-300 underline" href="/coverage-evidence">Coverage dataset (EN)</Link> · <a className="text-cyan-300 underline" href="https://ayzo.io/research/">AYZO Research</a></p>
     </main>
   );
