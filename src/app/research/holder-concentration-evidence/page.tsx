@@ -38,6 +38,7 @@ export default function HolderConcentrationEvidencePage() {
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">What the network interfaces provide</h2>
         <p>Solana exposes up to twenty large token accounts through getTokenLargestAccounts and the mint supply through getTokenSupply. Token accounts are not a deduplicated census of beneficial owners. ERC-20 specifies totalSupply and balanceOf, but does not provide an enumeration of every holder through those functions.</p>
+        <p>As documented by Solana, its public cluster RPC endpoints disable getTokenLargestAccounts; a supporting RPC provider or local validator is needed. A provider rejection is missing data, not evidence of no holders. Do not retry indefinitely on a method that the endpoint disables.</p>
         <p>Preserve the chain, asset identifier, raw units, decimals, commitment or block reference, and observation time. Separate total supply from circulating-supply estimates and document any exclusions. If the observations cannot be aligned, report that limitation rather than a precise-looking percentage.</p>
         <p>Primary references: {evidence.sourceReferences.map(source => <span key={source.url}><a className="text-cyan-300 underline" href={source.url}>{source.title}</a>{" · "}</span>)}</p>
       </section>
