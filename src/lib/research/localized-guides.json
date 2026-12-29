@@ -48,7 +48,7 @@
         "description": "Ham birimlerle hesap yoğunluğunu doğru payda üzerinden ölçme ve sahiplik çıkarımlarının sınırları.",
         "method": [
           "Seçilen hesapların bakiyelerini aynı varlığın uyumlu gözlem zamanındaki arzına bölün. Toplam arz ile dolaşımdaki arz tahmini aynı kavram değildir. Solana getTokenSupply ham arzı ve ondalık basamak bilgisini, getTokenLargestAccounts en büyük yirmiye kadar token hesabını sağlar.",
-          "Solana'nın resmî genel küme RPC uç noktalarında getTokenLargestAccounts devre dışıdır; destekleyen bir sağlayıcı veya yerel doğrulayıcı gerekir. ERC-20 totalSupply ve balanceOf fonksiyonları tek başına bütün sahipleri listelemez. Erişim hatasını sıfır bakiye olarak yorumlamayın."
+          "RPC yönteminin kullanılabilirliği uç noktaya ve sağlayıcıya göre değişebilir; destekleyen bir sağlayıcı veya uygun yerel doğrulayıcı kullanın. ERC-20 totalSupply ve balanceOf fonksiyonları tek başına bütün sahipleri listelemez. Erişim hatasını sıfır bakiye olarak yorumlamayın."
         ],
         "example": [
           "Sentetik örnekte ham arz 1.000.000.000.000, ondalık basamak sayısı 6 ve toplam arz 1.000.000 tokendir. A, B, C hesaplarında sırasıyla 250.000, 150.000 ve 100.000 token bulunur.",
@@ -158,14 +158,14 @@
         "description": "Cálculo de concentración por cuentas con unidades enteras, denominadores y límites de atribución.",
         "method": [
           "Divida la suma de los saldos seleccionados por una oferta definida del mismo activo y momento compatible. Oferta total y estimación de oferta circulante no son equivalentes. Solana getTokenSupply informa de unidades y decimales; getTokenLargestAccounts devuelve hasta veinte cuentas grandes del token.",
-          "Los endpoints RPC públicos oficiales de Solana deshabilitan getTokenLargestAccounts; se necesita un proveedor compatible o un validador local. ERC-20 totalSupply y balanceOf no enumeran por sí solos a todos los titulares. Un fallo del proveedor no significa saldo cero."
+          "La disponibilidad del método RPC depende del endpoint y del proveedor; use un proveedor compatible o un validador local adecuado. ERC-20 totalSupply y balanceOf no enumeran por sí solos a todos los titulares. Un fallo del proveedor no significa saldo cero."
         ],
         "example": [
           "En el ejemplo sintético, la oferta bruta es 1.000.000.000.000 con seis decimales: 1.000.000 de tokens. Las cuentas A, B y C tienen 250.000, 150.000 y 100.000 tokens respectivamente.",
           "Respecto a la oferta total, las cuotas son 25%, 15% y 10%, con un total observado del 50%. Si el denominador es solo el subconjunto de 500.000 tokens, las cuotas son 50%, 30% y 20%. No se conoce la distribución del otro 50%. El JSON conserva los enteros exactos."
         ],
         "limits": [
-          "Deduzca las cuentas duplicadas de la muestra y rechace importes negativos, denominadores nulos o unidades incompatibles. Registre cadena, activo, bloque o slot, momento, proveedor y cobertura. Separe cuentas de autoridades y propietarios efectivos.",
+          "Elimine las cuentas duplicadas de la muestra y rechace importes negativos, denominadores nulos o unidades incompatibles. Registre cadena, activo, bloque o slot, momento, proveedor y cobertura. Separe cuentas de autoridades y propietarios efectivos.",
           "Documente las etiquetas de exchanges, pools, bóvedas y quema con su fuente; no excluya saldos sin justificarlo. Es un ejemplo inventado, no una distribución real, una puntuación de riesgo o una evaluación de AYZO."
         ]
       },
