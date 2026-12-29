@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://app.ayzo.io/research/funding-provenance" },
     { url: "https://app.ayzo.io/research/developer-history-evidence" },
     { url: "https://app.ayzo.io/research/cross-chain-evidence" },
-    { url: "https://app.ayzo.io/research" },
+    ...["", "/tr", "/es"].map(suffix => ({ url: "https://app.ayzo.io/research" + suffix, alternates: { languages: { en: "https://app.ayzo.io/research", tr: "https://app.ayzo.io/research/tr", es: "https://app.ayzo.io/research/es", "x-default": "https://app.ayzo.io/research" } } })),
     ...productReferenceLocales.map(locale => ({
       url: productReferenceLanguages[locale],
       alternates: { languages: productReferenceLanguages },

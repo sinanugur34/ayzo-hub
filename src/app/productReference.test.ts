@@ -16,6 +16,8 @@ test("Hub discovery sitemap lists only the explicitly allowed public entry, refe
     "https://app.ayzo.io/research/developer-history-evidence",
     "https://app.ayzo.io/research/cross-chain-evidence",
     "https://app.ayzo.io/research",
+    "https://app.ayzo.io/research/tr",
+    "https://app.ayzo.io/research/es",
     "https://app.ayzo.io/product-reference",
     "https://app.ayzo.io/product-reference/tr",
     "https://app.ayzo.io/product-reference/es",

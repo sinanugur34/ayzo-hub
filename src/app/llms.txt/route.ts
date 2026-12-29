@@ -50,6 +50,8 @@ export function GET() {
     "- [Wallet funding provenance](https://app.ayzo.io/research/funding-provenance): Direct transfer versus inferred attribution, synthetic graph example.",
     "- [Funding graph example (JSON)](https://app.ayzo.io/api/public/research/funding-provenance)",
     "- [Evidence research index](https://app.ayzo.io/research): Historical reference and clearly labeled educational methodology cases.",
+    "- [Türkçe araştırma özetleri](https://app.ayzo.io/research/tr): Full articles in English.",
+    "- [Resúmenes de investigación en español](https://app.ayzo.io/research/es): Full articles in English.",
     "- [Developer history evidence](https://app.ayzo.io/research/developer-history-evidence): Synthetic deployment and authority observations.",
     "- [Cross-chain evidence](https://app.ayzo.io/research/cross-chain-evidence): Synthetic protocol-message correlation.",
     "- [Role and message examples (JSON)](https://app.ayzo.io/api/public/research/role-and-bridge-evidence)",

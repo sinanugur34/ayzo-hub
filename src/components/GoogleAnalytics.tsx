@@ -4,6 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics/client";
+import { classifyAiReferral } from "@/lib/analytics/aiReferral";
 import {
   ANALYTICS_CONSENT_KEY,
   ANALYTICS_SESSION_KEY,
@@ -50,7 +51,7 @@ function ConsentAnalytics() {
       setConsent(saved);
       setReady(true);
       if (saved === "granted") {
-        trackEvent("product_session_started", { surface: "web" });
+        trackEvent("product_session_started", { surface: "web", source: classifyAiReferral(document.referrer) });
       }
     }, 0);
 
@@ -93,7 +94,7 @@ function ConsentAnalytics() {
     setNotice(saved ? "" : "Analytics is off for this page. Your browser could not save the preference; check it again on your next visit.");
 
     if (value === "granted") {
-      trackEvent("product_session_started", { surface: "web" });
+      trackEvent("product_session_started", { surface: "web", source: classifyAiReferral(document.referrer) });
     }
   }
 
