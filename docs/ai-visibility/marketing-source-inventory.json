@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "kind": "vercel-deployment-source-inventory",
+  "deploymentId": "dpl_3jZx4d3FkHJ3AdpS7jKmk8mDa211",
+  "project": "ayzo-marketing",
+  "teamSlug": "ayzo1",
+  "sourceRoot": "src",
+  "fileCount": 136,
+  "scope": "136 source files plus two separately identified deployed functions. This is the complete returned deployment inventory, not original Git history, ignored files or environment configuration. Sample package.json UID matches its raw SHA-1; verify every recovered file.",
+  "files": [
+    {
+      "path": "src/.htaccess",
+      "uid": "184f79c1dae43b5367c96b59b2aa0fba2e42f539"
+    },
+    {
+      "path": "src/.vercelignore",
+      "uid": "6b41a68e4852daf997dfaf6f5331fbffb0a1ffed"
+    },
+    {
+      "path": "src/.well-known/ai-catalog.json",
+      "uid": "f165c36f2cb8f1870f2c8d0eec045ae0772a21fa"
+    },
+    {
+      "path": "src/.well-known/mcp/server-card.json",
+      "uid": "dd2a86b089801aa186878f33553c7f7b77f60e0c"
+    },
+    {
+      "path": "src/404.html",
+      "uid": "b11e71cf2c4255eba5f0265d6eb2d5379727a596"
+    },
+    {
+      "path": "src/about/index.html",
+      "uid": "fdcff78217b6378300f5265a11cb988923a69455"
+    },
+    {
+      "path": "src/api/mcp-tools.js",
+      "uid": "a231fd690932bd80c67c98372c904c6add265d4d"
+    },
+    {
+      "path": "src/api/mcp.js",
+      "uid": "2a7909d941748cf2b4efceae55bc847760b59978"
+    },
+    {
+      "path": "src/apple-touch-icon.png",
+      "uid": "1f3b53f2896500a135a81420dcb7f9a35ea6d5ca"
+    },
+    {
+      "path": "src/assets/agent-tools.js",
+      "uid": "5758046bd747891f02cc0b10ab1b8fc89bc57314"
+    },
+    {
+      "path": "src/assets/private-analysis-handoff.js",
+      "uid": "cf5a326a897f7900df14604ebb527de990466ba5"
+    },
+    {
+      "path": "src/assets/public-agent-metadata.js",
+      "uid": "fee5dbb82f6d988c80c2aa31100ae0132b122307"
+    },
+    {
+      "path": "src/ayzo-logo.png",
+      "uid": "1f7a5c6d5ee04d1b59c69122244f4f07b140cf25"
+    },
+    {
+      "path": "src/ayzo-mark.png",
+      "uid": "997912ecb8d11f0e42cdefc792680794c931a1f6"
+    },
+    {
+      "path": "src/ayzo-token-metadata.json",
+      "uid": "60d2366e179dec817237cd8f737d0b62fe82f596"
+    },
+    {
+      "path": "src/base-token-analyzer/index.html",
+      "uid": "2e79c4a973130447587b82c0306a395da4cab8ae"
+    },
+    {
+      "path": "src/bitcoin-address-intelligence/index.html",
+      "uid": "052992c723b8a9b6d8768397bb84bf2d4a7065be"
+    },
+    {
+      "path": "src/compare/best-on-chain-intelligence-tools/index.html",
+      "uid": "2f3917a051de876d3cc0a23d4801c109bae6a5ca"
+    },
+    {
+      "path": "src/compare/best-solana-token-analyzers/index.html",
+      "uid": "ee3b85e0cbf01e705a9103bd9b1c6919118713a9"
+    },
+    {
+      "path": "src/compare/bubblemaps-alternative/index.html",
+      "uid": "606535c06ce328d105823149a03664461ed7ded6"
+    },
+    {
+      "path": "src/compare/index.html",
+      "uid": "9cb200582fce340f2280667faaeb8b5a88c06f3d"
+    },
+    {
+      "path": "src/compare/rugcheck-alternative/index.html",
+      "uid": "a971d8b7c2aa15e35a5540d2d489b33bd351002c"
+    },
+    {
+      "path": "src/compare/solsniffer-vs-ayzo/index.html",
+      "uid": "d0e8789fa25f1fe061dfd055796c7af2bf222db3"
+    },
+    {
+      "path": "src/compare/tokensniffer-alternative/index.html",
+      "uid": "fe6d6aadeb526ddd10ff30c70f7876a0ea08f99d"
+    },
+    {
+      "path": "src/contact/index.html",
+      "uid": "965e72d0b28c77197fc31eef781fe6ead0e98c12"
+    },
+    {
+      "path": "src/coverage/index.html",
+      "uid": "506c954eaa6f671641bb6611cdcd34ed791dc651"
+    },
+    {
+      "path": "src/crypto-wallet-analyzer/index.html",
+      "uid": "89a0f7322b37a9aa62554eb40e1cca18c5ea5ad2"
+    },
+    {
+      "path": "src/data-sources/index.html",
+      "uid": "38b501dd3cd1236cc082897fed1eac043c51eeab"
+    },
+    {
+      "path": "src/developer-wallet-analysis/index.html",
+      "uid": "0b4c2ab14ac5276bf6b0199d254c79473ad70fe0"
+    },
+    {
+      "path": "src/ethereum-token-analyzer/index.html",
+      "uid": "57f92c7849a9b4632e486df233411be92afff8c2"
+    },
+    {
+      "path": "src/favicon-16x16.png",
+      "uid": "2b11209744635de0d230693d99deb2953d39af54"
+    },
+    {
+      "path": "src/favicon-32x32.png",
+      "uid": "a449ffa6f67729f7c7d61161800ef92334497abb"
+    },
+    {
+      "path": "src/favicon-48x48.png",
+      "uid": "4c3ca0ea7d98e88991c96f0a6c8a7187fd85a4c3"
+    },
+    {
+      "path": "src/favicon-96x96.png",
+      "uid": "4eaf4475b0d337115169c921cbf1c8e8e3a203bd"
+    },
+    {
+      "path": "src/favicon.ico",
+      "uid": "93272c836efe8fc944586cfa5cc2455ed5ed9ddc"
+    },
+    {
+      "path": "src/favicon.png",
+      "uid": "5aaec26a174e5c71e7ec6e7095e0e549064d19de"
+    },
+    {
+      "path": "src/how-to-analyze-a-solana-token/index.html",
+      "uid": "f4db0d2cf6231543adad044ff9cacf99a5ff3289"
+    },
+    {
+      "path": "src/icon-192x192.png",
+      "uid": "356f3658388c3b8c42735fb278253cab99f8d73b"
+    },
+    {
+      "path": "src/icon-512x512.png",
+      "uid": "fd9ca659ed497ccd31372f4ca63410247e64e99d"
+    },
+    {
+      "path": "src/index.html",
+      "uid": "e1f2ced13c0e7be87de2772ce645edb8c46aecf0"
+    },
+    {
+      "path": "src/index.md",
+      "uid": "02cdf4f9c6b5c58fe12fe813902b3f99a24787b0"
+    },
+    {
+      "path": "src/insider-wallet-analysis/index.html",
+      "uid": "23d651e8104de2c2e75396b8527d63c8bfd80c89"
+    },
+    {
+      "path": "src/learn/how-to-detect-bundled-wallets/index.html",
+      "uid": "358eab90130e266d8f0f76417b3ce27d314d3c37"
+    },
+    {
+      "path": "src/learn/how-to-trace-a-crypto-wallet/index.html",
+      "uid": "30bfb4c48a4dddd0da3db3405f9713d7e1012f18"
+    },
+    {
+      "path": "src/learn/index.html",
+      "uid": "77b30958770cbccb36c86f4a87162fd7ee804064"
+    },
+    {
+      "path": "src/learn/why-a-token-can-look-safe-and-still-need-investigation/index.html",
+      "uid": "e477e8410c80621dc61ccc9b142ed10ab304d976"
+    },
+    {
+      "path": "src/lib/mcp-tools.js",
+      "uid": "c9ae8ec95c0bdc608f3f45e00c12be68090304fa"
+    },
+    {
+      "path": "src/llms.txt",
+      "uid": "f3fa0cc47a501b562157df537422b27dac2c556f"
+    },
+    {
+      "path": "src/logo.png",
+      "uid": "2239b74e2eaf27b178bec0b7791c1648e4727581"
+    },
+    {
+      "path": "src/mcp-server-card.json",
+      "uid": "b86fd1f2229a9d513f04844953b43d756c87b075"
+    },
+    {
+      "path": "src/methodology/index.html",
+      "uid": "50619b237d8437b4f6514199a59e637e0dc1cc06"
+    },
+    {
+      "path": "src/mint-authority-vs-freeze-authority/index.html",
+      "uid": "b480905bbae47f0b8202f8b03190f9fc508f66dc"
+    },
+    {
+      "path": "src/multichain-on-chain-intelligence/index.html",
+      "uid": "48f99176be68e576da14c9bef6d9922c1a7afb4f"
+    },
+    {
+      "path": "src/og-image.png",
+      "uid": "916ffed351fdace62c9c03febec8ffe199a221da"
+    },
+    {
+      "path": "src/on-chain-intelligence-platform/index.html",
+      "uid": "2f68c4a3030c9111b5376f885180107b76afd31f"
+    },
+    {
+      "path": "src/package-lock.json",
+      "uid": "e8da48a79a81bc97c8a9833c5b9c1ba3dca97927"
+    },
+    {
+      "path": "src/package.json",
+      "uid": "bf9467f3fc1faef1ca9e66d5bd3f8c01f62a25f9"
+    },
+    {
+      "path": "src/plans/index.html",
+      "uid": "8e6d09ce6e36699def7a239448993a312122ed37"
+    },
+    {
+      "path": "src/press/index.html",
+      "uid": "55dbd1d16ec81cca16726ea69dd36d4083a48cfe"
+    },
+    {
+      "path": "src/privacy.html",
+      "uid": "560432fe4c8734e48ed8a0c8249729b6fff09cd1"
+    },
+    {
+      "path": "src/research/index.html",
+      "uid": "36635ede567d073d319029ea22fc4d47ed3803d5"
+    },
+    {
+      "path": "src/research/xrpl-amm-auction-slot-bidding-refunds/index.html",
+      "uid": "70eda7d8752642ad91cef2ad478bd150ce6c573d"
+    },
+    {
+      "path": "src/research/xrpl-destination-tags/index.html",
+      "uid": "44f2a5331e4609b41fa3f0d99540726acf03a759"
+    },
+    {
+      "path": "src/research/xrpl-transaction-finality/index.html",
+      "uid": "13df36057a409ed26142f035348fe94af9dffd50"
+    },
+    {
+      "path": "src/research/xrpl/index.html",
+      "uid": "e5702dfee74d300c4f0b904b901fedd7a4f1ec61"
+    },
+    {
+      "path": "src/robots.txt",
+      "uid": "47e47e5b85fe677a1df23c674887014c1eb32748"
+    },
+    {
+      "path": "src/scripts/check-product-parity.mjs",
+      "uid": "3e212456d7939e27be2b16b9c0207951a26473a7"
+    },
+    {
+      "path": "src/scripts/data/live-network-coverage.json",
+      "uid": "398658a845e766f62c83c50d474c19ccd93314f1"
+    },
+    {
+      "path": "src/scripts/install-pseo-production-runtime.sh",
+      "uid": "127c0a8a9417b4ace10ae218a62ce55fdd2c2bc4"
+    },
+    {
+      "path": "src/scripts/mcp-client-smoke.mjs",
+      "uid": "e6efe893ba35523af649325c4230e34cf65da743"
+    },
+    {
+      "path": "src/scripts/network-coverage-core.mjs",
+      "uid": "d0a8c37e6694f0d672bdec9dc08ba8031da7ddca"
+    },
+    {
+      "path": "src/scripts/network-coverage-core.test.mjs",
+      "uid": "af798a18931e5f31a7a755a357e61a4b6c034e75"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/autonomous_policy.py",
+      "uid": "b7c85dfd92c30368aa2adf1fdc98b9f1668862b5"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/autonomous-production-policy.v1.json",
+      "uid": "abf0e8426a870669e7318d61a5b797e4e941813c"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/installer.py",
+      "uid": "0d3c730440a2a4f231cfca97705003a0a33b27de"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/launcher.sh",
+      "uid": "77b82f50e018999a015b00d633c58ae5e5872ee8"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/official-source-registry.v1.json",
+      "uid": "cbe80759ca190a631c67e43b6598e9519bc552a0"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/README.md",
+      "uid": "f0569f00fc4d4f6ac18c7f1c2fa3d39b320b7763"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/release_controller.py",
+      "uid": "1072d27031b4f2c5e2e766a550216b4da145092b"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/retire_fallback.py",
+      "uid": "9df668dc8dcfab80e09c804629c76dea858f1cbb"
+    },
+    {
+      "path": "src/scripts/pseo_production_automation/runner.py",
+      "uid": "af3908097c97d90adb8ceb6d3c55838099396348"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/__init__.py",
+      "uid": "b7d680edb442edff29ea7af4ef680ede709a0d46"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/authenticated_review.py",
+      "uid": "d897bb6fcbdc90ad7e5b2db7b754ea3bb776dd24"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/autonomous_policy.py",
+      "uid": "b7c85dfd92c30368aa2adf1fdc98b9f1668862b5"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/autonomous-production-policy.v1.json",
+      "uid": "abf0e8426a870669e7318d61a5b797e4e941813c"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/INSTALLATION.md",
+      "uid": "01438042d6db2ac34dce8c98cfd7a719789d49ff"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/installer.py",
+      "uid": "9c1042553e041ce877c859c3f87406a67a637334"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/official-source-registry.v1.json",
+      "uid": "cbe80759ca190a631c67e43b6598e9519bc552a0"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/README.md",
+      "uid": "ddff0a5c740ea698cda9418edcaa90afa7b3ca1a"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/runtime.py",
+      "uid": "87ca5218e30eaf8c474c1bddb3361ca019334e23"
+    },
+    {
+      "path": "src/scripts/pseo_production_runtime/source_bundle.py",
+      "uid": "45ad47e9b48c9675226497455599318480366f7b"
+    },
+    {
+      "path": "src/scripts/pseo-authenticated-review.py",
+      "uid": "a475d3d8c9ed8ab3a2c2b7ad8149e454b85f3800"
+    },
+    {
+      "path": "src/scripts/pseo-production-runtime.py",
+      "uid": "43bdc62d87fabb6d2cfdcf008e42bd282a97411b"
+    },
+    {
+      "path": "src/scripts/systemd/ayzo-pseo-production-automation.service",
+      "uid": "f40ad3be9071c3eece54c55479fd883a99135db5"
+    },
+    {
+      "path": "src/scripts/systemd/ayzo-pseo-production-automation.timer",
+      "uid": "c1150a48cb43064adce5433b85323447e4a7816a"
+    },
+    {
+      "path": "src/scripts/tests/fixtures/README.md",
+      "uid": "a272801b1e36867e50764bab86de4f467e849895"
+    },
+    {
+      "path": "src/scripts/tests/fixtures/server-card-schema.json",
+      "uid": "595ae17bb79e1df485c734d872fd871c0bacff62"
+    },
+    {
+      "path": "src/scripts/tests/test_agent_ready_v11.py",
+      "uid": "400dd0a0db1148583fec66004f639a6a9e5ac47c"
+    },
+    {
+      "path": "src/scripts/tests/test_marketing_seo_hygiene.py",
+      "uid": "7ee0d603ee42ebfbd443429ff3fe147fd0f815c3"
+    },
+    {
+      "path": "src/scripts/tests/test_mcp_server.test.mjs",
+      "uid": "e2603e24451d594ef9d17e7c09202f6c8ccdc8d5"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_authenticated_review.py",
+      "uid": "a303f54303fb14e507d8f4eab0025011f145bfe4"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_autonomous_policy.py",
+      "uid": "f593a1177c7fd8f77b8b2424d59f0a92713ce8d2"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_candidate_source_bundle.py",
+      "uid": "568e482f8e7c03d937b2839b5a91bcbbf4f55a5f"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_production_automation_fallback.py",
+      "uid": "8be4fdc0eb76fe43e4c30172074408bf3e88a305"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_production_automation_installation.py",
+      "uid": "681f731a34c3e217ab33753a2b2e572388a79583"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_production_automation.py",
+      "uid": "703de89f086b72ce41ca329c2549b1aca933f86e"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_production_runtime_installation.py",
+      "uid": "70468378c4a2b243c058a571b4803ab8b5377027"
+    },
+    {
+      "path": "src/scripts/tests/test_pseo_production_runtime.py",
+      "uid": "0b837c0d9e862dec94775888ddc12f722e72fba9"
+    },
+    {
+      "path": "src/security.html",
+      "uid": "1c03b00b02ea0304412035a47b9c9833de5f9159"
+    },
+    {
+      "path": "src/site.webmanifest",
+      "uid": "90282be261e7ef4fd7276aff9ab49931ffd8815d"
+    },
+    {
+      "path": "src/sitemap.xml",
+      "uid": "d384b64abb40e4fa185441cfd7bcce39c32db0a1"
+    },
+    {
+      "path": "src/solana-bundle-checker/index.html",
+      "uid": "17f431ae7d6737b6353373dc3bc90249c00de8da"
+    },
+    {
+      "path": "src/solana-token-analyzer/index.html",
+      "uid": "2e3f96b54d6b9ac7c94238d947bc3e86cb844cb8"
+    },
+    {
+      "path": "src/solana-token-authority-checker/index.html",
+      "uid": "e721a369fa471d6691e0a853b766df74c320dd1e"
+    },
+    {
+      "path": "src/solana-token-research/index.html",
+      "uid": "f92f6fe0756f90d8fb004e4fbcd26194c17cd687"
+    },
+    {
+      "path": "src/solana-wallet-intelligence/index.html",
+      "uid": "349bf792337cc89daa42fffedd61a164014398f5"
+    },
+    {
+      "path": "src/token-contract-analyzer/index.html",
+      "uid": "cf194c72163a5f08325b665a950de16f337653ba"
+    },
+    {
+      "path": "src/token-deployer-wallet-checker/index.html",
+      "uid": "ffbd2a1933d757f60296a630b46c4bdb09470b90"
+    },
+    {
+      "path": "src/token-holder-concentration-checker/index.html",
+      "uid": "89a07f21261f2d157679137d787c1ae75d429d21"
+    },
+    {
+      "path": "src/token-holder-concentration/index.html",
+      "uid": "f1fc41b4e2893cdfd06d507caa5a8c0763878605"
+    },
+    {
+      "path": "src/token-liquidity-checker/index.html",
+      "uid": "6c4d4b1551fc5f34a162e890c7dc4de53165f233"
+    },
+    {
+      "path": "src/token-logo.png",
+      "uid": "ca51f456c9033d6db5dfc1d578426ba363d3eeae"
+    },
+    {
+      "path": "src/token-supply-checker/index.html",
+      "uid": "002fe3c11a600b2a16a1ed26b4a47e967f5f0fc3"
+    },
+    {
+      "path": "src/tools/index.html",
+      "uid": "eb862232b315c190775c5400ee0427272bb09a49"
+    },
+    {
+      "path": "src/transaction-hash-analyzer/index.html",
+      "uid": "f4c85ff3480ab415700ac15a0d73791603788733"
+    },
+    {
+      "path": "src/transparency.html",
+      "uid": "0b6c7167a1e157401b2f371269f3d7d72dff8435"
+    },
+    {
+      "path": "src/vercel.json",
+      "uid": "a429479d4d6036dc9e35079dc2fd135034789c99"
+    },
+    {
+      "path": "src/wallet-age-checker/index.html",
+      "uid": "8a28fb83e5819beda1c098466619d247b5cb191c"
+    },
+    {
+      "path": "src/wallet-cluster-analyzer/index.html",
+      "uid": "a2a27b04268ff67a4190335dd71c603c3701eb51"
+    },
+    {
+      "path": "src/wallet-connection-checker/index.html",
+      "uid": "ef30cbbe4621f4a94d7a99c9dc0dbdf14ac3760f"
+    },
+    {
+      "path": "src/wallet-funding-provenance/index.html",
+      "uid": "0a3615d1d952573a2b14a0a26ccd4bbbcc1c1d55"
+    },
+    {
+      "path": "src/wallet-funding-source-checker/index.html",
+      "uid": "fc08133e8f0f7dde519480722cd2d82126a7bc22"
+    },
+    {
+      "path": "src/wallet-graph-analysis/index.html",
+      "uid": "4f37a3576ee9c313f3ec74bc72e2774f33bdfb21"
+    },
+    {
+      "path": "src/wallet-relationship-analysis/index.html",
+      "uid": "24c8e2328331c275e3af13bf752b569ee4c9a153"
+    },
+    {
+      "path": "src/wallet-transaction-analyzer/index.html",
+      "uid": "3039bae04e5677cc0152868f67c1b22718323e55"
+    },
+    {
+      "path": "src/whitepaper.pdf",
+      "uid": "50dd74043ed1c722aafecb6025c2e0b1c365f875"
+    }
+  ],
+  "excludedGeneratedFunctions": [
+    {
+      "path": "out/api/mcp",
+      "type": "lambda"
+    },
+    {
+      "path": "out/api/mcp-tools",
+      "type": "lambda"
+    }
+  ]
+}
