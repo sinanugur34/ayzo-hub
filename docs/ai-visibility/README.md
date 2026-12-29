@@ -29,3 +29,7 @@ Copy observations.example.json to a local observations file outside version cont
 `node scripts/summarize-ai-visibility.mjs /path/to/observations.json`
 
 Run the synthetic-only scoring tests with `node --test scripts/summarize-ai-visibility.test.mjs`. No actual provider answers are stored in the example. An empty sample is not a zero visibility rate. Do not commit private transcripts or account identifiers.
+
+## Operational maintenance (2026-12-29)
+The MCP Registry publication was verified in run https://github.com/sinanugur34/ayzo-hub/actions/runs/52474011863 for io.ayzo/ayzo-public 1.0.0. The read-only AI Discovery Maintenance workflow runs daily at 05:23 UTC after merge (GitHub scheduling may be delayed). It checks the 16 public URLs, catalog/coverage parity, current marketing robots content-signal, marketing llms network count, Registry record and public MCP contract. A failed registry query is not proof of deletion; investigate service availability and pagination. No auto-publishing or remediation, private data, credentials or paid model calls.
+The Hub /llms.txt route derives current plan and network values from product registries and links to public coverage, translations and the Registry. Marketing remains an independent deployment; do not replace its /llms.txt until the Hub route is live and preview rewrite tests pass. Marketing source is not Git-linked; a source migration must preserve the complete existing site and deployment configuration. No crawler or model-training preference changes are intended.
