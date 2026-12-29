@@ -10,6 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://app.ayzo.io/research/solana-bundle-evidence" },
     { url: "https://app.ayzo.io/research/holder-concentration-evidence" },
     { url: "https://app.ayzo.io/research/funding-provenance" },
+    { url: "https://app.ayzo.io/research/developer-history-evidence" },
+    { url: "https://app.ayzo.io/research/cross-chain-evidence" },
+    { url: "https://app.ayzo.io/research" },
     ...productReferenceLocales.map(locale => ({
       url: productReferenceLanguages[locale],
       alternates: { languages: productReferenceLanguages },
