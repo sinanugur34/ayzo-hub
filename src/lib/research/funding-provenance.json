@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-methodology-example",
+  "scope": "Illustrative directed transfers of one asset. Labels are fictional; not blockchain observations, ownership evidence, source-of-wealth verification or AYZO engine output.",
+  "asset": "Illustrative asset",
+  "edges": [
+    {
+      "id": "example-1",
+      "from": "F",
+      "to": "A",
+      "amount": 60
+    },
+    {
+      "id": "example-2",
+      "from": "G",
+      "to": "A",
+      "amount": 40
+    },
+    {
+      "id": "example-3",
+      "from": "F",
+      "to": "B",
+      "amount": 20
+    },
+    {
+      "id": "example-4",
+      "from": "A",
+      "to": "C",
+      "amount": 50
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bitcoin transaction developer guide",
+      "url": "https://developer.bitcoin.org/devguide/transactions.html"
+    },
+    {
+      "title": "Bitcoin transaction reference",
+      "url": "https://developer.bitcoin.org/reference/transactions.html"
+    },
+    {
+      "title": "Ethereum JSON-RPC API",
+      "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+    },
+    {
+      "title": "Ethereum RPC specification (EIP-1474)",
+      "url": "https://eips.ethereum.org/EIPS/eip-1474"
+    }
+  ]
+}
