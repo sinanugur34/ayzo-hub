@@ -47,6 +47,8 @@ export function GET() {
     "- [Solana methodology examples (JSON)](https://app.ayzo.io/api/public/research/solana-bundle-evidence)",
     "- [Holder concentration evidence](https://app.ayzo.io/research/holder-concentration-evidence): Supply denominators and synthetic account-level examples.",
     "- [Holder concentration examples (JSON)](https://app.ayzo.io/api/public/research/holder-concentration-evidence)",
+    "- [Wallet funding provenance](https://app.ayzo.io/research/funding-provenance): Direct transfer versus inferred attribution, synthetic graph example.",
+    "- [Funding graph example (JSON)](https://app.ayzo.io/api/public/research/funding-provenance)",
     "- [XRPL Research](https://ayzo.io/research/xrpl/)",
     "- [Investigation tools](https://ayzo.io/tools/)",
     "",

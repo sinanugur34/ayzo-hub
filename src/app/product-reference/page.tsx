@@ -80,6 +80,7 @@ export default function ProductReferencePage() {
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/research/">Research library</a></li>
           <li><Link className="text-cyan-300 underline" href="/research/solana-bundle-evidence">Solana bundle evidence and interpretation limits</Link></li>
           <li><Link className="text-cyan-300 underline" href="/research/holder-concentration-evidence">Token holder concentration methodology</Link></li>
+          <li><Link className="text-cyan-300 underline" href="/research/funding-provenance">Wallet funding provenance methodology</Link></li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/tools/">Investigation tools</a></li>
           <li><a className="text-cyan-300 underline" href="https://app.ayzo.io/api/public/openapi">API contract</a> (analysis access remains subject to authorization and quotas)</li>
           <li><a className="text-cyan-300 underline" href="https://ayzo.io/mcp-server-card.json">Public information MCP discovery</a> (not an unrestricted analysis API)</li>
