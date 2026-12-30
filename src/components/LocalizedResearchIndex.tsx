@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { methodSlugs, methodGuide, methodPath, isMethodLocale } from "@/lib/research/methodRegistry";
+import { methodSlugs, methodGuide, methodPath, isMethodLocale, hasMethodGuide } from "@/lib/research/methodRegistry";
 
 import { extraResearchCopy, researchSlugs, researchLocales, researchLanguages, researchIndexPath, researchLanguageTag, researchLocaleNames, type ResearchLocale } from "@/lib/research/globalLocales";
 const copy = {
@@ -116,7 +116,7 @@ export default function LocalizedResearchIndex({ locale }: { locale: ResearchLoc
       <h1 className="text-3xl font-semibold text-white">{c.title}</h1>
       <p>{c.description}</p><p>{c.notice}</p>
       <ul className="space-y-4">{researchSlugs.map((slug,i) => <li key={slug} className="border-b border-zinc-800 pb-4"><h2 className="font-semibold text-white">{c.items[i][0]}</h2><p>{c.items[i][1]}</p>{(locale === "tr" || locale === "es") && <Link className="mr-4 text-cyan-300 underline" href={"/research/"+locale+"/"+slug}>{locale === "tr" ? "Türkçe yöntem rehberi" : "Guía en español"}</Link>}<Link className="text-cyan-300 underline" href={"/research/"+slug} hrefLang="en">{c.read}</Link></li>)}</ul>
-      <section lang={methodLocale} dir="ltr" className="space-y-4"><h2 className="text-xl font-semibold text-white">{methodHeading}</h2><ul className="space-y-3">{methodSlugs.map(slug => { const article = methodGuide(slug,methodLocale); return <li key={slug} className="border-b border-zinc-800 pb-3"><Link className="text-cyan-300 underline" href={methodPath(slug,methodLocale)} hrefLang={methodLocale}>{article.title}</Link><p>{article.description}</p></li>; })}</ul></section>
+      <section lang={methodLocale} dir="ltr" className="space-y-4"><h2 className="text-xl font-semibold text-white">{methodHeading}</h2><ul className="space-y-3">{methodSlugs.map(slug => { const articleLocale = hasMethodGuide(slug,methodLocale) ? methodLocale : "en"; const article = methodGuide(slug,articleLocale); return <li lang={articleLocale} key={slug} className="border-b border-zinc-800 pb-3"><Link className="text-cyan-300 underline" href={methodPath(slug,articleLocale)} hrefLang={articleLocale}>{article.title}</Link>{articleLocale !== methodLocale && <span className="ml-2 text-xs">(English)</span>}<p>{article.description}</p></li>; })}</ul></section>
       <p><Link className="text-cyan-300 underline" href="/coverage-evidence">Coverage dataset (EN)</Link> · <a className="text-cyan-300 underline" href="https://ayzo.io/research/">AYZO Research</a></p>
     </main>
   );
