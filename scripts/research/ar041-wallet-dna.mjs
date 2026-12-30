@@ -68,6 +68,9 @@ async function collect(address,lo,mid,hi,maxPages){
  invariant(/^[A-Za-z0-9]{14,90}$/.test(address),"Expected an explicitly selected public Bitcoin address");
  invariant([lo,mid,hi,maxPages].every(Number.isSafeInteger)&&lo>=0&&lo<mid&&mid<hi&&maxPages>=1&&maxPages<=20,"Invalid height windows/page cap");
  const base=hosts[0],pages=[],seen=new Set(),rows=[];
+ // Bound windows to already-confirmed heights; tip is a provider observation, not independent finality.
+ const tip=await get(base,"/blocks/tip/height");
+ invariant(Number.isSafeInteger(tip.parsed)&&tip.parsed>=hi+5,"Upper boundary too close to provider tip or in future");
  let cursor=null,previousHeight=Infinity,complete=false,stopReason="page-cap";
  for(let i=0;i<maxPages;i++){
   try{
@@ -89,7 +92,7 @@ async function collect(address,lo,mid,hi,maxPages){
   }catch(e){stopReason=String(e.message??e);break;}
  }
  const a=features(rows.filter(t=>t.height<mid),address),b=features(rows.filter(t=>t.height>=mid),address);
- return {kind:"bounded-address-acquisition",network:"bitcoin-mainnet",address,windows:[[lo,mid],[mid,hi]],pages,observedTransactions:rows.length,providerCoverageComplete:complete,stopReason,features:complete?[a,b]:null,minimumActivityMet:complete?a.transactions>=30&&b.transactions>=30:null,scope:"Provider-reported history over explicit block-height windows only. No independent chain completeness proof, sampling claim, ownership, identity or classifier output. Raw pages are local research artifacts; review before sharing."};
+ return {kind:"bounded-address-acquisition",network:"bitcoin-mainnet",address,windows:[[lo,mid],[mid,hi]],tipObservation:{url:tip.url,retrievedAt:tip.retrievedAt,sha256:tip.sha256,height:tip.parsed,raw:tip.raw},pages,observedTransactions:rows.length,providerCoverageComplete:complete,stopReason,features:complete?[a,b]:null,minimumActivityMet:complete?a.transactions>=30&&b.transactions>=30:null,scope:"Provider-reported history over explicit block-height windows only. No independent chain completeness proof, sampling claim, ownership, identity or classifier output. Raw pages are local research artifacts; review before sharing."};
 }
 async function main(){
  const [mode,...args]=process.argv.slice(2);
