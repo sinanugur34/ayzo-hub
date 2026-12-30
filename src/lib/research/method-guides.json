@@ -1,0 +1,140 @@
+{
+  "bitcoin-change-ambiguity": {
+    "en": {
+      "title": "Bitcoin UTXO change: why output size is not identity",
+      "description": "How identical output records support different payment interpretations.",
+      "method": "A non-coinbase transaction consumes previous unspent outputs. Any unallocated input value becomes the fee. A change output is an ordinary output; the serialized amount does not carry a general-purpose payment-versus-change label.",
+      "example": "In the invented record, one input is 100,000 satoshis and the two outputs are 40,000 and 59,000 satoshis. The fee is 1,000. Either output could be the payment in a simple payment-plus-change interpretation. The same amounts are compatible with both interpretations, and other interpretations are possible.",
+      "limits": "Retrieve each prior output, preserve its transaction ID and index, and compare the spending conditions of both new outputs. Treat wallet labels or change heuristics as separate evidence with their own provenance. Neither size nor address novelty alone identifies a beneficiary. This synthetic example is not a measured clustering result."
+    },
+    "tr": {
+      "title": "Bitcoin UTXO para üstü: çıkış büyüklüğü neden kimlik değildir?",
+      "description": "Aynı işlem kayıtlarının farklı ödeme yorumlarına izin vermesi.",
+      "method": "Coinbase olmayan işlem önceki harcanmamış çıktıları tüketir. Çıkışlara ayrılmayan giriş değeri işlem ücretidir. Para üstü normal bir çıktıdır; kayıtlı tutar genel bir ödeme veya para üstü etiketi taşımaz.",
+      "example": "Uydurma kayıtta giriş 100.000 satoshi, çıkışlar 40.000 ve 59.000 satoshidir. Ücret 1.000 satoshidir. Basit ödeme ve para üstü yorumunda iki çıkıştan biri ödeme olabilir. Aynı tutarlar iki yorumla da uyumludur; başka yorumlar da mümkündür.",
+      "limits": "Önceki çıktıların işlem kimliklerini ve indekslerini kaydedin, yeni çıktıların harcama koşullarını karşılaştırın. Cüzdan etiketlerini ve para üstü sezgisellerini kaynaklı ayrı kanıt olarak tutun. Tutar veya adresin yeni olması tek başına gerçek alıcıyı göstermez. Bu sentetik örnek ölçülmüş kümeleme sonucu değildir."
+    },
+    "es": {
+      "title": "Cambio UTXO de Bitcoin: el tamaño no identifica al destinatario",
+      "description": "Los mismos importes admiten distintas interpretaciones de pago.",
+      "method": "Una transacción distinta de coinbase consume salidas anteriores no gastadas. La parte del valor de entrada que no se asigna a salidas es la comisión. El cambio es una salida normal; su importe no lleva una etiqueta general de pago o cambio.",
+      "example": "En el registro ficticio, la entrada es de 100.000 satoshis y las dos salidas son de 40.000 y 59.000. La comisión es de 1.000. Cualquiera de las salidas podría ser el pago bajo una hipótesis simple de pago y cambio. Ambas interpretaciones son compatibles con los importes; existen otras.",
+      "limits": "Recupere cada salida anterior con su identificador e índice y compare las condiciones de gasto de las nuevas salidas. Mantenga etiquetas y heurísticas de cambio como evidencia separada y atribuida. Ni el importe ni la novedad de una dirección identifican por sí solos al beneficiario. No es un resultado de agrupación medido."
+    }
+  },
+  "bitcoin-fee-reconstruction": {
+    "en": {
+      "title": "Bitcoin fee reconstruction: value versus virtual size",
+      "description": "Reconstruct the fee in integer satoshis and distinguish it from the fee rate.",
+      "method": "For a non-coinbase transaction, add the values of spent outputs and subtract the sum of new outputs. Use the original integer units. Virtual size uses the transaction weight divided by four, rounded upward, under BIP 141; it is not necessarily the serialized byte length.",
+      "example": "Two fictional inputs of 70,000 and 50,000 satoshis total 120,000. Outputs of 80,000 and 38,500 total 118,500. The difference is 1,500 satoshis. Given a hypothetical virtual size of 150 vbytes, the fee rate is 10 sat/vB. The size is supplied as a fixture, not calculated from serialized bytes.",
+      "limits": "Validate every previous output, reject missing or inconsistent amounts, and distinguish actual fee from the quoted fee rate. A missing input is not zero. Do not use this example to estimate current fee rates, confirmation times or miner policy. Coinbase transactions require separate accounting."
+    },
+    "tr": {
+      "title": "Bitcoin ücret hesabı: tutar ve sanal boyut",
+      "description": "Tam sayı satoshi ile işlem ücretini yeniden hesaplama ve ücret oranını ayırma.",
+      "method": "Coinbase olmayan işlemde harcanan çıktı değerlerini toplayıp yeni çıktı toplamını çıkarın. Ham tam sayı birimlerini kullanın. BIP 141 sanal boyutu işlem ağırlığının dörde bölünüp yukarı yuvarlanmasıyla tanımlar; serileştirilmiş bayt boyutuyla aynı olmak zorunda değildir.",
+      "example": "Uydurma girişler 70.000 ve 50.000, toplam 120.000 satoshidir. Çıkışlar 80.000 ve 38.500, toplam 118.500 satoshidir. Fark 1.500 satoshidir. Varsayımsal 150 vbyte sanal boyut ile ücret oranı 10 sat/vB olur. Boyut örnek girdisidir, işlem baytlarından hesaplanmamıştır.",
+      "limits": "Önceki her çıktıyı doğrulayın, eksik veya tutarsız tutarları reddedin ve ödenen ücreti ücret oranından ayırın. Eksik girişi sıfır saymayın. Bu örnek güncel ağ ücretini, onay süresini veya madenci politikasını tahmin etmez. Coinbase ayrı hesaplanmalıdır."
+    },
+    "es": {
+      "title": "Reconstrucción de comisiones Bitcoin: valor y tamaño virtual",
+      "description": "Calcular la comisión en satoshis enteros y separarla de su tasa.",
+      "method": "Para una transacción distinta de coinbase, sume las salidas anteriores gastadas y reste las nuevas salidas. Use unidades enteras. BIP 141 define el tamaño virtual como el peso dividido por cuatro con redondeo hacia arriba; no tiene por qué coincidir con los bytes serializados.",
+      "example": "Dos entradas ficticias de 70.000 y 50.000 suman 120.000 satoshis. Las salidas de 80.000 y 38.500 suman 118.500. La diferencia es 1.500. Con un tamaño virtual hipotético de 150 vbytes, la tasa es 10 sat/vB. El tamaño es un dato del ejemplo, no un cálculo de bytes reales.",
+      "limits": "Verifique cada salida gastada y rechace importes ausentes o incoherentes. Separe comisión pagada y tasa de comisión. Una entrada ausente no vale cero. No estime comisiones actuales, tiempos de confirmación ni políticas mineras a partir de este ejemplo. Coinbase necesita tratamiento separado."
+    }
+  },
+  "spl-account-owner": {
+    "en": {
+      "title": "Solana token accounts versus wallet authorities",
+      "description": "Why aggregating token-account balances changes concentration estimates.",
+      "method": "A token account records a balance for one mint and names a controlling authority. The program owning the account data and the authority recorded within it are different concepts. One authority may control several accounts for the same mint.",
+      "example": "For fictional mint M, account A1 holds 40 units under authority X, A2 holds 20 under X, and B1 holds 40 under Y. The observed sample totals 100. The largest individual account is 40% of the sample; X controls 60% of the observed balance. Three accounts therefore represent two recorded authorities.",
+      "limits": "Validate the mint and token program, deduplicate account addresses, and preserve the observed slot. Aggregate only compatible balances and document whether the denominator is supply or sample. A program-derived address, custodian or shared authority need not represent one human. The example does not measure actual holders."
+    },
+    "tr": {
+      "title": "Solana token hesabı ve cüzdan yetkisi",
+      "description": "Hesap bakiyelerini birleştirmek yoğunluk hesabını nasıl değiştirir?",
+      "method": "Token hesabı bir mint için bakiyeyi ve bakiyeyi kontrol eden yetkiyi kaydeder. Hesap verisinin program sahibi ile içindeki yetki alanı farklı kavramlardır. Bir yetki aynı mint için birden fazla hesabı kontrol edebilir.",
+      "example": "Uydurma M mintinde A1 hesabında X yetkisiyle 40, A2 hesabında X ile 20, B1 hesabında Y ile 40 birim vardır. Gözlenen toplam 100 birimdir. En büyük tek hesap örneklemin %40'ı iken X gözlenen bakiyenin %60'ını kontrol eder. Üç hesap iki kayıtlı yetkiyi temsil eder.",
+      "limits": "Mint ve token programını doğrulayın, hesap adreslerini tekilleştirin, gözlem slotunu kaydedin. Yalnızca uyumlu bakiyeleri toplayın ve paydanın arz mı örneklem mi olduğunu belirtin. Program türetilmiş adres, saklama hizmeti veya ortak yetki tek bir insanı temsil etmek zorunda değildir. Bu gerçek holder ölçümü değildir."
+    },
+    "es": {
+      "title": "Cuentas de tokens Solana frente a autoridades de carteras",
+      "description": "La agregación de saldos por autoridad cambia la concentración observada.",
+      "method": "Una cuenta de token registra un saldo de un mint y una autoridad de control. El programa propietario de los datos y la autoridad interna son conceptos distintos. Una autoridad puede controlar varias cuentas del mismo mint.",
+      "example": "Para el mint ficticio M, A1 tiene 40 unidades bajo X, A2 tiene 20 bajo X y B1 tiene 40 bajo Y. La muestra suma 100. La cuenta individual mayor representa 40%; X controla el 60% observado. Tres cuentas corresponden a dos autoridades registradas.",
+      "limits": "Verifique mint y programa de tokens, elimine duplicados y conserve el slot. Agregue solo saldos compatibles y documente si el denominador es oferta o muestra. Una dirección derivada de programa, custodio o autoridad compartida no equivale necesariamente a una persona. No es una medición real."
+    }
+  },
+  "spl-mint-freeze-authority": {
+    "en": {
+      "title": "Solana mint and freeze authority: distinct observations",
+      "description": "Interpret authority snapshots separately from token account state.",
+      "method": "The mint record can expose separate issuance and freezing authorities. Account state is another observation: freezing does not itself transfer its balance. A missing authority field in a valid decoded record differs from a missing or unavailable record.",
+      "example": "At synthetic slot 100, mint authority M and freeze authority F are recorded, and an account is not frozen. At 200, the mint authority is absent, F remains, and the account is frozen. At 300 the record is unavailable. The 200 snapshot shows an absent mint authority but an existing freeze authority; 300 is unknown.",
+      "limits": "Record the token program, mint, account, slot and decoding result. Inspect any relevant extensions and distinguish observed state from the event that caused it. Do not infer the exact change transaction from snapshots or claim that absent mint authority establishes overall token safety. All labels and slots here are invented."
+    },
+    "tr": {
+      "title": "Solana mint ve dondurma yetkileri: ayrı gözlemler",
+      "description": "Yetki anlık görüntüsü ile token hesabı durumunu ayırma.",
+      "method": "Mint kaydı üretim ve dondurma yetkilerini ayrı gösterebilir. Hesap durumu başka bir gözlemdir: dondurma kendi başına bakiyeyi transfer etmez. Geçerli çözümlenmiş kayıttaki boş yetki alanı ile kayda erişilememesi farklıdır.",
+      "example": "Sentetik 100. slotta mint yetkisi M, dondurma yetkisi F ve hesap dondurulmamış durumdadır. 200. slotta mint yetkisi yoktur, F durur ve hesap dondurulmuştur. 300. slot kaydı yoktur. 200. gözlem mint yetkisinin yokluğunu ve dondurma yetkisinin varlığını gösterir; 300 bilinmez.",
+      "limits": "Token programı, mint, hesap, slot ve çözümleme sonucunu saklayın. İlgili uzantıları ayrıca inceleyin; gözlenen durum ile buna yol açan olayı ayırın. Anlık görüntülerden tam değişiklik işlemini veya mint yetkisi yok diye genel güvenliği çıkarmayın. Tüm etiket ve slotlar uydurmadır."
+    },
+    "es": {
+      "title": "Autoridades de emisión y congelación en Solana",
+      "description": "Interpretar las autoridades por separado del estado de la cuenta.",
+      "method": "El registro del mint puede exponer autoridades distintas de emisión y congelación. El estado de la cuenta es otra observación: congelar no transfiere por sí mismo su saldo. Un campo de autoridad ausente en un registro válido no equivale a un registro indisponible.",
+      "example": "En el slot sintético 100 figuran M como autoridad de emisión, F como autoridad de congelación y una cuenta no congelada. En 200 falta la primera autoridad, permanece F y la cuenta está congelada. En 300 no hay registro. La observación 200 distingue ambas autoridades; 300 es desconocido.",
+      "limits": "Conserve programa, mint, cuenta, slot y resultado de decodificación. Examine extensiones pertinentes y distinga el estado del evento que lo causó. No deduzca la transacción exacta de cambio ni seguridad general por la ausencia de autoridad de emisión. Todas las etiquetas y slots son ficticios."
+    }
+  },
+  "erc20-allowance-evidence": {
+    "en": {
+      "title": "ERC-20 allowance is permission, not ownership",
+      "description": "Read allowance and balance at the same block without treating approval as a transfer.",
+      "method": "ERC-20 distinguishes balance from the remaining amount authorized for a spender. An approval can exist without a corresponding transfer. Query the pair of owner and spender for the specific token contract at a consistent block.",
+      "example": "In fictional snapshots, owner balance and allowance are 100 and 80 at block 100, 50 and 80 at block 200, and 50 and 0 at block 300. Under simple ERC-20 assumptions, min(balance, allowance) yields upper bounds of 80, 50 and 0 units. These are not transfers or guaranteed executable amounts.",
+      "limits": "Record chain, token, owner, spender, block, returned values and execution evidence. Contract-specific restrictions, other approvals, balance changes and implementation logic may alter actual execution. An Approval log is not proof of current allowance, common ownership or a successful withdrawal. The fixture is not a real contract assessment."
+    },
+    "tr": {
+      "title": "ERC-20 allowance: izin sahiplik değildir",
+      "description": "Allowance ve bakiyeyi aynı blokta okuyup onayı transferden ayırma.",
+      "method": "ERC-20 bakiye ile harcayıcıya verilen kalan izni ayırır. Onay, transfer gerçekleşmeden var olabilir. Belirli token kontratında sahip ve harcayıcı çiftini uyumlu blokta sorgulayın.",
+      "example": "Uydurma görüntülerde 100. blokta bakiye 100 ve izin 80; 200. blokta 50 ve 80; 300. blokta 50 ve 0'dır. Basit ERC-20 varsayımları altında min(bakiye, izin) 80, 50 ve 0 birimlik üst sınırlar verir. Bunlar transfer veya kesin yürütülebilir tutar değildir.",
+      "limits": "Zincir, token, sahip, harcayıcı, blok, dönen değerler ve yürütme kanıtını kaydedin. Kontrat kısıtlamaları, diğer izinler, bakiye değişimi ve uygulama mantığı yürütmeyi etkileyebilir. Approval logu güncel izni, ortak sahipliği veya başarılı çekimi kanıtlamaz. Örnek gerçek kontrat incelemesi değildir."
+    },
+    "es": {
+      "title": "Allowance ERC-20: permiso, no propiedad",
+      "description": "Consultar autorización y saldo al mismo bloque sin confundir aprobación con transferencia.",
+      "method": "ERC-20 distingue el saldo de la cantidad restante autorizada a un tercero. Puede existir una aprobación sin transferencia. Consulte el par propietario y autorizado para el contrato de token concreto en un bloque coherente.",
+      "example": "En registros ficticios, saldo y autorización son 100 y 80 en el bloque 100, 50 y 80 en 200, y 50 y 0 en 300. Con supuestos simples de ERC-20, min(saldo, autorización) da límites superiores de 80, 50 y 0 unidades. No son transferencias ni importes garantizados.",
+      "limits": "Conserve cadena, token, propietario, autorizado, bloque, valores y evidencia de ejecución. Restricciones del contrato, otras autorizaciones, cambios de saldo y lógica de implementación pueden afectar la ejecución. Un log Approval no prueba autorización actual, propiedad común ni retirada exitosa. No es una evaluación de contrato real."
+    }
+  },
+  "token-supply-changes": {
+    "en": {
+      "title": "Token supply changes: snapshots versus issuance events",
+      "description": "Compute net supply changes without assuming that every increase or decrease proves a particular event.",
+      "method": "ERC-20 exposes total supply; Solana mint state also records supply. Compare the same token and raw-unit scale at compatible finalized observation points. A supply delta describes a difference in reported state, not necessarily one particular mint or burn event.",
+      "example": "A fictional token with zero decimals reports total supply 1,000 at block 100, 1,200 at 200, and 1,100 at 300. The interval changes are +200 and −100. The net change is +100, or 10% of the initial supply. Multiple operations within either interval could produce the same net difference.",
+      "limits": "Retain asset identifier, observation references, raw integers, provider and availability. Compare relevant issuance and burn records where supported, but do not assume logs are exhaustive or a token's circulating supply equals total supply. The example cannot identify who received new tokens, current market value or an actual mint event."
+    },
+    "tr": {
+      "title": "Token arz değişimleri: anlık durum ve üretim olayları",
+      "description": "Net arz farkını belirli bir üretim ya da yakım olayıyla karıştırmama.",
+      "method": "ERC-20 toplam arzı sunar; Solana mint durumu da arzı kaydeder. Aynı token ve ham birim ölçeğini uyumlu kesinleşmiş gözlem noktalarında karşılaştırın. Arz farkı raporlanan durum değişimidir, mutlaka tek bir üretim veya yakım olayı değildir.",
+      "example": "Sıfır ondalıklı uydurma tokenda 100. blok arzı 1.000, 200. blok 1.200, 300. blok 1.100'dür. Aralık farkları +200 ve −100, net fark +100, başlangıç arzına göre %10'dur. Her aralıkta birden fazla işlem aynı net değişimi oluşturabilir.",
+      "limits": "Varlık kimliği, gözlem referansları, ham tam sayılar, sağlayıcı ve erişilebilirliği kaydedin. Desteklenen üretim ve yakım kayıtlarını karşılaştırın; logların eksiksiz veya dolaşımdaki arzın toplam arzla aynı olduğunu varsaymayın. Örnek yeni tokenları kimin aldığına, güncel fiyata veya gerçek üretim olayına kanıt değildir."
+    },
+    "es": {
+      "title": "Cambios de oferta: instantáneas frente a eventos de emisión",
+      "description": "Calcular cambios netos sin atribuir automáticamente cada diferencia a un evento.",
+      "method": "ERC-20 expone la oferta total y el mint de Solana registra oferta. Compare el mismo token y escala de unidades en puntos de observación finalizados compatibles. Una diferencia de oferta describe un cambio de estado informado, no necesariamente un evento concreto de emisión o quema.",
+      "example": "Un token ficticio con cero decimales registra oferta 1.000 en el bloque 100, 1.200 en 200 y 1.100 en 300. Los cambios son +200 y −100; el neto es +100, un 10% de la oferta inicial. Varias operaciones en cada intervalo podrían producir la misma diferencia neta.",
+      "limits": "Conserve identificador, referencias, enteros, proveedor y disponibilidad. Compare registros de emisión y quema cuando existan, sin asumir que los logs son exhaustivos ni que oferta circulante equivale a total. No identifica receptores de nuevos tokens, valor actual ni un evento real de emisión."
+    }
+  }
+}
