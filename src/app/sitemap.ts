@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { methodEntries } from "../lib/research/methodRegistry";
 import { researchLocales, researchLanguages, researchIndexPath, researchSlugs } from "../lib/research/globalLocales";
 import { productReferenceLanguages, productReferenceLocales } from "../lib/productReferenceLanguages";
 
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://app.ayzo.io/research/cross-chain-evidence" },
     ...researchLocales.map(locale => ({ url: "https://app.ayzo.io" + researchIndexPath(locale), alternates: { languages: researchLanguages } })),
     ...["tr","es"].flatMap(locale => researchSlugs.map(slug => ({ url: "https://app.ayzo.io/research/" + locale + "/" + slug }))),
+    ...methodEntries.map(entry => ({ url: "https://app.ayzo.io" + entry.path })),
     ...productReferenceLocales.map(locale => ({
       url: productReferenceLanguages[locale],
       alternates: { languages: productReferenceLanguages },

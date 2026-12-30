@@ -1,0 +1,230 @@
+{
+  "bitcoin-change-ambiguity": {
+    "schemaVersion": 1,
+    "kind": "synthetic-methodology-example",
+    "slug": "bitcoin-change-ambiguity",
+    "scope": "Invented records and integer calculations for teaching; not blockchain observations, identity evidence, live AYZO results, or measured accuracy.",
+    "sourceRefs": [
+      {
+        "title": "Bitcoin developer guide — transactions and change",
+        "url": "https://developer.bitcoin.org/devguide/transactions.html"
+      }
+    ],
+    "inputs": {
+      "inputSats": 100000,
+      "outputSats": [
+        40000,
+        59000
+      ]
+    },
+    "expected": {
+      "feeSats": 1000,
+      "possiblePaymentSats": [
+        40000,
+        59000
+      ]
+    }
+  },
+  "bitcoin-fee-reconstruction": {
+    "schemaVersion": 1,
+    "kind": "synthetic-methodology-example",
+    "slug": "bitcoin-fee-reconstruction",
+    "scope": "Invented records and integer calculations for teaching; not blockchain observations, identity evidence, live AYZO results, or measured accuracy.",
+    "sourceRefs": [
+      {
+        "title": "Bitcoin developer guide — transactions",
+        "url": "https://developer.bitcoin.org/devguide/transactions.html"
+      },
+      {
+        "title": "Bitcoin developer examples — transactions",
+        "url": "https://developer.bitcoin.org/examples/transactions.html"
+      },
+      {
+        "title": "BIP 141 — virtual transaction size",
+        "url": "https://bips.dev/141/"
+      }
+    ],
+    "inputs": {
+      "inputSats": [
+        70000,
+        50000
+      ],
+      "outputSats": [
+        80000,
+        38500
+      ],
+      "virtualBytes": 150
+    },
+    "expected": {
+      "inputTotalSats": 120000,
+      "outputTotalSats": 118500,
+      "feeSats": 1500,
+      "feeSatsPerVbyte": 10
+    }
+  },
+  "spl-account-owner": {
+    "schemaVersion": 1,
+    "kind": "synthetic-methodology-example",
+    "slug": "spl-account-owner",
+    "scope": "Invented records and integer calculations for teaching; not blockchain observations, identity evidence, live AYZO results, or measured accuracy.",
+    "sourceRefs": [
+      {
+        "title": "Solana — tokens, mint and token accounts",
+        "url": "https://solana.com/developers/docs/tokens"
+      }
+    ],
+    "inputs": {
+      "mint": "M",
+      "accounts": [
+        {
+          "account": "A1",
+          "authority": "X",
+          "balance": 40
+        },
+        {
+          "account": "A2",
+          "authority": "X",
+          "balance": 20
+        },
+        {
+          "account": "B1",
+          "authority": "Y",
+          "balance": 40
+        }
+      ]
+    },
+    "expected": {
+      "accounts": 3,
+      "distinctAuthorities": 2,
+      "total": 100,
+      "topAccountSharePercent": 40,
+      "topAuthoritySharePercent": 60
+    }
+  },
+  "spl-mint-freeze-authority": {
+    "schemaVersion": 1,
+    "kind": "synthetic-methodology-example",
+    "slug": "spl-mint-freeze-authority",
+    "scope": "Invented records and integer calculations for teaching; not blockchain observations, identity evidence, live AYZO results, or measured accuracy.",
+    "sourceRefs": [
+      {
+        "title": "Solana — mint and token account state",
+        "url": "https://solana.com/developers/docs/tokens"
+      },
+      {
+        "title": "Solana — freeze account",
+        "url": "https://solana.com/developers/docs/tokens/basics/freeze-account"
+      }
+    ],
+    "inputs": {
+      "observations": [
+        {
+          "slot": 100,
+          "mintAuthority": "M",
+          "freezeAuthority": "F",
+          "accountFrozen": false
+        },
+        {
+          "slot": 200,
+          "mintAuthority": null,
+          "freezeAuthority": "F",
+          "accountFrozen": true
+        },
+        {
+          "slot": 300,
+          "available": false
+        }
+      ]
+    },
+    "expected": {
+      "mintAuthorityAbsentAt200": true,
+      "freezeAuthorityPresentAt200": true,
+      "accountFrozenAt200": true,
+      "slot300": "unknown"
+    }
+  },
+  "erc20-allowance-evidence": {
+    "schemaVersion": 1,
+    "kind": "synthetic-methodology-example",
+    "slug": "erc20-allowance-evidence",
+    "scope": "Invented records and integer calculations for teaching; not blockchain observations, identity evidence, live AYZO results, or measured accuracy.",
+    "sourceRefs": [
+      {
+        "title": "ERC-20 standard",
+        "url": "https://eips.ethereum.org/EIPS/eip-20"
+      },
+      {
+        "title": "Ethereum JSON-RPC",
+        "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+      }
+    ],
+    "inputs": {
+      "snapshots": [
+        {
+          "block": 100,
+          "balance": 100,
+          "allowance": 80
+        },
+        {
+          "block": 200,
+          "balance": 50,
+          "allowance": 80
+        },
+        {
+          "block": 300,
+          "balance": 50,
+          "allowance": 0
+        }
+      ]
+    },
+    "expected": {
+      "simpleSpendUpperBounds": [
+        80,
+        50,
+        0
+      ],
+      "observations": 3
+    }
+  },
+  "token-supply-changes": {
+    "schemaVersion": 1,
+    "kind": "synthetic-methodology-example",
+    "slug": "token-supply-changes",
+    "scope": "Invented records and integer calculations for teaching; not blockchain observations, identity evidence, live AYZO results, or measured accuracy.",
+    "sourceRefs": [
+      {
+        "title": "ERC-20 standard — totalSupply and Transfer",
+        "url": "https://eips.ethereum.org/EIPS/eip-20"
+      },
+      {
+        "title": "Solana — mint account",
+        "url": "https://solana.com/developers/docs/tokens"
+      }
+    ],
+    "inputs": {
+      "snapshots": [
+        {
+          "block": 100,
+          "totalSupply": 1000
+        },
+        {
+          "block": 200,
+          "totalSupply": 1200
+        },
+        {
+          "block": 300,
+          "totalSupply": 1100
+        }
+      ],
+      "decimals": 0
+    },
+    "expected": {
+      "intervalChanges": [
+        200,
+        -100
+      ],
+      "netChange": 100,
+      "netChangePercent": 10
+    }
+  }
+}
