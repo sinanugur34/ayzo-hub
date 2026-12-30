@@ -386,10 +386,12 @@
         }
       ],
       "inputs": {
-        "operation": "percent",
+        "operation": "sum-percent",
         "values": [
-          400,
-          1000
+          1000,
+          200,
+          150,
+          50
         ]
       },
       "expected": {
@@ -593,11 +595,10 @@
         }
       ],
       "inputs": {
-        "operation": "count-true",
+        "operation": "distinct",
         "values": [
-          true,
-          true,
-          false
+          "F:A",
+          "A:B"
         ]
       },
       "expected": {
@@ -625,14 +626,15 @@
         }
       ],
       "inputs": {
-        "operation": "percent",
+        "operation": "mul-div",
         "values": [
           60,
+          50,
           100
         ]
       },
       "expected": {
-        "result": 60
+        "result": 30
       }
     }
   },
@@ -833,11 +835,14 @@
         }
       ],
       "inputs": {
-        "operation": "count-true",
+        "operation": "pair-matches",
         "values": [
-          true,
-          true,
-          true
+          "C",
+          "S",
+          "H",
+          "C",
+          "S",
+          "H"
         ]
       },
       "expected": {
@@ -1162,10 +1167,11 @@
         }
       ],
       "inputs": {
-        "operation": "count-true",
+        "operation": "match-first",
         "values": [
-          true,
-          false
+          "M",
+          "M",
+          "N"
         ]
       },
       "expected": {
@@ -1232,13 +1238,14 @@
         }
       ],
       "inputs": {
-        "operation": "count-true",
+        "operation": "match-first",
         "values": [
-          true,
-          true,
-          true,
-          false,
-          false
+          "resolved",
+          "resolved",
+          "resolved",
+          "resolved",
+          "unknown",
+          "unknown"
         ]
       },
       "expected": {
@@ -1270,11 +1277,14 @@
         }
       ],
       "inputs": {
-        "operation": "count-true",
+        "operation": "pair-matches",
         "values": [
-          true,
-          true,
-          true
+          "block-1",
+          100,
+          "A",
+          "block-1",
+          100,
+          "A"
         ]
       },
       "expected": {
