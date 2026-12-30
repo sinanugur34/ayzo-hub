@@ -91,7 +91,19 @@ function replay(c,address,windows){
 }
 async function main(){
  const [manifestFile,out,...extra]=process.argv.slice(2);
- if(manifestFile==="--self-test"){console.log(JSON.stringify(selfTest(sha)));return;}
+ if(manifestFile==="--self-test"){
+  const summary=selfTest(sha);
+  const address="1FictionalFixture",base="https://blockstream.info/api",h="a".repeat(64),b="b".repeat(64);
+  const rawTx={txid:h,fee:10,status:{confirmed:true,block_hash:b,block_height:110,block_time:86400},vin:[{txid:b,vout:0,prevout:{value:100,scriptpubkey:"aa",scriptpubkey_address:address}}],vout:[{value:90,scriptpubkey:"bb",scriptpubkey_address:"B"}]};
+  const windows=[[100,120],[120,140]],raw=JSON.stringify([rawTx]),tipRaw="150";
+  const capture={schemaVersion:1,kind:"bounded-address-acquisition",network:"bitcoin-mainnet",address,windows,providerCoverageComplete:true,stopReason:"provider-history-exhausted",observedTransactions:1,tipObservation:{url:base+"/blocks/tip/height",raw:tipRaw,sha256:sha(tipRaw),height:150},pages:[{url:base+"/address/"+address+"/txs/chain",raw,sha256:sha(raw)}],features:[features([normalize(rawTx)],address),features([],address)]};
+  check(JSON.stringify(replay(capture,address,windows))===JSON.stringify(capture.features),"Valid raw capture replay");
+  check(replay({...capture,providerCoverageComplete:false},address,windows)===null,"Incomplete coverage");
+  for(const bad of [{...capture,pages:[{...capture.pages[0],sha256:"bad"}]},{...capture,features:[]},{...capture,windows:[[1,2],[2,3]]},{...capture,stopReason:"lower-bound-crossed"}]){
+   let rejected=false;try{replay(bad,address,windows);}catch{rejected=true;}check(rejected,"Invalid raw capture accepted");
+  }
+  console.log(JSON.stringify({...summary,checks:summary.checks+6}));return;
+ }
  check(manifestFile&&out&&!extra.length,"Usage: node scripts/research/ar041-analyze.mjs MANIFEST.json OUT.json | --self-test");
  const raw=await readFile(manifestFile,"utf8"),m=JSON.parse(raw);
  check(m.schemaVersion===1&&m.kind==="ar041-preregistered-cohort"&&m.network==="bitcoin-mainnet"&&typeof m.seed==="string"&&m.seed.length>=8&&typeof m.protocolReference==="string"&&m.protocolReference.length>0,"Invalid manifest");
