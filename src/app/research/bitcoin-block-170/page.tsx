@@ -38,7 +38,7 @@ export default function BitcoinEvidenceCase() {
         <p className="break-all">Transaction ID: <code>{evidence.txid}</code></p>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <caption className="mb-2 text-left">Amounts transcribed from public explorers; calculations in integer satoshis.</caption>
+            <caption className="mb-2 text-left">Amounts checked against the Mempool.space API; calculations in integer satoshis.</caption>
             <thead><tr className="border-b border-zinc-700"><th scope="col" className="p-2">Field</th><th scope="col" className="p-2">Satoshis</th><th scope="col" className="p-2">BTC</th></tr></thead>
             <tbody>
               {evidence.inputsSats.map((value, i) => <tr key={"in"+i}><th scope="row" className="p-2">Input {i}</th><td className="p-2">{value}</td><td className="p-2">{btc(value)}</td></tr>)}
@@ -47,7 +47,7 @@ export default function BitcoinEvidenceCase() {
             </tbody>
           </table>
         </div>
-        <p>Input total: {btc(input)} BTC. Output total: {btc(output)} BTC. Their difference is {btc(fee)} BTC, matching the fee reported by the reference explorers.</p>
+        <p>Input total: {btc(input)} BTC. Output total: {btc(output)} BTC. Their difference is {btc(fee)} BTC, matching the fee verified against the Mempool.space API.</p>
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">Evidence versus interpretation</h2>
@@ -56,7 +56,7 @@ export default function BitcoinEvidenceCase() {
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">Reproduce the calculation</h2>
-        <p>Open the transaction in either explorer, compare the previous output values spent by the input and the two output values, and subtract total outputs from total inputs. Use satoshis to avoid floating-point rounding. The public JSON reference contains the exact values used here.</p>
+        <p>Open the Mempool.space transaction record, compare the previous output values spent by the input and the two output values, and subtract total outputs from total inputs. Use satoshis to avoid floating-point rounding. The public JSON reference contains the exact values used here.</p>
         <p><a className="text-cyan-300 underline" href="/api/public/research/bitcoin-block-170">Download machine-readable reference (JSON)</a></p>
         <ol className="list-decimal list-inside space-y-2">
           <li><a className="text-cyan-300 underline" href={evidence.sourceUrls[0]}>Mempool.space transaction record</a></li>
@@ -66,7 +66,7 @@ export default function BitcoinEvidenceCase() {
       </section>
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-white">Limitations</h2>
-        <p>{evidence.scope} Explorer agreement is not independent full-node verification. One historical example does not measure detection accuracy, current fees or network-wide behavior.</p>
+        <p>{evidence.scope} The automated reference check uses Mempool.space only. The Blockchain.com link is an additional lookup, not a second verified data source. Explorer API agreement is not independent full-node verification. One historical example does not measure detection accuracy, current fees or network-wide behavior.</p>
         <p><Link href="/coverage-evidence" className="text-cyan-300 underline">AYZO capability dataset</Link> · <a href="https://ayzo.io/methodology/" className="text-cyan-300 underline">Evidence methodology</a></p>
       </section>
     </main>

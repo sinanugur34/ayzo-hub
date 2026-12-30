@@ -18,6 +18,8 @@ test("Hub discovery sitemap lists only the explicitly allowed public entry, refe
     "https://app.ayzo.io/research",
     "https://app.ayzo.io/research/tr",
     "https://app.ayzo.io/research/es",
+    ...["pt","zh-hans","ja","ko","ru","ar","hi","id","vi","de","fr","it","th","fa","uk","pl","zh-hant"].map(locale => "https://app.ayzo.io/research/" + locale),
+    ...["tr","es"].flatMap(locale => ["bitcoin-block-170","solana-bundle-evidence","holder-concentration-evidence","funding-provenance","developer-history-evidence","cross-chain-evidence"].map(slug => "https://app.ayzo.io/research/" + locale + "/" + slug)),
     "https://app.ayzo.io/product-reference",
     "https://app.ayzo.io/product-reference/tr",
     "https://app.ayzo.io/product-reference/es",

@@ -1,0 +1,580 @@
+{
+  "pt": {
+    "name": "Português",
+    "dir": "ltr",
+    "title": "Biblioteca de pesquisa de evidências da AYZO",
+    "description": "Resumos de pesquisas sobre registros históricos e métodos de análise on-chain.",
+    "notice": "Um caso histórico e cinco exemplos sintéticos. Não são testes independentes de precisão ou segurança. Os artigos completos estão em inglês.",
+    "read": "Ler artigo em inglês",
+    "items": [
+      [
+        "Bloco 170 do Bitcoin",
+        "Uma entrada de 50 BTC, duas saídas de 10 e 40 BTC e taxa de zero: valores não identificam o destinatário econômico."
+      ],
+      [
+        "Evidência de bundles na Solana",
+        "Transações no mesmo slot não comprovam um bundle Jito; n(n−1)/2 pares ilustram a ambiguidade."
+      ],
+      [
+        "Concentração de detentores de tokens",
+        "Três contas fictícias detêm 50% da oferta; a concentração por conta não demonstra propriedade comum."
+      ],
+      [
+        "Origem dos fundos de carteiras",
+        "Um financiador compartilhado ou um caminho de vários saltos não comprova identidade nem origem econômica dos fundos."
+      ],
+      [
+        "Histórico de desenvolvedores e contratos",
+        "Criador, remetente, implementação e administrador podem ser distintos; ausência de dados não significa ausência de autoridade."
+      ],
+      [
+        "Evidência entre blockchains",
+        "Identificadores de mensagens Wormhole e registros de execução devem ser verificados separadamente."
+      ]
+    ]
+  },
+  "zh-hans": {
+    "name": "简体中文",
+    "dir": "ltr",
+    "title": "AYZO 链上证据研究库",
+    "description": "历史交易记录与链上分析方法的研究摘要。",
+    "notice": "包含一个历史案例和五个合成示例，不是独立的准确率或安全性评估。完整原文为英文。",
+    "read": "阅读英文原文",
+    "items": [
+      [
+        "比特币第 170 区块",
+        "50 BTC 输入对应 10 和 40 BTC 两个输出，手续费为零；金额不能单独证明实际收款人。"
+      ],
+      [
+        "Solana Bundle 证据",
+        "同一 slot 不等于 Jito bundle；n(n−1)/2 个候选交易对说明仅按时间关联的局限。"
+      ],
+      [
+        "代币持有集中度",
+        "三个虚构账户合计占总供应量的 50%；账户余额不等于实际受益所有权。"
+      ],
+      [
+        "钱包资金来源",
+        "共同资金来源和多跳路径不能证明钱包归属或资金的经济来源。"
+      ],
+      [
+        "开发者与合约权限历史",
+        "交易发送者、合约创建者、实现合约和管理员可能不同；缺失记录不代表权限已撤销。"
+      ],
+      [
+        "跨链消息证据",
+        "Wormhole 消息标识、目标链负载和实际执行记录需要分别验证。"
+      ]
+    ]
+  },
+  "ja": {
+    "name": "日本語",
+    "dir": "ltr",
+    "title": "AYZO オンチェーン証拠研究ライブラリ",
+    "description": "歴史的な取引記録とオンチェーン分析手法の研究要約。",
+    "notice": "歴史的事例1件と合成例5件を掲載。独立した精度・安全性評価ではありません。全文は英語です。",
+    "read": "英語の原文を読む",
+    "items": [
+      [
+        "Bitcoin ブロック170",
+        "50 BTC の入力、10 と40 BTC の出力、手数料ゼロという記録だけでは実際の受取人を特定できません。"
+      ],
+      [
+        "Solana バンドルの証拠",
+        "同一スロットはJitoバンドルの証明ではなく、n(n−1)/2 の候補ペアが曖昧さを示します。"
+      ],
+      [
+        "トークン保有の集中度",
+        "架空の3口座が総供給量の50%を保有する例。口座残高から実質所有者を断定できません。"
+      ],
+      [
+        "ウォレット資金の出所",
+        "共通の資金提供元や複数ホップの経路だけでは所有者や資金の経済的起源を証明できません。"
+      ],
+      [
+        "開発者とコントラクト権限の履歴",
+        "送信者・作成者・実装・管理者は異なる場合があり、記録の欠落は権限の不存在を意味しません。"
+      ],
+      [
+        "クロスチェーンメッセージの証拠",
+        "Wormhole のメッセージ識別子と宛先での実行記録は別々に確認する必要があります。"
+      ]
+    ]
+  },
+  "ko": {
+    "name": "한국어",
+    "dir": "ltr",
+    "title": "AYZO 온체인 증거 연구 자료실",
+    "description": "과거 거래 기록과 온체인 분석 방법의 연구 요약입니다.",
+    "notice": "역사적 사례 1건과 합성 예시 5건이며 독립적인 정확도·안전성 평가가 아닙니다. 전체 원문은 영어입니다.",
+    "read": "영어 원문 읽기",
+    "items": [
+      [
+        "비트코인 블록 170",
+        "입력 50 BTC, 출력 10 및 40 BTC, 수수료 0이라는 기록만으로 실제 수취인을 판단할 수 없습니다."
+      ],
+      [
+        "솔라나 번들 증거",
+        "같은 슬롯은 Jito 번들의 증명이 아닙니다. n(n−1)/2 후보 거래 쌍은 시간 기반 추론의 한계를 보여 줍니다."
+      ],
+      [
+        "토큰 보유 집중도",
+        "가상의 세 계정이 총공급량의 50%를 보유하는 예시이며 실소유자를 증명하지 않습니다."
+      ],
+      [
+        "지갑 자금 출처",
+        "공통 자금 제공자나 여러 단계의 경로는 동일 소유자 또는 경제적 자금 출처의 증거가 아닙니다."
+      ],
+      [
+        "개발자 및 계약 권한 이력",
+        "송신자, 생성자, 구현 계약, 관리자는 서로 다를 수 있으며 기록 누락은 권한 부재를 뜻하지 않습니다."
+      ],
+      [
+        "크로스체인 메시지 증거",
+        "Wormhole 메시지 식별자와 목적지 실행 기록은 별도로 검증해야 합니다."
+      ]
+    ]
+  },
+  "ru": {
+    "name": "Русский",
+    "dir": "ltr",
+    "title": "Библиотека исследований ончейн-доказательств AYZO",
+    "description": "Краткие обзоры исторических транзакций и методов анализа блокчейнов.",
+    "notice": "Один исторический случай и пять синтетических примеров. Это не независимая оценка точности или безопасности. Полные статьи на английском.",
+    "read": "Читать оригинал на английском",
+    "items": [
+      [
+        "Блок Bitcoin 170",
+        "Вход 50 BTC, выходы 10 и 40 BTC, нулевая комиссия. Размер выхода сам по себе не устанавливает получателя."
+      ],
+      [
+        "Доказательства бандлов Solana",
+        "Один слот не доказывает принадлежность к Jito bundle; n(n−1)/2 пар показывает неоднозначность."
+      ],
+      [
+        "Концентрация держателей токенов",
+        "Три вымышленных счёта содержат 50% предложения. Балансы не доказывают общего владельца."
+      ],
+      [
+        "Источники средств кошельков",
+        "Общий источник и многошаговый путь не доказывают личность или экономическое происхождение средств."
+      ],
+      [
+        "История разработчиков и полномочий контрактов",
+        "Отправитель, создатель, реализация и администратор могут различаться. Пропуск данных не означает отсутствия полномочий."
+      ],
+      [
+        "Межсетевые сообщения",
+        "Идентификатор сообщения Wormhole и запись исполнения в сети назначения проверяются отдельно."
+      ]
+    ]
+  },
+  "ar": {
+    "name": "العربية",
+    "dir": "rtl",
+    "title": "مكتبة أبحاث الأدلة على البلوك تشين من AYZO",
+    "description": "ملخصات لأبحاث المعاملات التاريخية وأساليب التحليل على السلسلة.",
+    "notice": "حالة تاريخية واحدة وخمسة أمثلة اصطناعية، وليست تقييماً مستقلاً للدقة أو الأمان. المقالات الكاملة باللغة الإنجليزية.",
+    "read": "قراءة المقال بالإنجليزية",
+    "items": [
+      [
+        "كتلة بيتكوين 170",
+        "مدخل بقيمة 50 BTC ومخرجان بقيمتي 10 و40 BTC ورسوم صفرية؛ المبالغ وحدها لا تحدد المستفيد الفعلي."
+      ],
+      [
+        "أدلة حزم معاملات سولانا",
+        "وجود المعاملات في الخانة الزمنية نفسها لا يثبت عضويتها في حزمة Jito؛ عدد الأزواج المحتملة n(n−1)/2."
+      ],
+      [
+        "تركّز حيازات الرموز",
+        "ثلاثة حسابات افتراضية تحمل 50% من المعروض. الأرصدة لا تثبت الملكية الفعلية المشتركة."
+      ],
+      [
+        "مصدر تمويل المحافظ",
+        "المموّل المشترك والمسار متعدد الخطوات لا يثبتان الهوية أو المصدر الاقتصادي للأموال."
+      ],
+      [
+        "سجل المطورين وصلاحيات العقود",
+        "قد يختلف مرسل المعاملة عن منشئ العقد وعقد التنفيذ والمسؤول؛ غياب السجل لا يعني غياب الصلاحية."
+      ],
+      [
+        "أدلة الرسائل عبر السلاسل",
+        "يجب التحقق من معرّف رسالة Wormhole وسجل التنفيذ في سلسلة الوجهة بشكل منفصل."
+      ]
+    ]
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "dir": "ltr",
+    "title": "AYZO ऑन-चेन साक्ष्य शोध पुस्तकालय",
+    "description": "ऐतिहासिक लेनदेन और ब्लॉकचेन विश्लेषण विधियों के शोध-सार।",
+    "notice": "एक ऐतिहासिक उदाहरण और पाँच कृत्रिम उदाहरण। ये स्वतंत्र सटीकता या सुरक्षा परीक्षण नहीं हैं। पूरे लेख अंग्रेज़ी में हैं।",
+    "read": "अंग्रेज़ी लेख पढ़ें",
+    "items": [
+      [
+        "बिटकॉइन ब्लॉक 170",
+        "50 BTC इनपुट, 10 और 40 BTC आउटपुट और शून्य शुल्क का रिकॉर्ड वास्तविक प्राप्तकर्ता की पहचान नहीं बताता।"
+      ],
+      [
+        "Solana बंडल के साक्ष्य",
+        "एक ही स्लॉट में होना Jito बंडल का प्रमाण नहीं है; n(n−1)/2 संभावित जोड़े इस सीमा को दिखाते हैं।"
+      ],
+      [
+        "टोकन धारक संकेंद्रण",
+        "तीन काल्पनिक खातों में कुल आपूर्ति का 50% है। खाते का शेष वास्तविक स्वामित्व का प्रमाण नहीं है।"
+      ],
+      [
+        "वॉलेट की फंडिंग का स्रोत",
+        "साझा फंडिंग स्रोत या कई चरणों वाला रास्ता पहचान या धन की आर्थिक उत्पत्ति सिद्ध नहीं करता।"
+      ],
+      [
+        "डेवलपर और कॉन्ट्रैक्ट अधिकारों का इतिहास",
+        "प्रेषक, निर्माता, इम्प्लीमेंटेशन और एडमिन अलग हो सकते हैं। रिकॉर्ड न मिलना अधिकार न होने का प्रमाण नहीं है।"
+      ],
+      [
+        "क्रॉस-चेन संदेश साक्ष्य",
+        "Wormhole संदेश पहचानकर्ता और गंतव्य चेन के निष्पादन रिकॉर्ड अलग-अलग सत्यापित करें।"
+      ]
+    ]
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "dir": "ltr",
+    "title": "Pustaka riset bukti on-chain AYZO",
+    "description": "Ringkasan penelitian catatan transaksi historis dan metode analisis blockchain.",
+    "notice": "Satu kasus historis dan lima contoh sintetis, bukan evaluasi akurasi atau keamanan independen. Artikel lengkap berbahasa Inggris.",
+    "read": "Baca artikel dalam bahasa Inggris",
+    "items": [
+      [
+        "Blok Bitcoin 170",
+        "Input 50 BTC, output 10 dan 40 BTC, serta biaya nol tidak dengan sendirinya mengidentifikasi penerima sebenarnya."
+      ],
+      [
+        "Bukti bundle Solana",
+        "Slot yang sama tidak membuktikan bundle Jito; n(n−1)/2 pasangan menunjukkan ambiguitas."
+      ],
+      [
+        "Konsentrasi pemegang token",
+        "Tiga akun rekaan memegang 50% suplai. Saldo akun tidak membuktikan kepemilikan manfaat yang sama."
+      ],
+      [
+        "Asal pendanaan dompet",
+        "Pemberi dana bersama atau jalur beberapa lompatan tidak membuktikan identitas atau asal ekonomi dana."
+      ],
+      [
+        "Riwayat pengembang dan peran kontrak",
+        "Pengirim, pembuat, implementasi dan admin dapat berbeda. Data yang hilang bukan bukti tidak adanya wewenang."
+      ],
+      [
+        "Bukti pesan lintas rantai",
+        "Identitas pesan Wormhole dan eksekusi di rantai tujuan perlu diverifikasi secara terpisah."
+      ]
+    ]
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "dir": "ltr",
+    "title": "Thư viện nghiên cứu bằng chứng on-chain AYZO",
+    "description": "Tóm tắt nghiên cứu giao dịch lịch sử và phương pháp phân tích blockchain.",
+    "notice": "Một trường hợp lịch sử và năm ví dụ tổng hợp, không phải đánh giá độc lập về độ chính xác hay an toàn. Bài đầy đủ bằng tiếng Anh.",
+    "read": "Đọc bài tiếng Anh",
+    "items": [
+      [
+        "Khối Bitcoin 170",
+        "Đầu vào 50 BTC, hai đầu ra 10 và 40 BTC, phí bằng 0 không tự xác định người nhận thực tế."
+      ],
+      [
+        "Bằng chứng bundle Solana",
+        "Cùng slot không chứng minh thuộc bundle Jito; n(n−1)/2 cặp giao dịch cho thấy tính mơ hồ."
+      ],
+      [
+        "Mức độ tập trung người nắm giữ token",
+        "Ba tài khoản giả định nắm 50% nguồn cung. Số dư không chứng minh cùng chủ sở hữu hưởng lợi."
+      ],
+      [
+        "Nguồn cấp vốn ví",
+        "Nguồn cấp vốn chung hoặc đường đi nhiều bước không chứng minh danh tính hay nguồn gốc kinh tế của tiền."
+      ],
+      [
+        "Lịch sử nhà phát triển và quyền hợp đồng",
+        "Người gửi, người tạo, hợp đồng triển khai logic và quản trị viên có thể khác nhau. Thiếu dữ liệu không chứng minh không có quyền."
+      ],
+      [
+        "Bằng chứng thông điệp liên chuỗi",
+        "Cần xác minh riêng mã định danh thông điệp Wormhole và hồ sơ thực thi tại chuỗi đích."
+      ]
+    ]
+  },
+  "de": {
+    "name": "Deutsch",
+    "dir": "ltr",
+    "title": "AYZO-Forschungsbibliothek für On-Chain-Nachweise",
+    "description": "Forschungszusammenfassungen zu historischen Transaktionen und Blockchain-Analysemethoden.",
+    "notice": "Ein historischer Fall und fünf synthetische Beispiele, keine unabhängige Genauigkeits- oder Sicherheitsprüfung. Vollständige Artikel auf Englisch.",
+    "read": "Englischen Artikel lesen",
+    "items": [
+      [
+        "Bitcoin-Block 170",
+        "50 BTC Eingang, Ausgänge von 10 und 40 BTC und keine Gebühr: Beträge allein identifizieren keinen wirtschaftlichen Empfänger."
+      ],
+      [
+        "Solana-Bundle-Nachweise",
+        "Ein gemeinsamer Slot belegt kein Jito-Bundle; n(n−1)/2 mögliche Paare zeigen die Mehrdeutigkeit."
+      ],
+      [
+        "Konzentration von Token-Beständen",
+        "Drei fiktive Konten halten 50% der Gesamtmenge. Kontosalden belegen keine gemeinsamen wirtschaftlichen Eigentümer."
+      ],
+      [
+        "Herkunft von Wallet-Mitteln",
+        "Gemeinsame Geldgeber oder mehrstufige Pfade beweisen weder Identität noch wirtschaftliche Mittelherkunft."
+      ],
+      [
+        "Entwickler- und Vertragsrollen im Zeitverlauf",
+        "Absender, Ersteller, Implementierung und Administrator können verschieden sein. Fehlende Daten belegen keine fehlenden Rechte."
+      ],
+      [
+        "Blockchainübergreifende Nachrichten",
+        "Wormhole-Nachrichtenkennung und Ausführung auf der Zielkette müssen getrennt überprüft werden."
+      ]
+    ]
+  },
+  "fr": {
+    "name": "Français",
+    "dir": "ltr",
+    "title": "Bibliothèque de recherche sur les preuves on-chain d’AYZO",
+    "description": "Résumés de recherches sur les transactions historiques et les méthodes d’analyse des blockchains.",
+    "notice": "Un cas historique et cinq exemples synthétiques, sans évaluation indépendante de précision ou de sécurité. Les articles complets sont en anglais.",
+    "read": "Lire l’article en anglais",
+    "items": [
+      [
+        "Bloc Bitcoin 170",
+        "Une entrée de 50 BTC, deux sorties de 10 et 40 BTC et des frais nuls ne suffisent pas à identifier le bénéficiaire économique."
+      ],
+      [
+        "Preuves de bundles Solana",
+        "Un slot commun ne prouve pas un bundle Jito ; n(n−1)/2 paires possibles illustrent l’ambiguïté."
+      ],
+      [
+        "Concentration des détenteurs de jetons",
+        "Trois comptes fictifs détiennent 50 % de l’offre. Les soldes ne prouvent pas une propriété économique commune."
+      ],
+      [
+        "Provenance des fonds des portefeuilles",
+        "Un financeur commun ou un chemin à plusieurs sauts ne prouve ni l’identité ni l’origine économique des fonds."
+      ],
+      [
+        "Historique des développeurs et des rôles de contrats",
+        "Expéditeur, créateur, implémentation et administrateur peuvent différer. Une donnée manquante ne prouve pas l’absence de droits."
+      ],
+      [
+        "Preuves de messages interchaînes",
+        "Vérifier séparément l’identifiant du message Wormhole et son exécution sur la chaîne de destination."
+      ]
+    ]
+  },
+  "it": {
+    "name": "Italiano",
+    "dir": "ltr",
+    "title": "Biblioteca di ricerca sulle evidenze on-chain AYZO",
+    "description": "Sintesi di ricerche su transazioni storiche e metodi di analisi blockchain.",
+    "notice": "Un caso storico e cinque esempi sintetici, non una valutazione indipendente di accuratezza o sicurezza. Articoli completi in inglese.",
+    "read": "Leggi l’articolo in inglese",
+    "items": [
+      [
+        "Blocco Bitcoin 170",
+        "Un input di 50 BTC, output di 10 e 40 BTC e commissione zero non identificano da soli il destinatario economico."
+      ],
+      [
+        "Evidenze dei bundle Solana",
+        "Lo stesso slot non prova un bundle Jito; n(n−1)/2 coppie possibili illustrano l’ambiguità."
+      ],
+      [
+        "Concentrazione dei detentori di token",
+        "Tre conti fittizi detengono il 50% dell’offerta. I saldi non provano la proprietà effettiva comune."
+      ],
+      [
+        "Provenienza dei fondi dei wallet",
+        "Un finanziatore comune o un percorso a più passaggi non dimostra identità né origine economica dei fondi."
+      ],
+      [
+        "Storico degli sviluppatori e dei ruoli contrattuali",
+        "Mittente, creatore, implementazione e amministratore possono differire; dati mancanti non provano assenza di autorità."
+      ],
+      [
+        "Evidenze dei messaggi tra blockchain",
+        "Verificare separatamente l’identificatore del messaggio Wormhole e l’esecuzione sulla catena di destinazione."
+      ]
+    ]
+  },
+  "th": {
+    "name": "ไทย",
+    "dir": "ltr",
+    "title": "คลังงานวิจัยหลักฐานบนบล็อกเชน AYZO",
+    "description": "บทสรุปงานวิจัยธุรกรรมในอดีตและวิธีวิเคราะห์ข้อมูลบนบล็อกเชน",
+    "notice": "กรณีในอดีตหนึ่งกรณีและตัวอย่างสังเคราะห์ห้ากรณี ไม่ใช่การประเมินความแม่นยำหรือความปลอดภัยโดยอิสระ บทความฉบับเต็มเป็นภาษาอังกฤษ",
+    "read": "อ่านบทความภาษาอังกฤษ",
+    "items": [
+      [
+        "บล็อก Bitcoin 170",
+        "อินพุต 50 BTC เอาต์พุต 10 และ 40 BTC และค่าธรรมเนียมศูนย์ ไม่สามารถระบุผู้รับที่แท้จริงได้จากจำนวนเงินเพียงอย่างเดียว"
+      ],
+      [
+        "หลักฐานบันเดิล Solana",
+        "การอยู่ในสล็อตเดียวกันไม่ได้พิสูจน์ว่าเป็นบันเดิล Jito; คู่ธุรกรรมที่เป็นไปได้ n(n−1)/2 แสดงความกำกวม"
+      ],
+      [
+        "ความกระจุกตัวของผู้ถือโทเคน",
+        "บัญชีสมมติสามบัญชีถือ 50% ของอุปทานทั้งหมด ยอดคงเหลือไม่พิสูจน์เจ้าของผลประโยชน์ร่วมกัน"
+      ],
+      [
+        "ที่มาของเงินทุนในวอลเล็ต",
+        "แหล่งเงินทุนร่วมกันหรือเส้นทางหลายทอดไม่พิสูจน์ตัวตนหรือที่มาทางเศรษฐกิจของเงินทุน"
+      ],
+      [
+        "ประวัติผู้พัฒนาและสิทธิ์ในสัญญา",
+        "ผู้ส่ง ผู้สร้าง สัญญาอิมพลีเมนเทชัน และผู้ดูแลอาจต่างกัน ข้อมูลที่ขาดไม่ใช่หลักฐานว่าไม่มีสิทธิ์"
+      ],
+      [
+        "หลักฐานข้อความข้ามเชน",
+        "ตรวจสอบตัวระบุข้อความ Wormhole และบันทึกการดำเนินการบนเชนปลายทางแยกกัน"
+      ]
+    ]
+  },
+  "fa": {
+    "name": "فارسی",
+    "dir": "rtl",
+    "title": "کتابخانه پژوهش شواهد درون‌زنجیره‌ای AYZO",
+    "description": "خلاصه پژوهش درباره تراکنش‌های تاریخی و روش‌های تحلیل بلاک‌چین.",
+    "notice": "یک مورد تاریخی و پنج نمونه مصنوعی؛ ارزیابی مستقل دقت یا امنیت نیست. متن کامل مقاله‌ها انگلیسی است.",
+    "read": "خواندن مقاله انگلیسی",
+    "items": [
+      [
+        "بلوک ۱۷۰ بیت‌کوین",
+        "ورودی 50 BTC، خروجی‌های 10 و40 BTC و کارمزد صفر به‌تنهایی دریافت‌کننده اقتصادی را مشخص نمی‌کنند."
+      ],
+      [
+        "شواهد باندل سولانا",
+        "قرارگیری در اسلات یکسان اثبات باندل Jito نیست؛ تعداد جفت‌های احتمالی n(n−1)/2 ابهام را نشان می‌دهد."
+      ],
+      [
+        "تمرکز دارندگان توکن",
+        "سه حساب فرضی 50٪ عرضه کل را در اختیار دارند. موجودی حساب اثبات مالکیت ذی‌نفع مشترک نیست."
+      ],
+      [
+        "منشأ تأمین مالی کیف پول",
+        "تأمین‌کننده مشترک یا مسیر چندمرحله‌ای هویت یا منشأ اقتصادی وجوه را ثابت نمی‌کند."
+      ],
+      [
+        "تاریخچه توسعه‌دهنده و اختیارات قرارداد",
+        "فرستنده، سازنده، پیاده‌سازی و مدیر ممکن است متفاوت باشند؛ نبود داده به معنی نبود اختیار نیست."
+      ],
+      [
+        "شواهد پیام میان‌زنجیره‌ای",
+        "شناسه پیام Wormhole و اجرای آن در زنجیره مقصد باید جداگانه بررسی شوند."
+      ]
+    ]
+  },
+  "uk": {
+    "name": "Українська",
+    "dir": "ltr",
+    "title": "Бібліотека досліджень ончейн-доказів AYZO",
+    "description": "Огляди історичних транзакцій і методів аналізу блокчейнів.",
+    "notice": "Один історичний випадок і п’ять синтетичних прикладів, а не незалежна оцінка точності чи безпеки. Повні статті англійською.",
+    "read": "Читати статтю англійською",
+    "items": [
+      [
+        "Блок Bitcoin 170",
+        "Вхід 50 BTC, виходи 10 і 40 BTC та нульова комісія не визначають економічного отримувача самі по собі."
+      ],
+      [
+        "Докази бандлів Solana",
+        "Спільний слот не доводить належність до Jito bundle; n(n−1)/2 пар ілюструють неоднозначність."
+      ],
+      [
+        "Концентрація власників токенів",
+        "Три вигадані рахунки містять 50% пропозиції. Баланси не доводять спільного бенефіціарного власника."
+      ],
+      [
+        "Походження коштів гаманців",
+        "Спільний відправник коштів або багатокроковий шлях не доводить особу чи економічне походження коштів."
+      ],
+      [
+        "Історія розробників і повноважень контрактів",
+        "Відправник, творець, реалізація та адміністратор можуть різнитися. Відсутність даних не доводить відсутності прав."
+      ],
+      [
+        "Докази міжмережевих повідомлень",
+        "Ідентифікатор повідомлення Wormhole та виконання в мережі призначення перевіряють окремо."
+      ]
+    ]
+  },
+  "pl": {
+    "name": "Polski",
+    "dir": "ltr",
+    "title": "Biblioteka badań dowodów on-chain AYZO",
+    "description": "Streszczenia badań historycznych transakcji i metod analizy blockchain.",
+    "notice": "Jeden przypadek historyczny i pięć przykładów syntetycznych, nie niezależna ocena dokładności ani bezpieczeństwa. Pełne artykuły po angielsku.",
+    "read": "Przeczytaj artykuł po angielsku",
+    "items": [
+      [
+        "Blok Bitcoin 170",
+        "Wejście 50 BTC, wyjścia 10 i 40 BTC oraz zerowa opłata nie identyfikują same w sobie odbiorcy ekonomicznego."
+      ],
+      [
+        "Dowody pakietów transakcji Solana",
+        "Wspólny slot nie dowodzi pakietu Jito; n(n−1)/2 możliwych par ilustruje niejednoznaczność."
+      ],
+      [
+        "Koncentracja posiadaczy tokenów",
+        "Trzy fikcyjne konta mają 50% podaży. Salda nie dowodzą wspólnej własności rzeczywistej."
+      ],
+      [
+        "Pochodzenie środków portfela",
+        "Wspólne źródło finansowania lub wieloetapowa ścieżka nie dowodzi tożsamości ani ekonomicznego pochodzenia środków."
+      ],
+      [
+        "Historia deweloperów i uprawnień kontraktów",
+        "Nadawca, twórca, implementacja i administrator mogą się różnić. Brak danych nie dowodzi braku uprawnień."
+      ],
+      [
+        "Dowody komunikatów między łańcuchami",
+        "Identyfikator komunikatu Wormhole i wykonanie w łańcuchu docelowym należy zweryfikować osobno."
+      ]
+    ]
+  },
+  "zh-hant": {
+    "name": "繁體中文",
+    "dir": "ltr",
+    "title": "AYZO 鏈上證據研究資料庫",
+    "description": "歷史交易紀錄與區塊鏈分析方法的研究摘要。",
+    "notice": "包含一個歷史案例及五個合成範例，並非獨立準確度或安全性評估。完整原文為英文。",
+    "read": "閱讀英文原文",
+    "items": [
+      [
+        "比特幣第 170 區塊",
+        "50 BTC 輸入、10 與 40 BTC 兩筆輸出及零手續費；金額本身不足以辨認實際收款人。"
+      ],
+      [
+        "Solana Bundle 證據",
+        "處於相同 slot 不能證明屬於 Jito bundle；n(n−1)/2 組候選交易配對說明其歧義。"
+      ],
+      [
+        "代幣持有集中度",
+        "三個虛構帳戶持有總供應量的 50%；帳戶餘額不能證明共同實益擁有權。"
+      ],
+      [
+        "錢包資金來源",
+        "共同資金提供者或多跳路徑無法證明身分或資金的經濟來源。"
+      ],
+      [
+        "開發者及合約權限歷史",
+        "交易發送者、合約建立者、實作合約及管理員可能各不相同；缺少紀錄不代表沒有權限。"
+      ],
+      [
+        "跨鏈訊息證據",
+        "Wormhole 訊息識別碼與目的鏈執行紀錄須分別驗證。"
+      ]
+    ]
+  }
+}

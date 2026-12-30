@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 
 const origin = "https://app.ayzo.io";
 const slugs = ["bitcoin-block-170","solana-bundle-evidence","holder-concentration-evidence","funding-provenance","developer-history-evidence","cross-chain-evidence"];
-const researchPaths = [...slugs.map(slug => "/research/" + slug), "/research", "/research/tr", "/research/es"];
+const extra = JSON.parse(readFileSync(new URL("../src/lib/research/global-index-locales.json", import.meta.url), "utf8"));
+const locales = ["en","tr","es",...Object.keys(extra)];
+const indexes = locales.map(locale => locale === "en" ? "/research" : "/research/" + locale);
+const guides = ["tr","es"].flatMap(locale => slugs.map(slug => "/research/" + locale + "/" + slug));
+const researchPaths = [...slugs.map(slug => "/research/" + slug), ...indexes, ...guides];
 const fixtures = ["bitcoin-block-170","solana-bundle-evidence","holder-concentration-evidence","funding-provenance","role-and-bridge-evidence"];
 
 async function get(url, type) {
@@ -32,10 +36,12 @@ for (const path of researchPaths) {
 const checks = [
   ...researchPaths.map(path => async () => {
     const body = await get(origin + path, "text/html");
-    if (path === "/research" || path === "/research/tr" || path === "/research/es") {
+    if (indexes.includes(path)) {
       for (const slug of slugs) assert.ok(body.includes('href="/research/' + slug + '"'), path + " missing article " + slug);
-      for (const locale of ["en","tr","es"]) assert.ok(body.includes('hreflang="' + locale + '"') || body.includes('hrefLang="' + locale + '"'), path + " missing language " + locale);
+      for (const locale of locales) { const tag = locale === "zh-hans" ? "zh-Hans" : locale === "zh-hant" ? "zh-Hant" : locale; assert.ok(body.includes('hreflang="' + tag + '"') || body.includes('hrefLang="' + tag + '"'), path + " missing language " + tag); }
+      if (path === "/research/tr" || path === "/research/es") for (const slug of slugs) assert.ok(body.includes('href="' + path + "/" + slug + '"'), path + " missing guide " + slug);
     }
+    if (guides.includes(path)) { const locale = path.split("/")[2]; assert.ok(body.includes('lang="' + locale + '"'), path + " missing language"); assert.ok(body.includes("/api/public/research/"), path + " missing dataset"); }
     console.log("PASS " + path);
   }),
   ...fixtures.map(slug => async () => {

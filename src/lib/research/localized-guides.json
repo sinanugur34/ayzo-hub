@@ -1,0 +1,222 @@
+{
+  "tr": {
+    "labels": {
+      "method": "Yöntem ve kanıt",
+      "example": "Tekrar üretilebilir örnek",
+      "limits": "Yorum sınırları ve kontrol listesi",
+      "sources": "Teknik kaynaklar",
+      "data": "Makine tarafından okunabilir veri (JSON)",
+      "english": "İngilizce ayrıntılı araştırma",
+      "index": "Araştırma kütüphanesi",
+      "notice": "İngilizce araştırmanın Türkçe uyarlaması; bağımsız yerel dil uzmanı incelemesi yapılmadı."
+    },
+    "articles": {
+      "bitcoin-block-170": {
+        "title": "Bitcoin blok 170: işlem tutarı ile ödeme tutarı arasındaki fark",
+        "description": "50 BTC giriş, 10 ve 40 BTC çıkış ve sıfır işlem ücreti üzerinden tarihî işlem kanıtını yorumlama.",
+        "method": [
+          "Bitcoin mainnet üzerinde 12 Ocak 2009 tarihli 170. blokta yer alan işlem, giriş ve çıkış tutarlarını ayırmak için tarihî bir referanstır. Giriş, harcanan önceki işlem çıktısını tanımlar. Bir işlemin giriş toplamının tamamı mutlaka alıcıya yapılan ödeme değildir.",
+          "İşlem kimliği ve ham satoshi değerleri aşağıdaki JSON kaydındadır. Otomatik kaynak kontrolümüz Mempool.space API'siyle karşılaştırıldı; Blockchain.com bağlantısı ek inceleme içindir, ikinci doğrulanmış kaynak değildir."
+        ],
+        "example": [
+          "Giriş 5.000.000.000 satoshi (50 BTC), iki çıkış 1.000.000.000 ve 4.000.000.000 satoshi (10 ve 40 BTC). Giriş toplamından çıkış toplamı çıkarıldığında ücret sıfırdır. Küçük çıkış toplam çıkış değerinin %20'sidir; büyük çıkış %80'idir.",
+          "50 BTC'yi 10 BTC'lik çıkışın ödeme tutarı olarak raporlamak, bu çıkışın değerini beş kat fazla gösterir. Küçük çıkışı mutlaka ödeme, büyük çıkışı mutlaka para üstü olarak sınıflandırmak ise ek kanıt olmadan doğru değildir."
+        ],
+        "limits": [
+          "Kaynakta önceki çıktının değerini ve iki çıkışı ayrı ayrı kontrol edin; hesabı tam sayı satoshi ile tekrarlayın. Zincirdeki harcama koşulları gerçek dünyadaki kimliği veya transferin amacını kendiliğinden göstermez.",
+          "Bu tarihî işlem referansı canlı AYZO analizi, bağımsız tam düğüm doğrulaması, güncel ücret tahmini veya tespit doğruluğu ölçümü değildir."
+        ]
+      },
+      "solana-bundle-evidence": {
+        "title": "Solana bundle tespitinde aynı slot neden yeterli değildir?",
+        "description": "Jito kayıtları, Solana RPC ve aynı slottaki işlem çiftlerinin matematiksel belirsizliği.",
+        "method": [
+          "Jito belgelerinde bundle, en fazla beş işlemin sıralı ve atomik yürütülmesi için oluşturulan gruptur. Gönderimin kabul edilmesi, grubun zincire dahil olduğunu tek başına göstermez. Bundle kimliği, imzalar, slot ve onay durumu kaynakla birlikte saklanmalıdır.",
+          "Solana getBlock ve getTransaction kayıtları işlemin zincire dahil edilmesini gösterebilir; işlemi hangi haricî hizmetin gönderdiğini tek başına belirlemez. Eksik veya süresi geçmiş Jito durum kaydı olumsuz kanıt değildir."
+        ],
+        "example": [
+          "Bir slotta n farklı işlem varsa, yalnızca aynı slot kuralıyla n × (n − 1) / 2 sırasız aday çift elde edilir. n=2 için 1, n=5 için 10, n=10 için 45, n=100 için 4.950 ve n=1.000 için 499.500 çift oluşur.",
+          "Bu sayılar sentetik matematik örnekleridir; gerçek slot, bundle sayısı veya yanlış pozitif oranı değildir. Gerçek performans ölçümü için güvenilir pozitif ve negatif etiketleri olan bir gözlem örneklemi gerekir."
+        ],
+        "limits": [
+          "Bundle üyeliği destekleniyorsa kaynak kaydını ve imzaları zincir kayıtlarıyla karşılaştırın. Gözlenen fonlama veya işlem ilişkisini ayrı bir bulgu olarak raporlayın; yalnızca slot ortaklığını kesin bundle diye etiketlemeyin.",
+          "Yeniden yayımlanan işlemler ve eksik durum kayıtları belirsiz kalabilir. Ortak altyapı bağımsız kullanıcıları da ilişkilendirebilir. Bu yöntem AYZO'nun ölçülmüş tespit doğruluğu veya kesin kullanıcı kimliği değildir."
+        ]
+      },
+      "holder-concentration-evidence": {
+        "title": "Token sahipliği yoğunluğu: toplam arz ve gözlenen hesaplar",
+        "description": "Ham birimlerle hesap yoğunluğunu doğru payda üzerinden ölçme ve sahiplik çıkarımlarının sınırları.",
+        "method": [
+          "Seçilen hesapların bakiyelerini aynı varlığın uyumlu gözlem zamanındaki arzına bölün. Toplam arz ile dolaşımdaki arz tahmini aynı kavram değildir. Solana getTokenSupply ham arzı ve ondalık basamak bilgisini, getTokenLargestAccounts en büyük yirmiye kadar token hesabını sağlar.",
+          "RPC yönteminin kullanılabilirliği uç noktaya ve sağlayıcıya göre değişebilir; destekleyen bir sağlayıcı veya uygun yerel doğrulayıcı kullanın. ERC-20 totalSupply ve balanceOf fonksiyonları tek başına bütün sahipleri listelemez. Erişim hatasını sıfır bakiye olarak yorumlamayın."
+        ],
+        "example": [
+          "Sentetik örnekte ham arz 1.000.000.000.000, ondalık basamak sayısı 6 ve toplam arz 1.000.000 tokendir. A, B, C hesaplarında sırasıyla 250.000, 150.000 ve 100.000 token bulunur.",
+          "Toplam arz üzerinden oranlar %25, %15 ve %10; gözlenen toplam %50'dir. Yalnızca 500.000 tokenlık gözlenen alt küme payda olursa oranlar %50, %30 ve %20 olur. Kalan %50'nin hesap dağılımı bilinmez. JSON ham tam sayıları içerir."
+        ],
+        "limits": [
+          "Hesap kimliklerini tekilleştirin; negatif değer, sıfır payda ve uyumsuz birimleri reddedin. Zincir, varlık, blok veya slot, zaman, sağlayıcı ve kapsamı kaydedin. Hesap ile yetki sahibi düzeylerini ayrı tutun.",
+          "Borsa, havuz, kasa ve yakım etiketlerini kaynağıyla saklayın; bakiyeleri gerekçesiz dışlamayın. Bu uydurma örnek gerçek token dağılımı, risk puanı, ortak sahiplik veya AYZO doğruluk testi değildir."
+        ]
+      },
+      "funding-provenance": {
+        "title": "Cüzdan fonlama kaynağı: doğrudan transfer ve çok adımlı iz",
+        "description": "Ortak fonlayıcı ve çok adımlı bağlantının gerçek ekonomik fon kaynağından ayrılması.",
+        "method": [
+          "Bitcoin'de coinbase dışındaki giriş, önceki bir çıktıyı işlem kimliği ve indeks ile referans gösterir. Birden fazla giriş ve çıkış varsa hangi giriş değerinin hangi çıkışa gittiğini belirlemek için ek dağıtım varsayımı gerekir.",
+          "Ethereum işlem RPC'si gönderen, hedef ve yerel değeri; makbuz yürütme durumu ve logları verir. Üst düzey işlem tüm token veya kontrat aracılı akışları kapsamaz. En eski döndürülen transfer, geçmiş veri eksikse ilk fonlama olmayabilir."
+        ],
+        "example": [
+          "Tek varlık üzerinden sentetik yönlü grafikte F → A 60, G → A 40, F → B 20, A → C 50 birim transfer vardır. A toplam 100, B 20 birim alır. F bu örnekte A ve B'nin ortak doğrudan fonlayıcısıdır.",
+          "F → A → C ve G → A → C iki adımlı yolları vardır. A'nın hangi gelen birimleri C'ye ilettiği gözlenmemiştir. Oransal dağıtım bir varsayımdır; örnek cüzdan bakiyelerinin tam hesabı değildir."
+        ],
+        "limits": [
+          "Doğrudan transferleri çok adımlı atıftan ayırın; varlık, ham tutar, ücret, zaman, onay, kaynak ve izleme derinliğini saklayın. Farklı varlıkları aynı birimmiş gibi toplamayın.",
+          "Ortak fonlayıcı, borsa veya servis kullanımı ortak kimlik, suç, ekonomik servet kaynağı veya güvenlik kanıtı değildir. Örnek gerçek cüzdan verisi ya da AYZO motor sonucu değildir."
+        ]
+      },
+      "developer-history-evidence": {
+        "title": "Geliştirici geçmişi: kontrat oluşturucusu ve yönetim yetkileri",
+        "description": "Kontrat oluşturma, uygulama adresi ve yönetim yetkilerinin zamana bağlı kanıtları.",
+        "method": [
+          "Ethereum üst düzey kontrat oluşturma işleminde makbuz oluşturulan adresi gösterir. Factory aracılığıyla oluşturma için iç oluşturma işleminin kanıtı gerekir. CREATE2 adresi oluşturucu, salt ve başlangıç kodu hash'i üzerinden belirleyebilir; insan geliştiricinin kimliğini göstermez.",
+          "ERC-1967 uygulama, beacon ve isteğe bağlı admin adresi için standart depolama konumları tanımlar. İlgili bloktaki değeri ve gerçek yetkilendirme mantığını inceleyin. Boş admin alanı yükseltmenin imkânsız olduğunu kanıtlamaz."
+        ],
+        "example": [
+          "Sentetik örnekte A işlemi gönderir; Factory, P kontratını oluşturur. 100. blok gözleminde admin B, uygulama I1; 200. blok gözleminde admin C, uygulama I2'dir. 300. blok için her iki alan da bilinmiyor.",
+          "İlk iki gözlem arasındaki fark değişiklik sinyalidir; tam değişiklik anını veya sebebini göstermez. 300. bloktaki eksik kayıt yetkinin kaldırıldığını, sıfır olduğunu veya değişmediğini kanıtlamaz. Bunlar gerçek Ethereum blokları değildir."
+        ],
+        "limits": [
+          "Zincir kimliği, kontrat, oluşturma makbuzu veya trace, blok, depolama/rol kanıtı ve kapsama sınırlarını kaydedin. Fonlayıcıyı, oluşturucuyu ve gerçek yönetim yetkisini ayrı değerlendirin.",
+          "Bu sentetik rol kayıtlarından ortak sahiplik, gerçek kimlik, kötü niyet veya güvenlik sonucu çıkarmayın. AYZO analiz motorunun gerçek geliştirici geçmişi performansı ölçülmemiştir."
+        ]
+      },
+      "cross-chain-evidence": {
+        "title": "Zincirler arası mesaj eşleştirme: kimlik, hedef ve yürütme",
+        "description": "Wormhole mesaj kimlikleri ile zincirler arası eşleştirme ve teslimat kanıtı arasındaki ayrım.",
+        "method": [
+          "Wormhole mesajı emitter zinciri, emitter adresi ve sequence ile tanımlanır. Kesinleşme ve yeniden organizasyon riski dikkate alınmalıdır. İmzalı VAA'nın bulunması, hedef zincirde başarılı yürütme anlamına gelmez.",
+          "Token transferi için uygun uygulama payload'ı, varlık temsili, hedef ve yürütme kaydını ayrıca doğrulayın. Genel mesajlar token transferi olmak zorunda değildir; protokol zincir kimlikleri yerel zincir kimlikleriyle aynı olmayabilir."
+        ],
+        "example": [
+          "Sentetik kaynak kaydı zincir 2, synthetic-emitter-A, sequence 42 ve hedef 1 değerlerini içerir. Dört adayın ilki tüm alanları karşılar. Diğer üç adayda sırasıyla emitter, sequence ve hedef farklıdır.",
+          "Dört adaydan biri bu eşitlik kontrolünü geçer. Bu bir mantık örneğidir, gerçek VAA veya ölçülen doğruluk oranı değildir. Hedef zincir, genel VAA kimliğinin parçası olarak varsayılmamalı, uygun payload'dan çıkarılmalıdır."
+        ],
+        "limits": [
+          "Kaynak işlem, emitter, protokol kimliği, payload, imza doğrulama durumu, kesinleşme ve hedef işlem makbuzunu kaydedin. Gerekli kanıt eksikse sonucu çözümlenmemiş olarak belirtin.",
+          "Mesaj varlığından teslimat, zincirler arası hareketten ortak gerçek sahip veya tek protokolden bütün köprülerin kapsandığı sonucunu çıkarmayın. Örnek canlı köprü takibi veya AYZO doğruluk ölçümü değildir."
+        ]
+      }
+    }
+  },
+  "es": {
+    "labels": {
+      "method": "Método y evidencia",
+      "example": "Ejemplo reproducible",
+      "limits": "Límites e interpretación",
+      "sources": "Fuentes técnicas",
+      "data": "Datos legibles por máquinas (JSON)",
+      "english": "Investigación detallada en inglés",
+      "index": "Biblioteca de investigación",
+      "notice": "Adaptación al español de la investigación en inglés; sin revisión independiente por un especialista lingüístico."
+    },
+    "articles": {
+      "bitcoin-block-170": {
+        "title": "Bloque 170 de Bitcoin: importe de entrada frente a importe de pago",
+        "description": "Caso histórico de 50 BTC de entrada, dos salidas y comisión cero; límites de la interpretación.",
+        "method": [
+          "La transacción del bloque 170 de Bitcoin mainnet, del 12 de enero de 2009 UTC, sirve para distinguir valores de entrada y salida. Una entrada referencia una salida anterior que se gasta. El total de entradas no equivale necesariamente al pago de un destinatario.",
+          "El identificador y las cantidades en satoshis están en el JSON. La comprobación automática contrastó los datos con la API de Mempool.space; Blockchain.com es una consulta adicional, no una segunda fuente contrastada."
+        ],
+        "example": [
+          "La entrada es 5.000.000.000 satoshis (50 BTC). Las salidas son 1.000.000.000 y 4.000.000.000 satoshis (10 y 40 BTC). La resta entre el total de entradas y el de salidas da una comisión de cero. La salida menor representa el 20% y la mayor el 80% del valor de salida.",
+          "Atribuir los 50 BTC a la salida de 10 BTC exageraría su importe por un factor de cinco. Clasificar la salida mayor como cambio exige evidencia adicional; el tamaño por sí solo no identifica al destinatario económico."
+        ],
+        "limits": [
+          "Compruebe la salida anterior gastada y las dos salidas en el explorador; repita la resta con enteros en satoshis. Las condiciones de gasto registradas no determinan automáticamente la identidad de quien controla una clave ni el propósito de una transferencia.",
+          "No es una ejecución en vivo de AYZO, una validación independiente con nodo completo ni una evaluación de precisión, comisiones actuales o comportamiento general de la red."
+        ]
+      },
+      "solana-bundle-evidence": {
+        "title": "Bundles de Solana: por qué compartir un slot no basta",
+        "description": "Registros Jito, RPC de Solana y ambigüedad matemática de las parejas del mismo slot.",
+        "method": [
+          "Jito describe un bundle como un grupo de hasta cinco transacciones con ejecución ordenada y atómica. Una aceptación de envío no demuestra su inclusión. Conserve el identificador, firmas, slot y estado de confirmación del registro de bundle.",
+          "Los métodos getBlock y getTransaction de Solana permiten observar la inclusión, pero esta no identifica el servicio externo de envío. Un registro de estado ausente o caducado no demuestra que nunca existiera un bundle."
+        ],
+        "example": [
+          "Para n transacciones distintas en un slot ilustrativo, la regla de igualdad de slot produce n × (n − 1) / 2 parejas sin orden. Para 2, 5, 10, 100 y 1.000 transacciones se obtienen 1, 10, 45, 4.950 y 499.500 parejas, respectivamente.",
+          "Son cálculos sintéticos, no observaciones reales, cantidades de bundles ni tasas de falsos positivos. Una evaluación empírica necesita una muestra definida y etiquetas fiables de casos positivos y negativos."
+        ],
+        "limits": [
+          "Contraste el registro de bundle y su lista exacta de firmas con registros de transacciones. Distinga relaciones observadas de señales de coincidencia temporal. No etiquete un mismo slot como bundle confirmado por sí solo.",
+          "Las retransmisiones y registros incompletos pueden dejar el resultado sin resolver. Una infraestructura compartida puede conectar usuarios independientes. Este método no demuestra identidad, seguridad ni precisión medida de AYZO."
+        ]
+      },
+      "holder-concentration-evidence": {
+        "title": "Concentración de titulares: oferta total y cuentas observadas",
+        "description": "Cálculo de concentración por cuentas con unidades enteras, denominadores y límites de atribución.",
+        "method": [
+          "Divida la suma de los saldos seleccionados por una oferta definida del mismo activo y momento compatible. Oferta total y estimación de oferta circulante no son equivalentes. Solana getTokenSupply informa de unidades y decimales; getTokenLargestAccounts devuelve hasta veinte cuentas grandes del token.",
+          "La disponibilidad del método RPC depende del endpoint y del proveedor; use un proveedor compatible o un validador local adecuado. ERC-20 totalSupply y balanceOf no enumeran por sí solos a todos los titulares. Un fallo del proveedor no significa saldo cero."
+        ],
+        "example": [
+          "En el ejemplo sintético, la oferta bruta es 1.000.000.000.000 con seis decimales: 1.000.000 de tokens. Las cuentas A, B y C tienen 250.000, 150.000 y 100.000 tokens respectivamente.",
+          "Respecto a la oferta total, las cuotas son 25%, 15% y 10%, con un total observado del 50%. Si el denominador es solo el subconjunto de 500.000 tokens, las cuotas son 50%, 30% y 20%. No se conoce la distribución del otro 50%. El JSON conserva los enteros exactos."
+        ],
+        "limits": [
+          "Elimine las cuentas duplicadas de la muestra y rechace importes negativos, denominadores nulos o unidades incompatibles. Registre cadena, activo, bloque o slot, momento, proveedor y cobertura. Separe cuentas de autoridades y propietarios efectivos.",
+          "Documente las etiquetas de exchanges, pools, bóvedas y quema con su fuente; no excluya saldos sin justificarlo. Es un ejemplo inventado, no una distribución real, una puntuación de riesgo o una evaluación de AYZO."
+        ]
+      },
+      "funding-provenance": {
+        "title": "Procedencia de fondos: transferencias directas y rutas de varios saltos",
+        "description": "Cómo separar un financiador compartido y una ruta de transferencias del origen económico de los fondos.",
+        "method": [
+          "En Bitcoin, una entrada que no es coinbase referencia una salida previa mediante identificador de transacción e índice. Cuando se combinan entradas y salidas, atribuir valores concretos exige una regla de asignación adicional.",
+          "En Ethereum, el RPC de transacciones proporciona remitente, destino y valor nativo; el recibo indica estado y logs. Una transacción de nivel superior no cubre todos los flujos de tokens o contratos. La primera transferencia devuelta puede no ser la primera histórica."
+        ],
+        "example": [
+          "En un grafo sintético de un solo activo, F → A transfiere 60 unidades, G → A 40, F → B 20 y A → C 50. A recibe 100 y B recibe 20. F es un financiador directo compartido en la muestra.",
+          "Existen rutas F → A → C y G → A → C. No se observa qué unidades entrantes reenvió A a C. Una asignación proporcional sería una hipótesis, no un hecho. El ejemplo tampoco representa los saldos completos."
+        ],
+        "limits": [
+          "Separe transferencias observadas de atribuciones por varios saltos. Conserve activo, unidades, comisiones, referencia, fecha, confirmación, fuente y profundidad de recorrido. No sume activos incompatibles.",
+          "Un financiador común o una etiqueta de servicio no prueba identidad, propiedad, delito, origen del patrimonio ni seguridad. El grafo es ficticio y no es una ejecución de AYZO."
+        ]
+      },
+      "developer-history-evidence": {
+        "title": "Historial de desarrolladores: creación y autoridad de contratos",
+        "description": "Diferenciar creador, implementación y administrador con observaciones vinculadas al bloque.",
+        "method": [
+          "En Ethereum, el recibo de una creación de nivel superior identifica el contrato creado; una creación mediante factory requiere evidencia de la operación interna. CREATE2 deriva una dirección a partir del creador, salt y hash del código de inicialización, sin identificar a una persona.",
+          "ERC-1967 define posiciones de almacenamiento para implementación, beacon y administrador opcional. Consulte el bloque relevante y la lógica real de autorización. Un slot de administración vacío no demuestra que las actualizaciones sean imposibles."
+        ],
+        "example": [
+          "En el ejemplo ficticio, A envía la transacción y Factory crea el contrato P. En el bloque 100 se observa administrador B e implementación I1; en el 200, administrador C e implementación I2. En el 300 no hay observaciones de esos campos.",
+          "Las dos primeras instantáneas muestran una diferencia, no el momento exacto ni la causa. El registro ausente del bloque 300 no demuestra revocación, ausencia de autoridad ni continuidad. No son bloques reales."
+        ],
+        "limits": [
+          "Registre cadena, contrato, recibo o traza de creación, bloque, evidencia de almacenamiento o roles y cobertura. Separe procedencia de fondos, creación y permisos actuales.",
+          "No deduzca identidad efectiva, propiedad común, intención maliciosa o seguridad a partir de esas relaciones. Son datos sintéticos, no resultados de análisis ni una medición de AYZO."
+        ]
+      },
+      "cross-chain-evidence": {
+        "title": "Evidencia entre cadenas: identidad del mensaje y ejecución",
+        "description": "Correlación de mensajes Wormhole sin confundir disponibilidad con entrega o ejecución.",
+        "method": [
+          "Wormhole identifica un mensaje por la cadena emisora, la dirección emisora y la secuencia. Hay que considerar finalidad y reorganizaciones. La existencia de un VAA firmado no prueba ejecución satisfactoria en la cadena de destino.",
+          "Para transferencias de tokens, compruebe la carga útil de la aplicación, representación del activo, destino y registro de ejecución. Un mensaje genérico no tiene que ser una transferencia de tokens. Los identificadores de cadena del protocolo pueden diferir de los nativos."
+        ],
+        "example": [
+          "La fuente sintética usa cadena 2, synthetic-emitter-A, secuencia 42 y destino 1. De cuatro candidatos, el primero coincide en todos los campos; los demás difieren respectivamente en emisor, secuencia y destino.",
+          "Uno de cuatro candidatos supera las comprobaciones de igualdad. Es un ejemplo lógico, no un VAA real, una tasa de precisión ni prueba de entrega. El destino se obtiene de la carga útil pertinente, no de un supuesto campo genérico de identidad VAA."
+        ],
+        "limits": [
+          "Conserve transacción de origen, emisor, identificador del protocolo, carga útil, estado de verificación de firmas, finalidad y recibo de destino. Si falta evidencia necesaria, indique que sigue sin resolverse.",
+          "No deduzca entrega completada, propiedad efectiva común o cobertura integral de puentes por un solo protocolo. No es seguimiento en vivo ni evaluación de precisión de AYZO."
+        ]
+      }
+    }
+  }
+}

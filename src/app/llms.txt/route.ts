@@ -1,3 +1,4 @@
+import { researchLocales, researchIndexPath, researchLocaleNames, researchSlugs } from "@/lib/research/globalLocales";
 import { NETWORKS } from "@/lib/networks/registry";
 import { PLANS } from "@/lib/plans/registry";
 import { GUEST_ANALYSIS_POLICY } from "@/lib/guestAnalysisPolicy";
@@ -50,8 +51,8 @@ export function GET() {
     "- [Wallet funding provenance](https://app.ayzo.io/research/funding-provenance): Direct transfer versus inferred attribution, synthetic graph example.",
     "- [Funding graph example (JSON)](https://app.ayzo.io/api/public/research/funding-provenance)",
     "- [Evidence research index](https://app.ayzo.io/research): Historical reference and clearly labeled educational methodology cases.",
-    "- [Türkçe araştırma özetleri](https://app.ayzo.io/research/tr): Full articles in English.",
-    "- [Resúmenes de investigación en español](https://app.ayzo.io/research/es): Full articles in English.",
+    ...researchLocales.filter(locale => locale !== "en").map(locale => "- [" + researchLocaleNames[locale] + " research index](https://app.ayzo.io" + researchIndexPath(locale) + "): Localized summaries" + (locale === "tr" || locale === "es" ? " and six localized guides." : "; detailed articles in English.")),
+    ...["tr","es"].flatMap(locale => researchSlugs.map(slug => "- [" + researchLocaleNames[locale] + " guide: " + slug + "](https://app.ayzo.io/research/" + locale + "/" + slug + ")")),
     "- [Developer history evidence](https://app.ayzo.io/research/developer-history-evidence): Synthetic deployment and authority observations.",
     "- [Cross-chain evidence](https://app.ayzo.io/research/cross-chain-evidence): Synthetic protocol-message correlation.",
     "- [Role and message examples (JSON)](https://app.ayzo.io/api/public/research/role-and-bridge-evidence)",
