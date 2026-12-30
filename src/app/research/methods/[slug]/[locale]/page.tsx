@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isMethodSlug,isMethodLocale,methodEntries,methodCase,methodGuide,methodPath,methodApiPath,methodLocales } from "@/lib/research/methodRegistry";
+import { isMethodSlug,isMethodLocale,methodEntries,methodCase,methodGuide,methodPath,methodApiPath,methodAvailableLocales,hasMethodGuide } from "@/lib/research/methodRegistry";
 import { researchLocaleNames,researchIndexPath } from "@/lib/research/globalLocales";
 export const dynamicParams = false;
 const origin = "https://app.ayzo.io";
@@ -12,7 +12,7 @@ const labels = {
 };
 type Props = {params:Promise<{slug:string;locale:string}>};
 export function generateStaticParams(){return methodEntries.map(({slug,locale})=>({slug,locale}));}
-async function resolve(params:Props["params"]){const {slug,locale}=await params;if(!isMethodSlug(slug)||!isMethodLocale(locale))notFound();return {slug,locale};}
+async function resolve(params:Props["params"]){const {slug,locale}=await params;if(!isMethodSlug(slug)||!isMethodLocale(locale)||!hasMethodGuide(slug,locale))notFound();return {slug,locale};}
 export async function generateMetadata({params}:Props):Promise<Metadata>{const {slug,locale}=await resolve(params);const guide=methodGuide(slug,locale);return {title:guide.title+" | AYZO",description:guide.description,alternates:{canonical:origin+methodPath(slug,locale)},robots:{index:true,follow:true}};}
 export default async function MethodPage({params}:Props){
  const {slug,locale}=await resolve(params);
@@ -24,6 +24,6 @@ export default async function MethodPage({params}:Props){
  <header className="space-y-3"><p className="text-sm text-cyan-300">AYZO · {l.index}</p><h1 className="text-3xl font-semibold text-white">{guide.title}</h1><p>{guide.description}</p><p>{l.notice}</p></header>
  {(["method","example","limits"] as const).map(key=><section key={key} className="space-y-3"><h2 className="text-xl font-semibold text-white">{l[key]}</h2><p>{guide[key]}</p></section>)}
  <section className="space-y-3"><h2 className="text-xl font-semibold text-white">{l.sources}</h2><ul className="list-disc list-inside">{data.sourceRefs.map(s=><li key={s.url}><a className="text-cyan-300 underline" href={s.url}>{s.title}</a></li>)}</ul><Link href={methodApiPath(slug)} className="text-cyan-300 underline">{l.data}</Link></section>
- <nav className="flex flex-wrap gap-4 text-cyan-300"><Link href={researchIndexPath(locale)}>{l.index}</Link>{methodLocales.map(code=><Link key={code} href={methodPath(slug,code)} lang={code} hrefLang={code} aria-current={locale===code?"page":undefined}>{researchLocaleNames[code]}</Link>)}</nav>
+ <nav className="flex flex-wrap gap-4 text-cyan-300"><Link href={researchIndexPath(locale)}>{l.index}</Link>{methodAvailableLocales(slug).map(code=><Link key={code} href={methodPath(slug,code)} lang={code} hrefLang={code} aria-current={locale===code?"page":undefined}>{researchLocaleNames[code]}</Link>)}</nav>
  </main>;
 }

@@ -8,7 +8,9 @@ const locales = ["en","tr","es",...Object.keys(extra)];
 const indexes = locales.map(locale => locale === "en" ? "/research" : "/research/" + locale);
 const guides = ["tr","es"].flatMap(locale => slugs.map(slug => "/research/" + locale + "/" + slug));
 const methods = JSON.parse(readFileSync(new URL("../src/lib/research/method-cases.json",import.meta.url),"utf8"));
-const methodPaths = Object.keys(methods).flatMap(slug=>["en","tr","es"].map(locale=>"/research/methods/"+slug+"/"+locale));
+const extended = JSON.parse(readFileSync(new URL("../src/lib/research/extended-methods.json",import.meta.url),"utf8"));
+const allMethods = {...methods,...Object.fromEntries(Object.entries(extended).map(([slug,entry])=>[slug,entry.case]))};
+const methodPaths = [...Object.keys(methods).flatMap(slug=>["en","tr","es"].map(locale=>"/research/methods/"+slug+"/"+locale)),...Object.keys(extended).map(slug=>"/research/methods/"+slug+"/en")];
 const researchPaths = [...slugs.map(slug => "/research/" + slug), ...indexes, ...guides, ...methodPaths];
 const fixtures = ["bitcoin-block-170","solana-bundle-evidence","holder-concentration-evidence","funding-provenance","role-and-bridge-evidence"];
 
@@ -43,12 +45,12 @@ const checks = [
       for (const locale of locales) { const tag = locale === "zh-hans" ? "zh-Hans" : locale === "zh-hant" ? "zh-Hant" : locale; assert.ok(body.includes('hreflang="' + tag + '"') || body.includes('hrefLang="' + tag + '"'), path + " missing language " + tag); }
       if (path === "/research/tr" || path === "/research/es") for (const slug of slugs) assert.ok(body.includes('href="' + path + "/" + slug + '"'), path + " missing guide " + slug);
     }
-    if (indexes.includes(path)) { const locale = path.split("/")[2] || "en"; const articleLocale = ["en","tr","es"].includes(locale) ? locale : "en"; for (const slug of Object.keys(methods)) assert.ok(body.includes('href="/research/methods/' + slug + "/" + articleLocale + '"'), path + " missing method"); }
+    if (indexes.includes(path)) { const locale = path.split("/")[2] || "en"; const articleLocale = ["en","tr","es"].includes(locale) ? locale : "en"; for (const slug of Object.keys(methods)) assert.ok(body.includes('href="/research/methods/' + slug + "/" + articleLocale + '"'), path + " missing method"); for (const slug of Object.keys(extended)) assert.ok(body.includes('href="/research/methods/' + slug + '/en"'), path + " missing English extended method"); }
     if (methodPaths.includes(path)) { const [, , ,slug,locale] = path.split("/"); assert.ok(body.includes('lang="' + locale + '"')); assert.ok(body.includes("/api/public/research/methods/"+slug)); }
     if (guides.includes(path)) { const locale = path.split("/")[2]; assert.ok(body.includes('lang="' + locale + '"'), path + " missing language"); assert.ok(body.includes("/api/public/research/"), path + " missing dataset"); }
     console.log("PASS " + path);
   }),
-  ...Object.entries(methods).map(([slug,fixture]) => async () => { const path="/api/public/research/methods/"+slug; assert.deepEqual(JSON.parse(await get(origin+path,"application/json")),fixture); assert.ok(hubReference.includes("("+origin+path+")")); console.log("PASS "+path); }),
+  ...Object.entries(allMethods).map(([slug,fixture]) => async () => { const path="/api/public/research/methods/"+slug; assert.deepEqual(JSON.parse(await get(origin+path,"application/json")),fixture); assert.ok(hubReference.includes("("+origin+path+")")); console.log("PASS "+path); }),
   ...fixtures.map(slug => async () => {
     const path = "/api/public/research/" + slug;
     const body = JSON.parse(await get(origin + path, "application/json"));
@@ -59,4 +61,4 @@ const checks = [
   }),
 ];
 for (let i = 0; i < checks.length; i += 4) await Promise.all(checks.slice(i,i+4).map(check => check()));
-console.log(JSON.stringify({ researchPages: researchPaths.length, jsonFixtures: fixtures.length + Object.keys(methods).length, sharedReferenceParity: true, sitemapParity: true, scope: "Public discovery and fixture parity only; not indexing, actual AI citations or detection accuracy.", pass: true }));
+console.log(JSON.stringify({ researchPages: researchPaths.length, jsonFixtures: fixtures.length + Object.keys(allMethods).length, sharedReferenceParity: true, sitemapParity: true, scope: "Public discovery and fixture parity only; not indexing, actual AI citations or detection accuracy.", pass: true }));

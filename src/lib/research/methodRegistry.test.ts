@@ -2,15 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import cases from "./method-cases.json";
 import guides from "./method-guides.json";
-import {methodSlugs,methodLocales,methodEntries,isMethodSlug,isMethodLocale,methodPath,methodApiPath} from "./methodRegistry";
+import {methodSlugs,methodLocales,methodEntries,isMethodSlug,isMethodLocale,methodPath,methodApiPath,hasMethodGuide} from "./methodRegistry";
 
 const sum=(v:number[])=>v.reduce((a,b)=>a+b,0);
 test("six distinct cases, eighteen localized articles and no unknown route fallback",()=>{
- assert.equal(methodSlugs.length,6);
- assert.equal(methodEntries.length,18);
- assert.equal(new Set(methodEntries.map(e=>e.path)).size,18);
- assert.deepEqual(Object.keys(guides),methodSlugs);
- for(const slug of methodSlugs){
+ assert.equal(methodSlugs.length,44);
+ assert.equal(methodEntries.length,56);
+ assert.equal(new Set(methodEntries.map(e=>e.path)).size,56);
+ assert.deepEqual(Object.keys(guides),methodSlugs.slice(0,6));
+ for(const slug of Object.keys(cases) as (keyof typeof cases)[]){
   assert.ok(isMethodSlug(slug));
   assert.equal(cases[slug].kind,"synthetic-methodology-example");
   assert.equal(cases[slug].slug,slug);
@@ -28,6 +28,7 @@ test("six distinct cases, eighteen localized articles and no unknown route fallb
  }
  for(const invalid of ["__proto__","constructor","toString","unpublished"]) assert.equal(isMethodSlug(invalid),false);
  assert.equal(isMethodLocale("de"),false);
+ for(const slug of methodSlugs.slice(6)){assert.ok(hasMethodGuide(slug,"en"));assert.equal(hasMethodGuide(slug,"tr"),false);assert.equal(hasMethodGuide(slug,"es"),false); }
 });
 test("Bitcoin output interpretation and fee examples reproduce exact integer totals",()=>{
  const change=cases["bitcoin-change-ambiguity"];
