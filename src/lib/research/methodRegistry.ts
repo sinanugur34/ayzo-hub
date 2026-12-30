@@ -1,0 +1,13 @@
+import cases from "./method-cases.json";
+import guides from "./method-guides.json";
+export const methodSlugs = Object.keys(cases) as (keyof typeof cases)[];
+export const methodLocales = ["en","tr","es"] as const;
+export type MethodSlug = keyof typeof cases;
+export type MethodLocale = typeof methodLocales[number];
+export const isMethodSlug = (slug:string):slug is MethodSlug => Object.hasOwn(cases,slug);
+export const isMethodLocale = (locale:string):locale is MethodLocale => methodLocales.some(l=>l===locale);
+export const methodPath = (slug:MethodSlug,locale:MethodLocale) => "/research/methods/"+slug+"/"+locale;
+export const methodApiPath = (slug:MethodSlug) => "/api/public/research/methods/"+slug;
+export const methodCase = (slug:MethodSlug) => cases[slug];
+export const methodGuide = (slug:MethodSlug,locale:MethodLocale) => guides[slug][locale];
+export const methodEntries = methodSlugs.flatMap(slug=>methodLocales.map(locale=>({slug,locale,path:methodPath(slug,locale)})));
