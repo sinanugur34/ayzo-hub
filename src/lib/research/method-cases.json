@@ -38,6 +38,10 @@
       {
         "title": "Bitcoin developer examples — transactions",
         "url": "https://developer.bitcoin.org/examples/transactions.html"
+      },
+      {
+        "title": "BIP 141 — virtual transaction size",
+        "url": "https://bips.dev/141/"
       }
     ],
     "inputs": {
