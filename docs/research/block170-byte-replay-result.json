@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-byte-replay",
+  "date": "2026-12-30",
+  "runtime": "Node.js v22.16.0",
+  "testScript": "scripts/research/verify-block170-bytes.mjs",
+  "blockHeightReference": 170,
+  "blockHash": "00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee",
+  "coinbaseTxid": "b1fea52486ce0c62bb442b530a3f0132b826c74e473d1f2c220bfa78111c5082",
+  "paymentTxid": "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+  "merkleRoot": "7dac2c5666815c17a3b36427de37bb9d2e2c5ccec3f8633eb91a4205cb4c10ff",
+  "proofOfWorkAtDeclaredTarget": true,
+  "tamperDetected": true,
+  "headerBytes": 80,
+  "transactionBytes": [
+    134,
+    275
+  ],
+  "totalBlockBytes": 490,
+  "sourceRefs": [
+    {
+      "url": "https://bitcoin.stackexchange.com/questions/114118/how-are-txids-determined-from-the-raw-hex-data-of-a-block-also-what-is-the-coi",
+      "role": "public transaction bytes"
+    },
+    {
+      "url": "https://bitcoin.stackexchange.com/questions/114108/what-are-the-components-of-the-raw-block-shown-in-this-image",
+      "role": "public header bytes"
+    },
+    {
+      "url": "https://www.blockchain.com/explorer/blocks/btc/170",
+      "role": "published block identifier cross-check"
+    },
+    {
+      "url": "https://developer.bitcoin.org/reference/block_chain.html",
+      "role": "protocol reference"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6124103/",
+      "role": "previous published analysis; Appendix A reports the 490-byte historical block"
+    }
+  ],
+  "limitations": [
+    "Transcribed publicly published hex, not live node data.",
+    "Locally reproduced hashes, Merkle commitment and target comparison are not independent full consensus validation, current canonical chain verification, signature validation or proof of identity.",
+    "This is a reproduction of a known historical example, not a novel empirical Wallet DNA result.",
+    "Direct JSON API retrieval and container DNS access failed; no new cohort observations."
+  ],
+  "relatedStudies": [
+    "AR040",
+    "AR045",
+    "AR041"
+  ]
+}
