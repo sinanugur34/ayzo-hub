@@ -1,0 +1,1285 @@
+{
+  "bitcoin-coinbase-rewards": {
+    "guide": {
+      "title": "Bitcoin coinbase inputs and block rewards",
+      "description": "Separate newly issued subsidy from transaction fees in a block reward.",
+      "method": "A coinbase transaction has a special input rather than spending an ordinary prior output. To audit its reward, use the subsidy applicable to the block height and sum the fees of the other transactions. A miner may claim less than the maximum permitted reward.",
+      "example": "For an invented block, take a permitted subsidy of 300,000,000 satoshis and fees of 25,000 and 15,000 satoshis. The maximum claim is 300,040,000 satoshis. These are scenario inputs, not a current subsidy estimate or observed block.",
+      "limits": "Record height, block hash, each fee calculation, and actual coinbase output total. The reward does not identify the miner's beneficial owners, pool members, or eventual distribution. Exclude coinbase from ordinary prior-output fee calculations."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "bitcoin-coinbase-rewards",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin block chain guide",
+          "url": "https://developer.bitcoin.org/devguide/block_chain.html"
+        },
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          300000000,
+          25000,
+          15000
+        ]
+      },
+      "expected": {
+        "result": 300040000
+      }
+    }
+  },
+  "bitcoin-confirmation-reorg": {
+    "guide": {
+      "title": "Bitcoin confirmations and chain reorganizations",
+      "description": "Calculate confirmation depth only for a transaction on the selected active chain.",
+      "method": "A confirmation count depends on the active-chain tip and the block that contains the transaction. For an included block, depth is tip height minus inclusion height plus one. Check the block hash, not just height, because a competing branch can replace a block.",
+      "example": "The fictional transaction is included at height 100 and the active tip is 105, producing six confirmations. If the containing block is removed in a reorganization, do not continue counting from the old height. Retrieve its current status before reporting a new count.",
+      "limits": "Record block hash, chain tip, observation time and source. The count is not an irreversible settlement guarantee or a probability of fraud. An unavailable lookup is distinct from a confirmed reorganization."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "bitcoin-confirmation-reorg",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin block chain guide",
+          "url": "https://developer.bitcoin.org/devguide/block_chain.html"
+        },
+        {
+          "title": "Bitcoin payment processing",
+          "url": "https://developer.bitcoin.org/devguide/payment_processing.html"
+        }
+      ],
+      "inputs": {
+        "operation": "depth",
+        "values": [
+          105,
+          100
+        ]
+      },
+      "expected": {
+        "result": 6
+      }
+    }
+  },
+  "bitcoin-address-reuse": {
+    "guide": {
+      "title": "Bitcoin address reuse and identity inference",
+      "description": "Distinguish repeated output destinations from unique recipients.",
+      "method": "Repeated appearances of the same output script or address representation can be counted after decoding consistently on one network. An address is a representation of spending conditions, not a verified identity. Normalize only when script equivalence is established.",
+      "example": "Four invented outputs reference labels A, B, A and C. There are three distinct destination labels and two appearances of A. This is a recurrence count, not a count of people or a claim that A received all four payments.",
+      "limits": "Keep transaction ID, output index, script and amount. Different script representations, change outputs, shared services and custody can affect interpretation. Avoid attributing all transactions from an address to one individual."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "bitcoin-address-reuse",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        }
+      ],
+      "inputs": {
+        "operation": "distinct",
+        "values": [
+          "A",
+          "B",
+          "A",
+          "C"
+        ]
+      },
+      "expected": {
+        "result": 3
+      }
+    }
+  },
+  "bitcoin-transaction-batching": {
+    "guide": {
+      "title": "Bitcoin transaction batching and payment counts",
+      "description": "Explain why one transaction may have multiple candidate payments.",
+      "method": "A Bitcoin transaction can create several outputs. A batching interpretation may account for multiple payments and change within a single transaction. The number of outputs is directly observable; identifying the business purpose of each requires additional context.",
+      "example": "One synthetic transaction has four outputs of 20,000, 30,000, 50,000 and 99,000 satoshis. The three smaller outputs sum to 100,000, but treating them as three customer payments is only an assumption. The fourth may or may not be change.",
+      "limits": "Report transaction count, output count and assumed classifications separately. Check original output scripts and amounts. Never infer customer counts, fee savings or exchange ownership solely from the number of outputs."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "bitcoin-transaction-batching",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          20000,
+          30000,
+          50000
+        ]
+      },
+      "expected": {
+        "result": 100000
+      }
+    }
+  },
+  "bitcoin-multisig-conditions": {
+    "guide": {
+      "title": "Bitcoin multisignature spending conditions",
+      "description": "Separate a signature threshold from the number of people controlling keys.",
+      "method": "For a known threshold script, compare the required number of valid signatures with its candidate keys. The relevant script may be revealed only at spending time. More complex scripts can include alternative paths and timelocks; do not generalize a simple threshold to every spending condition.",
+      "example": "A fictional simple 2-of-3 policy has three candidate keys. One valid signature does not meet the threshold; two do. This numerical test assumes distinct authorized signatures and no other script requirements.",
+      "limits": "Preserve the actual spending script, transaction context and verified signature count. A threshold is not proof that three independent people hold the keys, or that no alternative spending path exists. The sample is not a live custody audit."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "bitcoin-multisig-conditions",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        }
+      ],
+      "inputs": {
+        "operation": "gte",
+        "values": [
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "result": true
+      }
+    }
+  },
+  "solana-slot-ordering": {
+    "guide": {
+      "title": "Solana slot versus transaction ordering",
+      "description": "Keep block-list position separate from causal dependency.",
+      "method": "Use the RPC's returned transaction list and slot to distinguish inclusion from a claimed causal relationship. A shared slot is a coarse observation. To argue that one transaction affected another, examine their relevant account state and execution evidence rather than assuming that list adjacency establishes dependency.",
+      "example": "Two fictional transactions T1 and T2 are both recorded in slot 500, while T3 is in slot 501. The two slot values 500 and 500 match. This is evidence of shared slot in the example, not proof of a Jito bundle or a direct transfer between their signers.",
+      "limits": "Save the requested commitment, block reference and transaction metadata. Do not convert slot numbers into exact wall-clock ordering or a claim of sequential execution across independent accounts. Incomplete RPC results remain unknown."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "solana-slot-ordering",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        }
+      ],
+      "inputs": {
+        "operation": "equal",
+        "values": [
+          500,
+          500
+        ]
+      },
+      "expected": {
+        "result": true
+      }
+    }
+  },
+  "solana-inner-instructions": {
+    "guide": {
+      "title": "Solana outer and inner instruction evidence",
+      "description": "Count recorded cross-program operations without double-counting transactions.",
+      "method": "A transaction message contains top-level instructions; metadata can also contain nested cross-program invocations. Decode program identifiers and account indexes, including resolved lookup-table addresses where relevant. Group inner operations with their parent instruction rather than treating each as a separate transaction.",
+      "example": "One fictional transaction contains two top-level instructions and recorded inner-instruction groups of sizes three and one. There are six recorded instruction entries in this sample, but still one transaction. The number of entries is not a count of transfers.",
+      "limits": "Use actual metadata, program semantics, pre/post state and transaction error status. Missing inner-instruction data does not establish absence of CPI. A parser may not understand every program or nested operation."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "solana-inner-instructions",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          2,
+          3,
+          1
+        ]
+      },
+      "expected": {
+        "result": 6
+      }
+    }
+  },
+  "solana-token2022-extensions": {
+    "guide": {
+      "title": "Token-2022 extensions and interpretation",
+      "description": "Inspect mint and account extensions rather than assuming standard token behavior.",
+      "method": "Token-2022 can attach optional state and behavior to mints and accounts. Identify the actual token program and decode the extension types before interpreting a transfer or permission. A ticker or familiar mint layout is insufficient to establish which extensions are active.",
+      "example": "The invented mint M has three decoded extension labels: transfer fee, transfer hook and default account state. The example records three distinct features; it does not predict a particular fee, hook outcome or individual account state.",
+      "limits": "Retain program ID, mint address, slot, decoder version and extension parameters. Inspect the hook program and current authority state if relevant. Unknown extension data should be reported as incomplete, not as proof that transfers are unrestricted."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "solana-token2022-extensions",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Solana Token-2022 extensions",
+          "url": "https://solana.com/developers/docs/tokens/extensions"
+        }
+      ],
+      "inputs": {
+        "operation": "distinct",
+        "values": [
+          "transfer-fee",
+          "transfer-hook",
+          "default-account-state"
+        ]
+      },
+      "expected": {
+        "result": 3
+      }
+    }
+  },
+  "solana-failed-transaction": {
+    "guide": {
+      "title": "Failed Solana transactions versus executed transfers",
+      "description": "Distinguish instruction intent from final balance changes and fees.",
+      "method": "Review transaction metadata error status and balance observations together. A failed transaction can incur a fee even when its intended state transitions are not committed. Instruction contents describe attempted actions, not necessarily realized token movements.",
+      "example": "A fictional failed transaction intended to transfer 20 units of a token. The sender's token balance is 100 before and 100 after, so the observed token balance change is zero. The separate fee observation is 5,000 lamports, an invented value.",
+      "limits": "Keep fee units separate from token amounts; inspect full metadata and relevant account states. Zero net balance change alone does not establish failure, and a failed status does not mean every observable accounting effect is zero. This is not an actual fee quote."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "solana-failed-transaction",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        },
+        {
+          "title": "Solana fees",
+          "url": "https://solana.com/developers/docs/core/fees"
+        }
+      ],
+      "inputs": {
+        "operation": "difference",
+        "values": [
+          100,
+          100
+        ]
+      },
+      "expected": {
+        "result": 0
+      }
+    }
+  },
+  "solana-priority-fees-tips": {
+    "guide": {
+      "title": "Solana priority fees and separate tip transfers",
+      "description": "Avoid merging network fee fields and optional external-service payments.",
+      "method": "Use the transaction metadata fee for network charges and inspect actual transfers separately. Priority charges are part of network fee accounting; a transfer described as a tip needs its own evidence and recipient attribution. Do not add a component twice when it is already included in the total.",
+      "example": "The hypothetical transaction reports a total network fee of 8,000 lamports, of which 3,000 is a priority component, and a separate verified tip transfer of 2,000. The combined charges under this scenario are 10,000 lamports, not 13,000.",
+      "limits": "Preserve fee units, payer, actual transfer records and execution status. Without provider-specific attribution, a transfer is not necessarily a tip. These illustrative values are not current fee estimates or a claim about a particular service."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "solana-priority-fees-tips",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Solana fees",
+          "url": "https://solana.com/developers/docs/core/fees"
+        },
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          8000,
+          2000
+        ]
+      },
+      "expected": {
+        "result": 10000
+      }
+    }
+  },
+  "total-circulating-supply": {
+    "guide": {
+      "title": "Total versus circulating token supply",
+      "description": "Make exclusions and supply denominators explicit.",
+      "method": "A contract-reported total supply and an analyst's circulating-supply estimate answer different questions. Define the exclusion policy and establish each excluded balance at a compatible observation point. Do not treat a label such as treasury or burn as an automatic exclusion.",
+      "example": "A fictional total supply is 1,000 units. Under an explicitly hypothetical policy, 250 treasury units are excluded, producing a circulating estimate of 750. The underlying on-chain total remains 1,000. A holding of 75 units would be 7.5% of total or 10% of the estimate.",
+      "limits": "Record contract, raw scale, block, exclusions and evidence that categories do not overlap. The estimate is policy-dependent and does not establish liquidity, legal float, valuation or inaccessible balances."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "total-circulating-supply",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "ERC-20",
+          "url": "https://eips.ethereum.org/EIPS/eip-20"
+        }
+      ],
+      "inputs": {
+        "operation": "difference",
+        "values": [
+          1000,
+          250
+        ]
+      },
+      "expected": {
+        "result": 750
+      }
+    }
+  },
+  "top-n-sample-truncation": {
+    "guide": {
+      "title": "Top-N holder sample truncation",
+      "description": "Quantify observed coverage rather than presenting a partial list as a census.",
+      "method": "Ranked account results are often bounded by an endpoint or query limit. Report the requested and returned counts, covered balance and independently defined denominator. The unseen remainder may include many accounts or a smaller number of larger ones if the sample is not actually complete at its requested rank.",
+      "example": "A fictional snapshot has supply 1,000 and returned balances of 200, 150 and 50. These sum to 400, covering 40% of total supply. The remaining 600 units are not resolved by the three records.",
+      "limits": "Check duplicates, same-asset identity, compatible observation points and whether the ranking is complete. Do not infer a total holder count, exact concentration distribution or common ownership from the returned rows alone."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "top-n-sample-truncation",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        },
+        {
+          "title": "ERC-20",
+          "url": "https://eips.ethereum.org/EIPS/eip-20"
+        }
+      ],
+      "inputs": {
+        "operation": "percent",
+        "values": [
+          400,
+          1000
+        ]
+      },
+      "expected": {
+        "result": 40
+      }
+    }
+  },
+  "vault-exchange-labels": {
+    "guide": {
+      "title": "Vault and exchange labels: provenance and exclusions",
+      "description": "Distinguish a tagged balance from proof of custody or beneficial ownership.",
+      "method": "Record labels as external assertions with source, timestamp and confidence. A contract, exchange or vault address can aggregate unrelated users. A label may become stale or may refer only to an operational role. Separate measured balances from the proposed classification.",
+      "example": "In an invented sample totaling 500 units, one labeled vault has 200. The vault represents 40% of the observed sample. If the analyst excludes it, the remaining sample is 300; this does not make the 200 units disappear from total supply.",
+      "limits": "Verify the address and network, label provenance, contract behavior and possible overlap with other categories. Disclose whether excluded values are included elsewhere. Do not equate custody labels with ownership, solvency or risk."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "vault-exchange-labels",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "ERC-20",
+          "url": "https://eips.ethereum.org/EIPS/eip-20"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "percent",
+        "values": [
+          200,
+          500
+        ]
+      },
+      "expected": {
+        "result": 40
+      }
+    }
+  },
+  "liquidity-pool-ownership": {
+    "guide": {
+      "title": "Liquidity pool reserves versus LP share ownership",
+      "description": "Explain why pool reserves and liquidity-provider share balances differ.",
+      "method": "In a simple Uniswap V2-style pool, liquidity shares represent a proportional claim on reserves, subject to protocol rules. A pool address's underlying token balance is not the balance of a single LP. Other AMM designs, including concentrated liquidity, require different accounting.",
+      "example": "For a synthetic pool with 1,000 total LP units and a holder of 100 LP units, the share is 10%. If one reserve is 5,000 underlying units, a simplified proportional accounting illustration gives 500 units before any execution-specific effects.",
+      "limits": "Check the actual pool design, LP token supply, reserve snapshot, fee treatment and withdrawal rules. This is not an executable quote, guarantee of redemption, liquidity valuation or claim about beneficial ownership."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "liquidity-pool-ownership",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Uniswap V2 pools",
+          "url": "https://developers.uniswap.org/docs/protocols/v2/concepts/pools"
+        }
+      ],
+      "inputs": {
+        "operation": "percent",
+        "values": [
+          100,
+          1000
+        ]
+      },
+      "expected": {
+        "result": 10
+      }
+    }
+  },
+  "transfer-tax-accounting": {
+    "guide": {
+      "title": "Transfer-tax token balance reconciliation",
+      "description": "Separate requested transfer amount from actual recipient balance change.",
+      "method": "Some token implementations impose transfer fees or other balance-changing behavior. Compare compatible before/after observations and successful execution records instead of assuming that the requested amount equals what the recipient receives. Consider other operations in the same observation window.",
+      "example": "The fictional sender's balance decreases by 100 units, the recipient gains 97, and an independently identified fee account gains 3. Under the simplified closed accounting scenario, recipient plus fee equals 100. The requested amount and net received amount differ.",
+      "limits": "Check token implementation, fee mechanism, supply change and all other balance effects. A discrepancy alone does not prove a fee, theft or a hidden recipient. Raw integer units and the same asset are required."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "transfer-tax-accounting",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "ERC-20",
+          "url": "https://eips.ethereum.org/EIPS/eip-20"
+        },
+        {
+          "title": "Solana Token-2022 extensions",
+          "url": "https://solana.com/developers/docs/tokens/extensions"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          97,
+          3
+        ]
+      },
+      "expected": {
+        "result": 100
+      }
+    }
+  },
+  "token-decimal-precision": {
+    "guide": {
+      "title": "Token decimals and raw-unit precision",
+      "description": "Convert integer token amounts without silently rounding or mixing scales.",
+      "method": "Store raw integer amounts and the asset-specific decimal scale. A displayed value is raw amount divided by ten to the power of decimals. Token symbols are not sufficient identifiers, and decimal metadata may be unavailable. For large values use integer or decimal arithmetic rather than binary floating point.",
+      "example": "A hypothetical token uses six decimals and a raw amount of 1,234,567. The display string is 1.234567. If the same raw amount had nine decimals, it would mean a different quantity. Preserve the scale with every record.",
+      "limits": "Do not default missing decimals to a guessed value. Keep rounding policy separate from stored amounts. Reject arithmetic across incompatible assets unless a conversion rule and price basis are explicitly documented."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "token-decimal-precision",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "ERC-20",
+          "url": "https://eips.ethereum.org/EIPS/eip-20"
+        },
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        }
+      ],
+      "inputs": {
+        "operation": "scaled",
+        "values": [
+          1234567,
+          6
+        ]
+      },
+      "expected": {
+        "result": "1.234567"
+      }
+    }
+  },
+  "first-seen-funding": {
+    "guide": {
+      "title": "First-seen funding versus first-ever funding",
+      "description": "Report the observation window and distinguish earliest retrieved from earliest historical transfer.",
+      "method": "Sort retrieved funding records by an explicitly chosen chain ordering. The first returned transfer is the earliest in the collected dataset, not necessarily the first-ever funding event. History limits, pagination and provider omissions may hide older records.",
+      "example": "An invented history query starts at block 100 and returns incoming transfers at blocks 120, 180 and 220. The earliest observed transfer is at 120. No data from blocks below 100 were collected, so the true first funding block is unresolved.",
+      "limits": "Save pagination status, network, block range, record type and provider. Include relevant non-top-level transfers when available and state exclusions. Avoid claiming wallet creation time or first ownership based on the earliest retrieved transfer."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "first-seen-funding",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "min",
+        "values": [
+          120,
+          180,
+          220
+        ]
+      },
+      "expected": {
+        "result": 120
+      }
+    }
+  },
+  "direct-inferred-relationships": {
+    "guide": {
+      "title": "Direct versus inferred wallet relationships",
+      "description": "Use explicit edge types when reporting graph relationships.",
+      "method": "Keep observed transaction edges separate from hypotheses generated by graph traversal. A direct edge needs a specific transaction or state reference; an inferred path should retain the intermediate vertices and its reasoning rule. Graph connectivity is not identity evidence.",
+      "example": "The fictional graph has observed edges F to A and A to B. F and B have a two-edge path, but the sample contains no direct F-to-B edge. The path supports reachability under the model, not a direct transfer claim.",
+      "limits": "Verify asset and direction, record source IDs for every edge, and disclose the path rule. A missing direct edge in a partial graph is not proof that none exists historically. Do not use inferred connectivity as proof of common control."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "direct-inferred-relationships",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "count-true",
+        "values": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "utxo-value-allocation": {
+    "guide": {
+      "title": "UTXO value allocation assumptions",
+      "description": "Show how different accounting rules can allocate the same observed transaction.",
+      "method": "A multi-input Bitcoin transaction combines input values. The ledger generally does not assign specific satoshis from one input to one output for analytical attribution. FIFO, proportional and other allocation rules are analyst-selected models, not observed ownership mappings.",
+      "example": "Suppose fictional inputs A and B contribute 60 and 40 units to a 100-unit, zero-fee transaction with outputs X and Y of 50 each. A proportional rule assigns 30 A units to X. A sequential rule that allocates A first assigns 50 to X. Both are compatible with the recorded totals.",
+      "limits": "Document the chosen allocation rule, ordering and fee treatment. Report results as model-dependent and preserve the raw transaction. Neither allocation proves the origin of particular economic funds or a common controller."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "utxo-value-allocation",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        }
+      ],
+      "inputs": {
+        "operation": "percent",
+        "values": [
+          60,
+          100
+        ]
+      },
+      "expected": {
+        "result": 60
+      }
+    }
+  },
+  "evm-native-token-flows": {
+    "guide": {
+      "title": "EVM native value versus token transfer records",
+      "description": "Separate top-level native value from token events and internal execution.",
+      "method": "Ethereum transaction value describes the native asset attached to the call. ERC-20 transfers and contract-mediated native movements may require receipt, log, execution or state evidence. A successful receipt alone does not identify every asset movement.",
+      "example": "One synthetic call carries native value zero and has two decoded token transfer records for the same token: 40 and 10 units. Their gross event amounts sum to 50 token units even though top-level native value is zero. They must not be added to a native-asset total.",
+      "limits": "Verify the emitting contract, event signature, receipt status, raw amounts and state consistency. Gross logs are not necessarily net recipient balance change. Trace support varies by provider; missing trace information is not zero flow."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "evm-native-token-flows",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        },
+        {
+          "title": "ERC-20",
+          "url": "https://eips.ethereum.org/EIPS/eip-20"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          40,
+          10
+        ]
+      },
+      "expected": {
+        "result": 50
+      }
+    }
+  },
+  "exchange-funding-infrastructure": {
+    "guide": {
+      "title": "Shared exchange funding and wallet clustering",
+      "description": "A common service edge is not a common-owner label.",
+      "method": "Centralized services can process transfers for multiple customers using common infrastructure. Separate the observation of a funding address from the attribution of that address to a service and from any inference about recipients. A graph with a high-degree service node can connect unrelated parties.",
+      "example": "The invented service S sends funds to A, B and C in separate records. There are three distinct recipient labels. This supports a shared funding source in the sample, not three addresses belonging to the same user.",
+      "limits": "Retain transfer references, label source, date, and alternative explanations. Do not merge all recipients into one ownership cluster solely because of shared infrastructure. The example has no real exchange, customer or identity data."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "exchange-funding-infrastructure",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "XRPL trust line tokens",
+          "url": "https://xrpl.org/docs/concepts/tokens/fungible-tokens/trust-line-tokens"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "distinct",
+        "values": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "expected": {
+        "result": 3
+      }
+    }
+  },
+  "graph-traversal-coverage": {
+    "guide": {
+      "title": "Graph traversal depth and coverage",
+      "description": "Bound a funding graph by explicit hops and missing data.",
+      "method": "Define direction, asset filter, depth, and the stopping conditions for traversing recorded relationships. A depth-limited graph is not the full transaction history. Distinguish an intentionally unexpanded vertex from a provider error or a vertex with no matching observed edges.",
+      "example": "In a fictional directed chain A to B to C to D, a depth-two traversal starting at A reaches B and C but does not expand C to D. It returns two non-root vertices. D is outside the chosen depth, not evidence of no relation.",
+      "limits": "Record traversal algorithm, deduplication, cycles, pagination and provider limits. A graph expansion cap does not establish wallet safety or complete coverage. Changing depth can change reported reachability."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "graph-traversal-coverage",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "min",
+        "values": [
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "temporal-funding-paths": {
+    "guide": {
+      "title": "Temporal funding paths versus static reachability",
+      "description": "Require coherent ordering before treating a path as a possible funding sequence.",
+      "method": "Static directed graphs can contain paths that are impossible as chronological transfer sequences. Preserve block and transaction ordering for each edge; where ordering is ambiguous, mark it rather than manufacturing a precise timestamp. Even chronological consistency is not a value-allocation proof.",
+      "example": "Two fictional edges F to A at time 200 and A to C at time 100 form a static two-hop path. The first edge occurs after the second, so it cannot precede the second in the proposed funding sequence. The ordered check 200 ≤ 100 fails.",
+      "limits": "Check ordering on the same chain and handle reorgs or clock ambiguity. Cross-chain timestamps may not be comparable without a protocol-specific model. Passing a temporal test does not prove that particular incoming units funded an outgoing transfer."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "temporal-funding-paths",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Bitcoin transaction guide",
+          "url": "https://developer.bitcoin.org/devguide/transactions.html"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "lte",
+        "values": [
+          200,
+          100
+        ]
+      },
+      "expected": {
+        "result": false
+      }
+    }
+  },
+  "proxy-implementation-history": {
+    "guide": {
+      "title": "Proxy implementation history from storage snapshots",
+      "description": "Distinguish implementation address changes from code and authority conclusions.",
+      "method": "For a compatible ERC-1967 proxy, inspect the implementation slot at the relevant block and identify the actual proxy scheme. A beacon proxy may require separate resolution. Track implementation address and code identity as different observations.",
+      "example": "The invented proxy returns implementation I1 at block 100, I2 at 200 and I2 at 300. Two adjacent comparisons produce one observed address change. The exact upgrade block and execution path are not identified by these snapshots.",
+      "limits": "Preserve block hashes, slot reads, code hashes and authorization mechanism. Empty or unavailable slots need careful classification. A stable implementation address does not prove stable code behavior, configuration or safety."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "proxy-implementation-history",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "ERC-1967",
+          "url": "https://eips.ethereum.org/EIPS/eip-1967"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "changes",
+        "values": [
+          "I1",
+          "I2",
+          "I2"
+        ]
+      },
+      "expected": {
+        "result": 1
+      }
+    }
+  },
+  "create2-address-derivation": {
+    "guide": {
+      "title": "CREATE2 deterministic address inputs",
+      "description": "Distinguish deterministic address derivation from deployment and human identity.",
+      "method": "CREATE2 derives a candidate address using the creating address, salt and hash of initialization code under the standard's specified construction. Matching those inputs reproduces the same candidate address under that rule. A prediction does not establish that creation succeeded or that code is presently deployed.",
+      "example": "Compare two fictional derivation records with creator C, salt S and init-code hash H. All three fields match. The example passes a record-consistency check; it does not compute a real Ethereum address or establish collision impossibility.",
+      "limits": "Use exact byte encodings and a validated Keccak implementation for real derivation, then verify receipt or trace and code state. A changed input requires recomputation, not an assertion of a particular new address. The labels are not valid hashes or addresses."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "create2-address-derivation",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "EIP-1014",
+          "url": "https://eips.ethereum.org/EIPS/eip-1014"
+        }
+      ],
+      "inputs": {
+        "operation": "count-true",
+        "values": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "result": 3
+      }
+    }
+  },
+  "contract-factory-creation": {
+    "guide": {
+      "title": "Factory-created contracts versus transaction senders",
+      "description": "Keep outer sender and immediate creator in separate evidence fields.",
+      "method": "A creation transaction or internal create operation can be initiated through a factory. Preserve the top-level sender, transaction destination, immediate creating contract and resulting address separately. A top-level receipt's contractAddress field is not an exhaustive list of internal creations.",
+      "example": "In an invented record sender A calls factory F, which creates P and Q. The two created contract labels are distinct. The immediate creator label F differs from the outer sender A; this does not identify a common human developer or current administrator.",
+      "limits": "Retrieve execution evidence where available, verify the creation operation and resulting code, and record coverage gaps. Do not infer internal creation from an unrelated transfer or a top-level sender alone."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "contract-factory-creation",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        },
+        {
+          "title": "EIP-1014",
+          "url": "https://eips.ethereum.org/EIPS/eip-1014"
+        }
+      ],
+      "inputs": {
+        "operation": "distinct",
+        "values": [
+          "P",
+          "Q"
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "role-events-versus-state": {
+    "guide": {
+      "title": "Role change events versus current permissions",
+      "description": "Use current state and implementation logic to verify role history.",
+      "method": "In a known role-based access implementation, event history can describe grants and revocations, while current state checks determine whether a role is present at a selected block. Events can be incomplete or interpreted incorrectly; access may also depend on conditions outside the role mapping.",
+      "example": "An invented complete sequence starts with no role, grants it to A and later revokes it. The simple ledger of changes is +1 then −1, ending at zero. That calculation is valid for the specified sequence, not an audit of a real contract.",
+      "limits": "Verify the initial state, event emitter, execution success, block order and relevant role query. Check admin roles, alternative permissions and implementation changes. Missing event records are not evidence that a role was never granted."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "role-events-versus-state",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "OpenZeppelin access control",
+          "url": "https://docs.openzeppelin.com/contracts/5.x/access-control"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          1,
+          -1
+        ]
+      },
+      "expected": {
+        "result": 0
+      }
+    }
+  },
+  "multisig-authority-participants": {
+    "guide": {
+      "title": "Multisig authority versus participant independence",
+      "description": "Distinguish policy thresholds from independent human decision makers.",
+      "method": "A contract may assign authority to a multisignature account rather than an individual key. A configured threshold describes a condition for a specific execution path. Inspect the actual account implementation, signer set and additional modules or alternative authorization routes.",
+      "example": "An invented account lists three signer addresses and a threshold of two. Two distinct authorized approvals meet the simple threshold in the illustration; one does not. The addresses do not establish that three independent people control them.",
+      "limits": "Record chain, account, block, threshold, signer set and applicable execution policy. Do not claim decentralization, absence of control concentration or safety based on threshold alone. This example does not assess a live multisig."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "multisig-authority-participants",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "OpenZeppelin access control",
+          "url": "https://docs.openzeppelin.com/contracts/5.x/access-control"
+        }
+      ],
+      "inputs": {
+        "operation": "gte",
+        "values": [
+          2,
+          2
+        ]
+      },
+      "expected": {
+        "result": true
+      }
+    }
+  },
+  "ownership-renunciation-permissions": {
+    "guide": {
+      "title": "Ownership renunciation and remaining permissions",
+      "description": "Check other authority mechanisms after an owner field is cleared.",
+      "method": "An ownership interface may guard a subset of contract functions. A zero or absent owner in a recognized implementation does not automatically eliminate roles, upgrade authority, external controllers or other privileged paths. Inspect each relevant permission independently.",
+      "example": "A hypothetical contract has owner absent, minter role present and proxy admin present. Two of those three permission indicators remain present. The example separates a specific ownership observation from the wider permission model.",
+      "limits": "Verify actual implementation and storage at the relevant block, inspect role administration and proxy authorization, and distinguish unavailable data from absence. Do not treat renunciation as a certificate of immutable or safe behavior."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "ownership-renunciation-permissions",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "OpenZeppelin access control",
+          "url": "https://docs.openzeppelin.com/contracts/5.x/access-control"
+        },
+        {
+          "title": "ERC-1967",
+          "url": "https://eips.ethereum.org/EIPS/eip-1967"
+        }
+      ],
+      "inputs": {
+        "operation": "count-true",
+        "values": [
+          false,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "bridge-message-redemption": {
+    "guide": {
+      "title": "Bridge message availability versus redemption",
+      "description": "Separate source emission, signed message and destination execution evidence.",
+      "method": "For a bridge protocol, identify the relevant source message and application payload, verify its status, and check destination execution independently. A message may be available without a matching successful redemption. Do not collapse these evidence stages into one completion label.",
+      "example": "A fictional record has source message observed and signed message available; destination execution evidence is unavailable. Two of three evidence stages are observed. The delivery outcome remains unknown rather than failed or completed.",
+      "limits": "Preserve source transaction, protocol message identifier, finality, verification status and destination receipt. Distinguish an actual failed redemption from a missing lookup. The three-stage count is illustrative, not a bridge success rate."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "bridge-message-redemption",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Wormhole VAAs",
+          "url": "https://wormhole.com/docs/protocol/infrastructure/vaas/"
+        },
+        {
+          "title": "Wormhole wrapped token transfers",
+          "url": "https://wormhole.com/docs/products/token-transfers/wrapped-token-transfers/overview/"
+        }
+      ],
+      "inputs": {
+        "operation": "count-true",
+        "values": [
+          true,
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "wrapped-versus-native-assets": {
+    "guide": {
+      "title": "Wrapped assets versus native asset balances",
+      "description": "Avoid double-counting economically linked backing and representation.",
+      "method": "A lock-and-mint bridge can create a destination representation linked to assets locked elsewhere. Record original chain, asset identity, bridge protocol and destination contract. Native transfer schemes can use a different model; a shared symbol does not prove equivalence.",
+      "example": "The synthetic bridge model has 100 units locked on the source and 100 corresponding wrapped units outstanding. Naively summing both ledgers gives 200, while a one-for-one backed representation model would describe 100 units of underlying exposure. This example assumes perfect correspondence.",
+      "limits": "Actual backing, decimal conversion, fees, redemptions and insolvency risks need separate evidence. Do not net balances across chains without defining the representation and accounting objective. The example is not proof of bridge reserves."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "wrapped-versus-native-assets",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Wormhole wrapped token transfers",
+          "url": "https://wormhole.com/docs/products/token-transfers/wrapped-token-transfers/overview/"
+        }
+      ],
+      "inputs": {
+        "operation": "sum",
+        "values": [
+          100,
+          100
+        ]
+      },
+      "expected": {
+        "result": 200
+      }
+    }
+  },
+  "xrpl-trustline-identity": {
+    "guide": {
+      "title": "XRP Ledger trust line asset identity",
+      "description": "Separate issuer identity and currency code when aggregating issued assets.",
+      "method": "A trust line represents an accounting relationship between parties for an issued asset. The currency code alone does not identify a particular issuer's obligations. Preserve balance orientation, counterparty, currency, ledger and relevant flags when interpreting a record.",
+      "example": "Two fictional holdings share currency code USD but are issued by I1 and I2. One has 50 units, the other 70. There are two distinct issuer-code identifiers; adding the amounts as though they were the same obligation would hide that distinction.",
+      "limits": "Check issuer, counterparty, balance sign, validation status and applicable trust-line settings. Do not equate an issued asset to native XRP, fiat redemption or common ownership. The sample contains no real accounts."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "xrpl-trustline-identity",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "XRPL trust line tokens",
+          "url": "https://xrpl.org/docs/concepts/tokens/fungible-tokens/trust-line-tokens"
+        }
+      ],
+      "inputs": {
+        "operation": "distinct",
+        "values": [
+          "USD:I1",
+          "USD:I2"
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "stellar-issuer-trustline": {
+    "guide": {
+      "title": "Stellar issued assets and trustline balances",
+      "description": "Distinguish asset code, issuer and trustline from native balances.",
+      "method": "For classic issued assets, Stellar distinguishes assets by code and issuer. Trustlines record a holder's relationship to a specific asset; native XLM is handled separately. Authorization and other settings can affect the use of an issued balance.",
+      "example": "An invented account has two trustlines, EUR from issuer A with 20 units and EUR from issuer B with 30. There are two distinct asset identifiers, not one combined EUR holding. Neither record is a verified fiat claim.",
+      "limits": "Preserve code, issuer, account, ledger and authorization state. Pool shares and contract assets have other identity models. Do not assume redemption, price parity or shared issuer identity based on the displayed code."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "stellar-issuer-trustline",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Stellar assets",
+          "url": "https://developers.stellar.org/docs/learn/fundamentals/stellar-data-structures/assets"
+        }
+      ],
+      "inputs": {
+        "operation": "distinct",
+        "values": [
+          "EUR:A",
+          "EUR:B"
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "ibc-packet-lifecycle": {
+    "guide": {
+      "title": "IBC packet lifecycle and acknowledgment evidence",
+      "description": "Distinguish sent packet, received packet and application result.",
+      "method": "IBC packet handling has distinct sending, receiving, acknowledgement and timeout paths. Use the identifier and semantics for the specific IBC version; in V2 the source client and sequence identify a sending-side packet. Acknowledgement bytes need application-specific interpretation.",
+      "example": "A hypothetical V2 source emits sequence 42 for client C. A candidate receipt is associated with sequence 43 for that same client context. The sequence comparison fails, so the candidate is not sufficient to link the original packet. The original packet outcome remains unresolved.",
+      "limits": "Verify client mapping, packet data, proofs, destination and application acknowledgement. A timeout threshold alone is not proof of completed timeout processing or refund. Do not apply V2 identifiers blindly to classic port/channel packets."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "ibc-packet-lifecycle",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "IBC V2 packet handler",
+          "url": "https://ibcprotocol.dev/docs/ibc/spec/IBC_V2/core/ics-004-packet-semantics/PACKET_HANDLER"
+        }
+      ],
+      "inputs": {
+        "operation": "equal",
+        "values": [
+          42,
+          43
+        ]
+      },
+      "expected": {
+        "result": false
+      }
+    }
+  },
+  "ton-jetton-wallet-master": {
+    "guide": {
+      "title": "TON jetton master versus wallet contracts",
+      "description": "Verify the asset identity of an individual jetton wallet.",
+      "method": "TON jettons use a master and separate wallet contracts. A transfer notification or familiar symbol alone cannot establish the expected token identity. Check the expected master, wallet relationship, recipient and actual transaction outcome using the protocol's evidence model.",
+      "example": "For invented master M, two candidate wallet records report masters M and N respectively. One matches the expected master. This is only an illustrative field comparison; actual derivation and wallet verification are separate requirements.",
+      "limits": "Retain transaction references, expected master and verified wallet relationship. Inspect execution and amount evidence. Do not treat an unverified notification as completed deposit or the master match alone as a guarantee of valid transfer."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "ton-jetton-wallet-master",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "TON jetton payments",
+          "url": "https://docs.ton.org/applications/payments/jettons"
+        }
+      ],
+      "inputs": {
+        "operation": "count-true",
+        "values": [
+          true,
+          false
+        ]
+      },
+      "expected": {
+        "result": 1
+      }
+    }
+  },
+  "sui-aptos-object-evidence": {
+    "guide": {
+      "title": "Sui and Aptos object ownership evidence",
+      "description": "Avoid equating object identifiers with wallet accounts across Move-based chains.",
+      "method": "Sui objects have their own identity and ownership/version model; Aptos objects group resources at an object address and can also involve nested ownership. Their representations and authorization rules are not interchangeable. Identify the chain, object type, owner form and observation reference.",
+      "example": "Two fictional records have the same text label O, one on Sui and one on Aptos. The chain-qualified keys Sui:O and Aptos:O are distinct. The identical label alone cannot connect the objects or their owners.",
+      "limits": "Inspect the actual chain-specific owner relationship, object version or ledger reference, relevant capabilities and resource semantics. Do not infer human identity or cross-chain asset equivalence. This sample uses labels, not valid object addresses."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "sui-aptos-object-evidence",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Sui object ownership",
+          "url": "https://docs.sui.io/develop/objects/object-ownership/"
+        },
+        {
+          "title": "Aptos objects",
+          "url": "https://aptos.dev/build/smart-contracts/objects"
+        }
+      ],
+      "inputs": {
+        "operation": "distinct",
+        "values": [
+          "Sui:O",
+          "Aptos:O"
+        ]
+      },
+      "expected": {
+        "result": 2
+      }
+    }
+  },
+  "missing-versus-negative-evidence": {
+    "guide": {
+      "title": "Missing evidence versus negative observations",
+      "description": "Preserve unknown outcomes instead of converting them to false.",
+      "method": "An explicit successful query returning no matching record is different from a timeout, unsupported method or incomplete response. Negative observations require a defined query scope and known availability. Keep outcomes at least as observed match, observed no match, or unknown.",
+      "example": "In an invented set of five lookups, two report a match, one reports a scoped no-match, and two time out. Only three outcomes are resolved. Treating both timeouts as no-match changes the denominator and invents negative evidence.",
+      "limits": "Record query scope, provider, time, status and reason for unavailable data. A scoped no-match is not a universal absence or safety claim. The example measures only completeness of the fictional lookup set."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "missing-versus-negative-evidence",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        },
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        }
+      ],
+      "inputs": {
+        "operation": "count-true",
+        "values": [
+          true,
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      "expected": {
+        "result": 3
+      }
+    }
+  },
+  "reproducible-source-parity": {
+    "guide": {
+      "title": "Reproducible data collection and source parity",
+      "description": "Compare normalized records with explicit scope before claiming agreement.",
+      "method": "Preserve original response identity, query arguments, observation point, units and the transformation version. Compare equivalent fields only after confirming that the sources refer to the same chain and state. Agreement between two APIs is not necessarily independence because they may share infrastructure.",
+      "example": "Two fictional sources report the same block identifier, amount 100 and asset A. Three field equality checks pass. That supports exact field agreement in this sample, not correct upstream indexing or independent node consensus.",
+      "limits": "Keep raw responses or permitted hashes, source timestamps, canonical transformation rules and mismatch details. Re-run the same check when possible and avoid counting unavailable fields as agreements. No actual AYZO provider comparison is measured here."
+    },
+    "case": {
+      "schemaVersion": 1,
+      "kind": "synthetic-methodology-example",
+      "slug": "reproducible-source-parity",
+      "scope": "Invented educational observations; not blockchain measurements, real identities, live AYZO results or measured accuracy. The check reproduces only the stated illustrative operation.",
+      "sourceRefs": [
+        {
+          "title": "Ethereum JSON-RPC",
+          "url": "https://ethereum.org/developers/docs/apis/json-rpc/"
+        },
+        {
+          "title": "Solana RPC JSON structures",
+          "url": "https://solana.com/developers/docs/rpc/json-structures"
+        }
+      ],
+      "inputs": {
+        "operation": "count-true",
+        "values": [
+          true,
+          true,
+          true
+        ]
+      },
+      "expected": {
+        "result": 3
+      }
+    }
+  }
+}
