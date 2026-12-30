@@ -1,4 +1,5 @@
 import { researchLocales, researchIndexPath, researchLocaleNames, researchSlugs } from "@/lib/research/globalLocales";
+import { methodEntries, methodSlugs, methodGuide, methodApiPath } from "@/lib/research/methodRegistry";
 import { NETWORKS } from "@/lib/networks/registry";
 import { PLANS } from "@/lib/plans/registry";
 import { GUEST_ANALYSIS_POLICY } from "@/lib/guestAnalysisPolicy";
@@ -56,6 +57,8 @@ export function GET() {
     "- [Developer history evidence](https://app.ayzo.io/research/developer-history-evidence): Synthetic deployment and authority observations.",
     "- [Cross-chain evidence](https://app.ayzo.io/research/cross-chain-evidence): Synthetic protocol-message correlation.",
     "- [Role and message examples (JSON)](https://app.ayzo.io/api/public/research/role-and-bridge-evidence)",
+    ...methodEntries.map(({slug,locale,path}) => "- [" + methodGuide(slug,locale).title + "](https://app.ayzo.io" + path + "): Synthetic methodology example."),
+    ...methodSlugs.map(slug => "- [Synthetic case JSON: " + slug + "](https://app.ayzo.io" + methodApiPath(slug) + ")"),
     "- [XRPL Research](https://ayzo.io/research/xrpl/)",
     "- [Investigation tools](https://ayzo.io/tools/)",
     "",
