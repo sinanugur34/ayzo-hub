@@ -3,8 +3,9 @@
 // Source contract: https://github.com/Blockstream/esplora/blob/master/API.md
 import {createHash} from "node:crypto";
 import {writeFile} from "node:fs/promises";
+import {pathToFileURL} from "node:url";
 function invariant(ok,msg){if(!ok)throw new Error(msg);}
-function normalize(tx){
+export function normalize(tx){
  const hex=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
  const nat=x=>Number.isSafeInteger(x)&&x>=0;
  invariant(hex(tx.txid)&&tx.status?.confirmed===true&&hex(tx.status.block_hash)&&nat(tx.status.block_height)&&nat(tx.status.block_time),"Unconfirmed or malformed transaction");
@@ -23,7 +24,7 @@ function normalize(tx){
  }
  return {txid:tx.txid,blockHash:tx.status.block_hash,height:tx.status.block_height,time:tx.status.block_time,coinbase,fee:tx.fee,inputs,outputs};
 }
-function features(rows,address){
+export function features(rows,address){
  const median=xs=>{if(!xs.length)return null;const a=[...xs].sort((x,y)=>x-y),m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;};
  const relevant=rows.filter(t=>!t.coinbase&&[...t.inputs,...t.outputs].some(v=>v.address===address));
  const times=relevant.map(t=>t.time).sort((a,b)=>a-b);
@@ -105,4 +106,4 @@ async function main(){
  console.log(JSON.stringify({kind:result.kind,output:out,agreement:result.agreement??null,providerCoverageComplete:result.providerCoverageComplete??null}));
  if(result.kind==="provider-parity-smoke"?result.agreement!==true:!result.providerCoverageComplete)process.exitCode=2;
 }
-main().catch(e=>{console.error(e.message);process.exitCode=1;});
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});
