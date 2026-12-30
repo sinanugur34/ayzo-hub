@@ -49,6 +49,9 @@ test(
     let fallbackCalls =
       0;
 
+    let keylessCalls =
+      0;
+
     const result =
       await getZcashResilientEvidence(
         INPUT,
@@ -81,6 +84,16 @@ test(
                   "fallback",
               };
             },
+
+          keylessFallback:
+            async () => {
+              keylessCalls +=
+                1;
+
+              return failure(
+                "UPSTREAM_ERROR"
+              );
+            },
         }
       );
 
@@ -93,6 +106,11 @@ test(
       fallbackCalls,
       1
     );
+
+    assert.equal(
+      keylessCalls,
+      1
+    );
   }
 );
 
@@ -100,6 +118,9 @@ test(
   "Zcash resilience does not fallback on canonical not-found result",
   async () => {
     let fallbackCalls =
+      0;
+
+    let keylessCalls =
       0;
 
     const result =
@@ -121,6 +142,16 @@ test(
                 "UPSTREAM_ERROR"
               );
             },
+
+          keylessFallback:
+            async () => {
+              keylessCalls +=
+                1;
+
+              return failure(
+                "UPSTREAM_ERROR"
+              );
+            },
         }
       );
 
@@ -131,6 +162,11 @@ test(
 
     assert.equal(
       fallbackCalls,
+      0
+    );
+
+    assert.equal(
+      keylessCalls,
       0
     );
   }

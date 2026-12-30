@@ -4,7 +4,8 @@ import type {
 
 export type ZcashProviderId =
   | "zcash-blockchair"
-  | "zcash-nownodes";
+  | "zcash-nownodes"
+  | "zcash-zecblock";
 
 export type ZcashProviderErrorCode =
   | "INVALID_ADDRESS"
