@@ -21,6 +21,7 @@ test("Hub discovery sitemap lists only the explicitly allowed public entry, refe
     ...["pt","zh-hans","ja","ko","ru","ar","hi","id","vi","de","fr","it","th","fa","uk","pl","zh-hant"].map(locale => "https://app.ayzo.io/research/" + locale),
     ...["tr","es"].flatMap(locale => ["bitcoin-block-170","solana-bundle-evidence","holder-concentration-evidence","funding-provenance","developer-history-evidence","cross-chain-evidence"].map(slug => "https://app.ayzo.io/research/" + locale + "/" + slug)),
     ...["bitcoin-change-ambiguity","bitcoin-fee-reconstruction","spl-account-owner","spl-mint-freeze-authority","erc20-allowance-evidence","token-supply-changes"].flatMap(slug => ["en","tr","es"].map(locale => "https://app.ayzo.io/research/methods/" + slug + "/" + locale)),
+    ...Object.keys(JSON.parse(readFileSync("src/lib/research/extended-methods.json","utf8"))).map(slug => "https://app.ayzo.io/research/methods/" + slug + "/en"),
     "https://app.ayzo.io/product-reference",
     "https://app.ayzo.io/product-reference/tr",
     "https://app.ayzo.io/product-reference/es",
